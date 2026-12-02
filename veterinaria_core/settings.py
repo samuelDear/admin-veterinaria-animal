@@ -15,7 +15,11 @@ import os
 from dotenv import load_dotenv
 from urllib.parse import urlparse, parse_qsl
 
-load_dotenv()
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
 
 tmpPostgres = urlparse(os.getenv("DATABASE_URL"))
 
@@ -30,7 +34,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-und^)acq29)a+1k+i3wsax0_28u5!*w41x3&e0$$2v@ar2%&he'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = True if os.getenv("DEBUG") == '1' else False
 
 ALLOWED_HOSTS = []
 
@@ -74,6 +78,7 @@ TEMPLATES = [
 ]
 
 WSGI_APPLICATION = 'veterinaria_core.wsgi.application'
+#ASGI_APPLICATION = 'veterinaria_core.asgi.application'
 
 
 # Database
