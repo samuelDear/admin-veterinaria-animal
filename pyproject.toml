@@ -1,0 +1,6 @@
+[project]
+name = "admin-veterinaria-animal"
+version = "1.0.0"
+dependencies = [
+    "Django>=6.1.3",
+]
