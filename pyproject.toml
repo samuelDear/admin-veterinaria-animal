@@ -3,4 +3,7 @@ name = "admin-veterinaria-animal"
 version = "1.0.0"
 dependencies = [
     "Django>=6.1.3",
+    "python-dotenv>=1.2.4",
+    "psycopg>=3.3.9",
+    "psycopg-binary>=3.3.9"
 ]
