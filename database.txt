@@ -1,0 +1,94 @@
+Profiles
+    - id: uuid
+    - name: varchar
+    - lastname: varchar
+    - profilepicture: text
+    - phone: Array(varchar)
+    - contactemail: varchar
+    - address: varchar
+    - createdat: timestamp
+    - updatedat: timestamp
+    - userid: ref(User en 1:1)
+
+Pets: 
+    - id: uuid
+    - name: varchar
+    - color: varchar
+    - gender: char
+    - birth_date: date
+    - microchip: varchar
+    - sterilized: boolean
+    - species: varchar
+    - photo: text
+    - notes: text
+    - active: boolean
+    - createdat: timestamp
+    - updatedat: timestamp
+    - owner_id: ref(User en 1:N)
+
+Appointments:
+    - id: uuid
+    - scheduled: timestamp
+    - reason: varchar
+    - status: varchar
+    - notes: varchar
+    - visit_date: timestamp
+    - createdat: timestamp
+    - updatedat: timestamp
+    - weight: float
+    - symptoms: varchar
+    - diagnosis: varchar
+    - observations: varchar
+    - petid: ref(Pets en 1:N)
+    - veterinarianid: ref(Users en 1:N)
+
+Notifications:
+    - id: uuid
+    - dsc: varchar
+    - type: list['cita solicitada', 'cita cancelada', 'cita pronto', 'vacuna pronto', '']
+    - metadata: json
+    - createdat: timestamp
+    - updatedat: timestamp
+    - userid: ref(User en 1:N)
+
+Vaccinationstypes:
+    - id: uuid
+    - name: varchar
+    - dsc: varchar
+    - createdat: timestamp
+    - updatedat: timestamp
+
+Vaccinations:
+    - id: uuid
+    - serial: varchar
+    - aplieddate: date
+    - nextdate: date
+    - notes: text
+    - createdat: timestamp
+    - updatedat: timestamp
+    - appoinmentid: ref(Appoinments en 1:1)
+    - vactypeid: ref(Vaccinationstypes en 1:N)
+
+Treatmenttypes:
+    - id: uuid
+    - name: varchar
+    - dsc: varchar
+    - createdat: timestamp
+    - updatedat: timestamp
+
+Treatments: (Desparacitaciones, operaciones, examenes, tramites, operaciones, peluqueria)
+    - id: uuid
+    - observations: varchar
+    - createdat: timestamp
+    - updatedat: timestamp
+    - appoinmentid: ref(Appoinments en 1:1)
+    - treatid: ref(Treatmenttypes en 1:1)
+
+Recipes: (Medicamentos y tratamientos para el gato)
+    - id: uuid
+    - medicines: Array(varchar)
+    - indications: Array(varchar)
+    - frequency: varchar
+    - createdat: timestamp
+    - updatedat: timestamp
+    - appoinmentid: ref(Appoinments en 1:1)
