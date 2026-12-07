@@ -242,14 +242,25 @@ class Treatment(models.Model):
         default = uuid.uuid4,
         editable = False
     )
-    observations = models.CharField(max_length = 3000)
+    observations = models.CharField(
+        verbose_name = "Descripción",
+        max_length = 3000
+    )
     
     createdat = models.DateTimeField(auto_now_add = True)
     updatedat = models.DateTimeField(auto_now = True)
     
     # FK
-    treatid = models.ForeignKey(Treatmenttype, on_delete=models.RESTRICT)
-    appointmentid = models.ForeignKey(Appointment, on_delete=models.RESTRICT)
+    treatid = models.ForeignKey(
+        Treatmenttype,
+        on_delete=models.RESTRICT,
+        verbose_name = "Tratamiento",
+    )
+    appointmentid = models.ForeignKey(
+        Appointment,
+        on_delete=models.RESTRICT,
+        verbose_name = "Cita médica"
+    )
     
     def __str__(self):
         return f"{self.treatid.name}"
