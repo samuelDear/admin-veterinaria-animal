@@ -22,7 +22,8 @@ class Profile(models.Model):
     )
     profilepicture = models.TextField(
         verbose_name = "Foto de perfil (base64)",
-        null = True
+        null = True,
+        blank = True
     )
     phone = models.CharField(
         verbose_name = "Teléfono",
@@ -175,7 +176,9 @@ class Appointment(models.Model):
         default = uuid.uuid4,
         editable = False
     )
-    scheduled = models.DateTimeField()
+    scheduled = models.DateTimeField(
+        verbose_name = "Fecha de la cita"
+    )
     reason = models.CharField(
         verbose_name = "Motivo",
         max_length = 1000
