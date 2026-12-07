@@ -6,7 +6,7 @@ from django.core.validators import MaxValueValidator, MinValueValidator
 from django.utils import timezone
 
 # Create your models here.
-class Profiles(models.Model):
+class Profile(models.Model):
     id = models.UUIDField(
         primary_key = True,
         default = uuid.uuid4,
@@ -37,7 +37,7 @@ NOTI_TYPE = [
 ]
 
 # Notificaciones
-class Notifications(models.Model):
+class Notification(models.Model):
     id = models.UUIDField(
         primary_key = True,
         default = uuid.uuid4,
@@ -71,7 +71,7 @@ GENDER = [
 ]
 
 # Mascotas
-class Pets(models.Model):
+class Pet(models.Model):
     id = models.UUIDField(
         primary_key = True,
         default = uuid.uuid4,
@@ -109,7 +109,7 @@ class Pets(models.Model):
         return f"{self.name} ({self.color})"
     
 # Citas Medicas
-class Appointments(models.Model):
+class Appointment(models.Model):
     id = models.UUIDField(
         primary_key = True,
         default = uuid.uuid4,
@@ -132,7 +132,7 @@ class Appointments(models.Model):
     updatedat = models.DateTimeField(auto_now = True)
     
     # FK
-    petid = models.ForeignKey(Pets, on_delete=models.CASCADE)
+    petid = models.ForeignKey(Pet, on_delete=models.CASCADE)
     veterinarianid = models.ForeignKey(User, on_delete=models.RESTRICT)
     
     def __str__(self):
@@ -140,7 +140,7 @@ class Appointments(models.Model):
     
     
 # Recetas
-class Recipes(models.Model):
+class Recipe(models.Model):
     id = models.UUIDField(
         primary_key = True,
         default = uuid.uuid4,
@@ -160,14 +160,14 @@ class Recipes(models.Model):
     updatedat = models.DateTimeField(auto_now = True)
     
     # FK
-    appointmentid = models.ForeignKey(Appointments, on_delete=models.RESTRICT)
+    appointmentid = models.ForeignKey(Appointment, on_delete=models.RESTRICT)
     
     def __str__(self):
         return f"{self.id}"
     
     
 # Tipos de Vacuna
-class Vaccinationstypes(models.Model):
+class Vaccinationstype(models.Model):
     id = models.UUIDField(
         primary_key = True,
         default = uuid.uuid4,
@@ -184,7 +184,7 @@ class Vaccinationstypes(models.Model):
     
 
 # Vacunaciones
-class Vaccinations(models.Model):
+class Vaccination(models.Model):
     id = models.UUIDField(
         primary_key = True,
         default = uuid.uuid4,
@@ -213,14 +213,14 @@ class Vaccinations(models.Model):
     updatedat = models.DateTimeField(auto_now = True)
     
     # FK
-    vactype = models.ForeignKey(Vaccinationstypes, on_delete=models.RESTRICT)
-    appointmentid = models.ForeignKey(Appointments, on_delete=models.RESTRICT)
+    vactype = models.ForeignKey(Vaccinationstype, on_delete=models.RESTRICT)
+    appointmentid = models.ForeignKey(Appointment, on_delete=models.RESTRICT)
     
     def __str__(self):
         return f"{self.serial}"
     
 # Tipos de tratamientos
-class Treatmenttypes(models.Model):
+class Treatmenttype(models.Model):
     id = models.UUIDField(
         primary_key = True,
         default = uuid.uuid4,
@@ -236,7 +236,7 @@ class Treatmenttypes(models.Model):
         return f"{self.name}"
     
 # Tratamientos
-class Treatments(models.Model):
+class Treatment(models.Model):
     id = models.UUIDField(
         primary_key = True,
         default = uuid.uuid4,
@@ -248,8 +248,8 @@ class Treatments(models.Model):
     updatedat = models.DateTimeField(auto_now = True)
     
     # FK
-    treatid = models.ForeignKey(Treatmenttypes, on_delete=models.RESTRICT)
-    appointmentid = models.ForeignKey(Appointments, on_delete=models.RESTRICT)
+    treatid = models.ForeignKey(Treatmenttype, on_delete=models.RESTRICT)
+    appointmentid = models.ForeignKey(Appointment, on_delete=models.RESTRICT)
     
     def __str__(self):
         return f"{self.treatid.name}"

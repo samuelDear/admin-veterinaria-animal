@@ -1,23 +1,23 @@
 from django.contrib import admin
 from .models import (
-    Profiles,
-    Notifications,
-    Pets,
-    Appointments,
-    Recipes,
-    Vaccinationstypes,
-    Vaccinations,
-    Treatmenttypes,
-    Treatments
+    Profile,
+    Notification,
+    Pet,
+    Appointment,
+    Recipe,
+    Vaccinationstype,
+    Vaccination,
+    Treatmenttype,
+    Treatment
 )
 
 # Register your models here.
-admin.site.register(Profiles)
-admin.site.register(Notifications)
-admin.site.register(Pets)
-admin.site.register(Appointments)
-admin.site.register(Recipes)
-admin.site.register(Vaccinationstypes)
-admin.site.register(Vaccinations)
-admin.site.register(Treatmenttypes)
-admin.site.register(Treatments)
+admin.site.register(Profile)
+admin.site.register(Notification)
+admin.site.register(Pet)
+admin.site.register(Appointment)
+admin.site.register(Recipe)
+admin.site.register(Vaccinationstype)
+admin.site.register(Vaccination)
+admin.site.register(Treatmenttype)
+admin.site.register(Treatment)
