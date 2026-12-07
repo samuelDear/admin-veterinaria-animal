@@ -6,7 +6,7 @@ from django.core.validators import MaxValueValidator, MinValueValidator
 from django.utils import timezone
 
 # Create your models here.
-class Profiles(models):
+class Profiles(models.Model):
     id = models.UUIDField(
         primary_key = True,
         default = uuid.uuid4,
@@ -14,7 +14,7 @@ class Profiles(models):
     )
     name = models.CharField(max_length=254)
     lastname = models.CharField(max_length=254)
-    profilepicture = models.textField(null = True)
+    profilepicture = models.TextField(null = True)
     phone = models.CharField(max_length=64)
     contactemail = models.CharField(max_length = 254)
     address = models.CharField(max_length = 500)
@@ -29,15 +29,15 @@ class Profiles(models):
 
 # Tipos de notificaciones
 NOTI_TYPE = [
-    ('N/A', ''),
-    ('Cita/vacuna/tratamiento Creado', 'CREATED'),
-    ('Cita cancelada', 'CANCELED'),
-    ('Cita pronto', 'SOON_DATE'),
-    ('Vacuna pronto', 'VAC_SOON'),
+    ('', 'N/A'),
+    ('CREATED', 'Cita/vacuna/tratamiento Creado'),
+    ('CANCELED', 'Cita cancelada'),
+    ('SOON_DATE', 'Cita pronto'),
+    ('VAC_SOON', 'Vacuna pronto'),
 ]
 
 # Notificaciones
-class Notifications(models):
+class Notifications(models.Model):
     id = models.UUIDField(
         primary_key = True,
         default = uuid.uuid4,
@@ -65,13 +65,13 @@ class Notifications(models):
     
 # Genero de mascota
 GENDER = [
-    ('Macho', 'M'),
-    ('Hembra', 'H'),
-    ('N/A', '')
+    ('M', 'Macho'),
+    ('H', 'Hembra'),
+    ('', 'N/A')
 ]
 
 # Mascotas
-class Pets(models):
+class Pets(models.Model):
     id = models.UUIDField(
         primary_key = True,
         default = uuid.uuid4,
@@ -82,6 +82,7 @@ class Pets(models):
     gender = models.CharField(
         choices = GENDER,
         default = '',
+        max_length = 2
     )
     birthdate = models.DateField(
         validators = [
@@ -108,7 +109,7 @@ class Pets(models):
         return f"{self.name} ({self.color})"
     
 # Citas Medicas
-class Appointments(models):
+class Appointments(models.Model):
     id = models.UUIDField(
         primary_key = True,
         default = uuid.uuid4,
@@ -119,6 +120,8 @@ class Appointments(models):
     notes = models.CharField(max_length = 3000)
     visitdate = models.DateTimeField()
     weight = models.DecimalField(
+        max_digits = 5,
+        decimal_places = 3,
         default = 0
     )
     symptoms = models.CharField(max_length = 500)
@@ -137,7 +140,7 @@ class Appointments(models):
     
     
 # Recetas
-class Recipes(models):
+class Recipes(models.Model):
     id = models.UUIDField(
         primary_key = True,
         default = uuid.uuid4,
@@ -160,11 +163,11 @@ class Recipes(models):
     appointmentid = models.ForeignKey(Appointments, on_delete=models.RESTRICT)
     
     def __str__(self):
-        return f"{self.scheduled}"
+        return f"{self.id}"
     
     
 # Tipos de Vacuna
-class Vaccinationstypes(models):
+class Vaccinationstypes(models.Model):
     id = models.UUIDField(
         primary_key = True,
         default = uuid.uuid4,
@@ -181,7 +184,7 @@ class Vaccinationstypes(models):
     
 
 # Vacunaciones
-class Vaccinations(models):
+class Vaccinations(models.Model):
     id = models.UUIDField(
         primary_key = True,
         default = uuid.uuid4,
@@ -217,7 +220,7 @@ class Vaccinations(models):
         return f"{self.serial}"
     
 # Tipos de tratamientos
-class Treatmenttypes(models):
+class Treatmenttypes(models.Model):
     id = models.UUIDField(
         primary_key = True,
         default = uuid.uuid4,
@@ -233,7 +236,7 @@ class Treatmenttypes(models):
         return f"{self.name}"
     
 # Tratamientos
-class Treatments(models):
+class Treatments(models.Model):
     id = models.UUIDField(
         primary_key = True,
         default = uuid.uuid4,
