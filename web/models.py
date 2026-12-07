@@ -12,17 +12,39 @@ class Profile(models.Model):
         default = uuid.uuid4,
         editable = False
     )
-    name = models.CharField(max_length=254)
-    lastname = models.CharField(max_length=254)
-    profilepicture = models.TextField(null = True)
-    phone = models.CharField(max_length=64)
-    contactemail = models.CharField(max_length = 254)
-    address = models.CharField(max_length = 500)
+    name = models.CharField(
+        verbose_name = "Nombre",
+        max_length=254
+    )
+    lastname = models.CharField(
+        verbose_name = "Apellido",
+        max_length=254
+    )
+    profilepicture = models.TextField(
+        verbose_name = "Foto de perfil (base64)",
+        null = True
+    )
+    phone = models.CharField(
+        verbose_name = "Teléfono",
+        max_length=64
+    )
+    contactemail = models.CharField(
+        verbose_name = "Correo de contacto",
+        max_length = 254
+    )
+    address = models.CharField(
+        verbose_name = "Dirección",
+        max_length = 500
+    )
     createdat = models.DateTimeField(auto_now_add = True)
     updatedat = models.DateTimeField(auto_now = True)
     
     # FK
-    userid = models.ForeignKey(User, on_delete=models.CASCADE)
+    userid = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        verbose_name = "Usuario"
+    )
     
     def __str__(self):
         return f"{self.name} {self.lastname}"
@@ -43,13 +65,18 @@ class Notification(models.Model):
         default = uuid.uuid4,
         editable = False
     )
-    dsc = models.CharField(max_length=500)
+    dsc = models.CharField(
+        verbose_name = "Mensaje",
+        max_length=500
+    )
     type = models.CharField(
+        verbose_name = "Tipo de notificacion",
         max_length=128,
         choices = NOTI_TYPE,
         default = ''
     )
     metadata = models.JSONField(
+        verbose_name = "Metadatos",
         default = dict,
         null = True
     )
@@ -58,7 +85,11 @@ class Notification(models.Model):
     updatedat = models.DateTimeField(auto_now = True)
     
     # FK
-    userid = models.ForeignKey(User, on_delete=models.CASCADE)
+    userid = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        verbose_name = "Usuario"
+    )
     
     def __str__(self):
         return f"Notificaciones ({self.get_type_display()})"
@@ -77,14 +108,22 @@ class Pet(models.Model):
         default = uuid.uuid4,
         editable = False
     )
-    name = models.CharField(max_length = 254)
-    color = models.CharField(max_length = 254)
+    name = models.CharField(
+        verbose_name = "Nombre",
+        max_length = 254
+    )
+    color = models.CharField(
+        verbose_name = "Color",
+        max_length = 254
+    )
     gender = models.CharField(
+        verbose_name = "Género",
         choices = GENDER,
         default = '',
         max_length = 2
     )
     birthdate = models.DateField(
+        verbose_name = "Fecha de nacimiento",
         validators = [
             MaxValueValidator(
                 limit_value = timezone.localdate,
@@ -92,18 +131,39 @@ class Pet(models.Model):
             )
         ]
     )
-    microchip = models.CharField(max_length = 500)
-    sterilized = models.BooleanField(default = False)
-    species = models.CharField(max_length = 254)
-    photo = models.TextField()
-    notes = models.CharField(max_length = 3000)
-    active = models.BooleanField(default = True)
+    microchip = models.CharField(
+        verbose_name = "Microchip",
+        max_length = 500
+    )
+    sterilized = models.BooleanField(
+        verbose_name = "Esterilizado",
+        default = False
+    )
+    species = models.CharField(
+        verbose_name = "Raza",
+        max_length = 254
+    )
+    photo = models.TextField(
+        verbose_name = "Foto (base64)"
+    )
+    notes = models.CharField(
+        verbose_name = "Notas",
+        max_length = 3000
+    )
+    active = models.BooleanField(
+        verbose_name = "Activo",
+        default = True
+    )
     
     createdat = models.DateTimeField(auto_now_add = True)
     updatedat = models.DateTimeField(auto_now = True)
     
     # FK
-    ownerid = models.ForeignKey(User, on_delete=models.CASCADE)
+    ownerid = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        verbose_name = "Dueño"
+    )
     
     def __str__(self):
         return f"{self.name} ({self.color})"
@@ -116,24 +176,51 @@ class Appointment(models.Model):
         editable = False
     )
     scheduled = models.DateTimeField()
-    reason = models.CharField(max_length = 1000)
-    notes = models.CharField(max_length = 3000)
-    visitdate = models.DateTimeField()
+    reason = models.CharField(
+        verbose_name = "Motivo",
+        max_length = 1000
+    )
+    notes = models.CharField(
+        verbose_name = "Notas", 
+        max_length = 3000
+    )
+    visitdate = models.DateTimeField(
+        verbose_name = "Fecha de cita"
+    )
+    
     weight = models.DecimalField(
+        verbose_name = "Peso",
         max_digits = 5,
         decimal_places = 3,
         default = 0
     )
-    symptoms = models.CharField(max_length = 500)
-    diagnosis = models.CharField(max_length = 500)
-    observations = models.CharField(max_length = 3000)
+    symptoms = models.CharField(
+        verbose_name = "Síntomas",
+        max_length = 500
+    )
+    diagnosis = models.CharField(
+        verbose_name = "Diagnosticos",
+        max_length = 500
+    )
+    observations = models.CharField(
+        verbose_name = "Observaciones",
+        max_length = 3000
+    )
     
     createdat = models.DateTimeField(auto_now_add = True)
     updatedat = models.DateTimeField(auto_now = True)
     
     # FK
-    petid = models.ForeignKey(Pet, on_delete=models.CASCADE)
-    veterinarianid = models.ForeignKey(User, on_delete=models.RESTRICT)
+    petid = models.ForeignKey(
+        Pet,
+        on_delete=models.CASCADE,
+        verbose_name = "Mascota"
+    )
+    veterinarianid = models.ForeignKey(
+        User,
+        on_delete=models.RESTRICT,
+        verbose_name = "Veterinario responsable"
+    )
     
     def __str__(self):
         return f"{self.scheduled}"
@@ -148,19 +235,28 @@ class Recipe(models.Model):
     )
     medicines = ArrayField(
         models.CharField(max_length = 254),
+        verbose_name = "Medicamentos",
         blank = True
     )
     indications = ArrayField(
         models.CharField(max_length = 254),
+        verbose_name = "Indicaciones",
         blank = True
     )
-    frequency = models.CharField(max_length = 1000)
+    frequency = models.CharField(
+        max_length = 1000,
+        verbose_name = "Frecuencia"
+    )
 
     createdat = models.DateTimeField(auto_now_add = True)
     updatedat = models.DateTimeField(auto_now = True)
     
     # FK
-    appointmentid = models.ForeignKey(Appointment, on_delete=models.RESTRICT)
+    appointmentid = models.ForeignKey(
+        Appointment,
+        on_delete=models.RESTRICT,
+        verbose_name = "Cita médica"
+    )
     
     def __str__(self):
         return f"{self.id}"
@@ -173,8 +269,14 @@ class Vaccinationstype(models.Model):
         default = uuid.uuid4,
         editable = False
     )
-    name = models.CharField(max_length = 254)
-    dsc = models.CharField(max_length = 1000)
+    name = models.CharField(
+        verbose_name = "Nombre",
+        max_length = 254
+    )
+    dsc = models.CharField(
+        verbose_name = "Descripción",
+        max_length = 1000
+    )
 
     createdat = models.DateTimeField(auto_now_add = True)
     updatedat = models.DateTimeField(auto_now = True)
@@ -190,8 +292,12 @@ class Vaccination(models.Model):
         default = uuid.uuid4,
         editable = False
     )
-    serial = models.CharField(max_length = 254)
+    serial = models.CharField(
+        verbose_name = "Serial",
+        max_length = 254
+    )
     aplieddate = models.DateField(
+        verbose_name = "Fecha de aplicación",
         validators = [
             MaxValueValidator(
                 limit_value = timezone.localdate,
@@ -200,6 +306,7 @@ class Vaccination(models.Model):
         ]
     )
     nextdate = models.DateField(
+        verbose_name = "Proxima fecha de aplicación",
         validators = [
             MinValueValidator(
                 limit_value = timezone.localdate,
@@ -207,14 +314,25 @@ class Vaccination(models.Model):
             )
         ]
     )
-    notes = models.CharField(max_length = 3000)
+    notes = models.CharField(
+        verbose_name = "Notas",
+        max_length = 3000
+    )
     
     createdat = models.DateTimeField(auto_now_add = True)
     updatedat = models.DateTimeField(auto_now = True)
     
     # FK
-    vactype = models.ForeignKey(Vaccinationstype, on_delete=models.RESTRICT)
-    appointmentid = models.ForeignKey(Appointment, on_delete=models.RESTRICT)
+    vactype = models.ForeignKey(
+        Vaccinationstype,
+        on_delete=models.RESTRICT,
+        verbose_name = "Tipo de vacunación",
+    )
+    appointmentid = models.ForeignKey(
+        Appointment,
+        on_delete=models.RESTRICT,
+        verbose_name = "Cita médica"
+    )
     
     def __str__(self):
         return f"{self.serial}"
@@ -226,8 +344,14 @@ class Treatmenttype(models.Model):
         default = uuid.uuid4,
         editable = False
     )
-    name = models.CharField(max_length = 254)
-    dsc = models.CharField(max_length = 1000)
+    name = models.CharField(
+        verbose_name = "Nombre",
+        max_length = 254
+    )
+    dsc = models.CharField(
+        verbose_name = "Descripción",
+        max_length = 1000
+    )
 
     createdat = models.DateTimeField(auto_now_add = True)
     updatedat = models.DateTimeField(auto_now = True)
