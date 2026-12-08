@@ -1,5 +1,6 @@
 from django.shortcuts import render
 from .forms import LoginUsuarioForm, ForgotForm, ChangeForm
+from django.contrib.auth.decorators import login_required
 
 # Create your views here.
 
@@ -22,3 +23,9 @@ def ChangePwdView(request):
     
     return render(request, 'auth/change.html', {'form': form})
     
+    
+# AUTH ROUTES
+# Home
+@login_required
+def HomeView(request):
+    return render(request, 'home/home.html')

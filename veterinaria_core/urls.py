@@ -22,5 +22,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('login/', views.LoginAuthView, name="login"),
     path('forgot/', views.ForgotView, name="forgot"),
-    path('change/', views.ChangePwdView, name="change")
+    path('change/', views.ChangePwdView, name="change"),
+    
+    path('home/', views.HomeView, name="home")
 ]
