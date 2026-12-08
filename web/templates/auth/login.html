@@ -8,7 +8,14 @@
       <p class="loginFormMsg">
         Para iniciar sesion debe poseer una cuenta ya registrada.
       </p>
+
+      <!-- Formulario -->
       {% csrf_token %} {{ form }}
+
+      <!-- Error -->
+      {% if error %}
+      <p class="formErrorMsg">{{ error }}</p>
+      {% endif %}
 
       <button type="submit" class="principalBtn buttonSubmit">Entrar</button>
     </form>

@@ -70,3 +70,9 @@
   border-top-left-radius: 16px;
   border-bottom-left-radius: 16px;
 }
+
+.formErrorMsg {
+  color: #f00;
+  font-size: 14px;
+  margin-bottom: 8px;
+}

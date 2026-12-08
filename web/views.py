@@ -1,14 +1,55 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from .forms import LoginUsuarioForm, ForgotForm, ChangeForm
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth import login, authenticate
+from django.contrib.auth.models import User
 
 # Create your views here.
 
 # RUTAS DE LOGIN, RECUPERAR REGISTRO
 def LoginAuthView(request):
-    form = LoginUsuarioForm()
+    error = ''
     
-    return render(request, 'auth/login.html', {'form': form})
+    if request.method == "POST":
+        form = LoginUsuarioForm(request.POST)
+        if form.is_valid():
+            print(form.cleaned_data)
+            email = form.cleaned_data['email']
+            pwd = form.cleaned_data['password']
+            
+            # Validamos que exista el usuario
+            userExists = User.objects.filter(email=email.lower()).first()
+            
+            print(userExists)
+            
+            # Si es none, no existe,
+            if userExists != None:
+                # Si lllegamos aqui, hacemos login con las utilidades de django a ver si pasa la clave
+                userAuth = authenticate(
+                    request,
+                    username = userExists.username,
+                    password = pwd
+                )
+                
+                # Si es None, no es valido
+                if userAuth != None:
+                    # Si error tiene algo, es que fallo...
+                    if error:
+                        return render(request, 'auth/login.html', {'form': form, 'error': error})
+                        
+                    login(request, userAuth)
+                    return redirect('home')
+                else:
+                    error = 'Credenciales incorrectas'
+            else:
+                error = 'Credenciales incorrectas'
+
+            # Mostramos el error
+            return render(request, 'auth/login.html', {'form': form, 'error': error})
+    else:   
+        form = LoginUsuarioForm()
+    
+        return render(request, 'auth/login.html', {'form': form})
     
 # Olvide clave
 def ForgotView(request):
@@ -19,9 +60,14 @@ def ForgotView(request):
     
 # Cambiar clave
 def ChangePwdView(request):
-    form = ChangeForm()
     
-    return render(request, 'auth/change.html', {'form': form})
+    if request.method == "POST":
+        form = ChangeForm(request.POST)
+        
+    else:
+        form = ChangeForm()
+        
+        return render(request, 'auth/change.html', {'form': form})
     
     
 # AUTH ROUTES
