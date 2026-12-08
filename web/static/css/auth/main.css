@@ -1,0 +1,72 @@
+.loginMainBox {
+  min-height: calc(100vh - 24px);
+  padding: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--yellow-green);
+  background: linear-gradient(
+    0deg,
+    var(--sage-green) 0%,
+    var(--yellow-green) 30%
+  );
+}
+
+.loginBox {
+  max-width: 900px;
+  width: 70%;
+  border-radius: 16px;
+  background-color: #fff;
+  display: flex;
+  min-height: 40vh;
+  height: 50vh;
+  max-height: 600px;
+}
+
+.loginBox > div {
+  width: 50%;
+  height: 100%;
+}
+
+.loginFormBox {
+  padding: 28px;
+  width: calc(50% - 56px) !important;
+  height: calc(100% - 56px) !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.loginTitleText {
+  font-size: 32px;
+}
+
+.loginFooterText {
+  font-size: 14px;
+}
+
+.loginFormMsg {
+  margin-bottom: 12px;
+}
+
+.buttonSubmit {
+  margin-top: 14px;
+}
+
+.formBox > div {
+  margin-bottom: 22px;
+}
+
+.formBox label {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.vetImageBox {
+  background-image: url("/static/assets/vet-photo-login.jpg");
+  background-position: center;
+  background-size: cover;
+  border-top-left-radius: 16px;
+  border-bottom-left-radius: 16px;
+}

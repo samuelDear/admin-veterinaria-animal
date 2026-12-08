@@ -1,13 +1,24 @@
 {% extends 'auth/loginbase.html' %} {% block contenido_dinamico %}
-<h2>Iniciar Sesión</h2>
+<div class="loginBox">
+  <div class="vetImageBox"></div>
+  <div class="loginFormBox">
+    <h2 class="loginTitleText">Iniciar Sesión</h2>
 
-<form method="post">
-  {% csrf_token %} {{ form.as_p }}
+    <form method="post" class="formBox">
+      <p class="loginFormMsg">
+        Para iniciar sesion debe poseer una cuenta ya registrada.
+      </p>
+      {% csrf_token %} {{ form }}
 
-  <button type="submit">Entrar</button>
-</form>
+      <button type="submit" class="principalBtn buttonSubmit">Entrar</button>
+    </form>
 
-<div>
-  <p>¿olvidaste tu clave? <a href="{% url 'forgot' %}">Recupera aquí</a></p>
+    <p class="loginFooterText">
+      ¿Olvidaste tu contraseña?
+      <a href="{% url 'forgot' %}" title="Recuperar contraseña"
+        >Recuperala aquí</a
+      >
+    </p>
+  </div>
 </div>
 {% endblock %}
