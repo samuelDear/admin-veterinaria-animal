@@ -1,0 +1,9 @@
+{% extends 'auth/loginbase.html' %} {% block contenido_dinamico %}
+<h2>Cambiar clave</h2>
+
+<form method="post">
+  {% csrf_token %}
+
+  <button type="submit">Entrar</button>
+</form>
+{% endblock %}

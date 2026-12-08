@@ -1,0 +1,13 @@
+{% extends 'auth/loginbase.html' %} {% block contenido_dinamico %}
+<h2>Recuperar contraseña</h2>
+
+<form method="post">
+  {% csrf_token %}
+
+  <button type="submit">Entrar</button>
+</form>
+
+<div>
+  <p><a href="{% url 'login' %}">Inicia sesion aquí</a></p>
+</div>
+{% endblock %}

@@ -16,7 +16,11 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from web import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('login/', views.LoginAuthView, name="login"),
+    path('forgot/', views.ForgotView, name="forgot"),
+    path('change/', views.ChangePwdView, name="change")
 ]
