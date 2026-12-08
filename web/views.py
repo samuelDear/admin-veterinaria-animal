@@ -1,5 +1,5 @@
 from django.shortcuts import render
-from .forms import LoginUsuarioForm
+from .forms import LoginUsuarioForm, ForgotForm, ChangeForm
 
 # Create your views here.
 
@@ -12,10 +12,13 @@ def LoginAuthView(request):
 # Olvide clave
 def ForgotView(request):
     
-    return render(request, 'auth/forgot.html')
+    form = ForgotForm()
+    
+    return render(request, 'auth/forgot.html', {'form': form})
     
 # Cambiar clave
 def ChangePwdView(request):
+    form = ChangeForm()
     
-    return render(request, 'auth/change.html')
+    return render(request, 'auth/change.html', {'form': form})
     
