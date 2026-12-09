@@ -10,6 +10,11 @@
       </p>
       {% csrf_token %} {{ form }}
 
+      <!-- Error -->
+      {% if error %}
+      <p class="formErrorMsg">{{ error }}</p>
+      {% endif %}
+
       <button type="submit" class="principalBtn">Entrar</button>
     </form>
 
