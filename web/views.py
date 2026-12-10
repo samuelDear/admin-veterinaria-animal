@@ -4,6 +4,8 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth import login, authenticate
 from django.contrib.auth.models import User
 
+from .models import Pet
+
 # Create your views here.
 
 # LANDING
@@ -76,8 +78,24 @@ def ChangePwdView(request):
         return render(request, 'auth/change.html', {'form': form})
     
     
-# AUTH ROUTES
+# AUTHENTICATED ROUTES
 # Home
 @login_required
 def HomeView(request):
     return render(request, 'home/home.html')
+
+@login_required
+def PetsListView(request):
+    
+    pets = Pet.objects.all()
+    
+    print('fff', pets)
+    
+    return render(request, 'home/pets/petsList.html', {'list': pets})
+
+#@login_required
+#def PetsFormView(request):
+#    
+#    pets = Pet.objects.all()
+#    
+#    return render(request, '', {list: pets})

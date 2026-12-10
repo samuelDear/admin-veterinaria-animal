@@ -1,0 +1,11 @@
+{% extends 'home/homelayout.html' %} {% block contenido_dinamico %}
+<div>
+  <h2>Listado de mascotas</h2>
+
+  <ul>
+    {% for pet in list %}
+    <li>{{ pet.name }}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

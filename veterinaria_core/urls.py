@@ -25,5 +25,8 @@ urlpatterns = [
     path('forgot/', views.ForgotView, name="forgot"),
     path('change/', views.ChangePwdView, name="change"),
     
-    path('home/', views.HomeView, name="home")
+    path('home/', views.HomeView, name="home"),
+    
+    # PETS
+    path('home/pets', views.PetsListView, name="petslist")
 ]

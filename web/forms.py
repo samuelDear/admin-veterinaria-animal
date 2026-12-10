@@ -1,5 +1,8 @@
 from django import forms
 from django.contrib.auth.models import User
+from .models import GENDER
+
+import datetime
 
 # Widgets
 class PasswordInput(forms.PasswordInput):
@@ -51,3 +54,66 @@ class ChangeForm(forms.Form):
             'placeholder': '*******',
        })
     )
+    
+
+# PETS
+class PetsForm(forms.Form):
+    name = forms.CharField(
+        label = "Nombre",
+        max_length = 254,
+        required = True,
+        widget = forms.TextInput(attrs={
+            'placeholder': 'Ingrese',
+        })
+    )
+    
+    color = forms.CharField(
+        label = "Color",
+        max_length = 254,
+        required = True,
+        widget = forms.TextInput(attrs={
+            'placeholder': 'Ingrese',
+        })
+    )
+    
+    gender = forms.ChoiceField(
+        choices = GENDER,
+        label = "Género",
+        required = True,
+    )
+    
+    birthdate = forms.DateField(
+        initial = datetime.date.today
+    )
+    
+    microchip = forms.CharField(
+        label = "Microchip",
+        max_length = 500,
+        required = False,
+        widget = forms.TextInput(attrs={
+            'placeholder': 'Ingrese',
+        })
+    )
+    
+    sterilized = forms.BooleanField(
+        label = "Esterilizado",
+    )
+    
+    species = forms.CharField(
+        label = "Raza",
+        max_length = 254,
+        required = True,
+        widget = forms.TextInput(attrs={
+            'placeholder': 'Ingrese',
+        })
+    )
+    
+    notes = forms.CharField(
+        label = "Notas",
+        max_length = 3000,
+        required = False,
+        widget = forms.TextInput(attrs={
+            'placeholder': 'Ingrese',
+        })
+    )
+    
