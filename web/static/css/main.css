@@ -70,3 +70,39 @@ input {
 input:focus {
   border: 1.5px solid #333;
 }
+
+.passwordBox {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.passwordBox input {
+  width: 100%;
+  padding-right: 2.5rem;
+}
+
+.pwdBtn {
+  position: absolute;
+  right: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pwdBtn img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  opacity: 0.65;
+  transition: opacity 0.2s ease;
+}
+
+.pwdBtn:hover img {
+  opacity: 1;
+}
