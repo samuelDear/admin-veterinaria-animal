@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect
-from .forms import LoginUsuarioForm, ForgotForm, ChangeForm
+from .forms import LoginUsuarioForm, ForgotForm, ChangeForm, PetsForm
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import login, authenticate
 from django.contrib.auth.models import User
@@ -94,8 +94,17 @@ def PetsListView(request):
     return render(request, 'home/pets/petsList.html', {'list': pets})
 
 #@login_required
-#def PetsFormView(request):
-#    
-#    pets = Pet.objects.all()
-#    
-#    return render(request, '', {list: pets})
+def PetsFormView(request):
+    error = ''
+        
+    if request.method == "POST":
+        form = PetsForm(request.POST)
+        if form.is_valid():
+            print(form.cleaned_data)
+
+            # Mostramos el error
+            return render(request, 'home/pets/petsForm.html', {'form': form, 'error': error})
+    else:   
+        form = PetsForm()
+    
+        return render(request, 'home/pets/petsForm.html', {'form': form})
