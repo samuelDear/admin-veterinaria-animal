@@ -2,25 +2,51 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <title>AgroMascotaDesk  - Inicio</title>
+    <title>AgroMascotaDesk - Inicio</title>
     <link rel="icon" href="/static/assets/favicon.ico" type="image/x-icon" />
     <link rel="stylesheet" href="/static/css/main.css" />
     <link rel="stylesheet" href="/static/css/auth/main.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400..700;1,400..700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
     <header class="headerLogin">
-
-      <a href="#" title="Inicio">
-        <img src="/static/assets/agroMascotaDesk-logo.png" />
-        <h2>
-          Centro AgroMascotaDesk
-        </h2>
+      <a href="{% url 'landing' %}" title="Inicio" class="headerLogoBox">
+        <img
+          class="headerLogo"
+          alt="AgroMascotaDesk Logo"
+          title="Centro AgroMascotaDesk"
+          src="/static/assets/agroMascotaDesk-logo.png"
+        />
+        <div>
+          <h2 class="brandTitle">
+            Centro <span class="brandName">AgroMascotaDesk</span>
+          </h2>
+          <span class="brandSubtitle"> Clinica y campo </span>
+        </div>
       </a>
 
       <nav>
-        <button type="button" id="login" class="headerLoginBtn">Iniciar sesión</buton>
+        <a href="{% url 'login' %}" title="Login">
+          <button type="button" id="login" class="headerLoginBtn">
+            Iniciar sesión
+          </button>
+        </a>
 
-        <button type="button" id="register" class="headerLoginBtn">Registro</buton>
+        <a href="#" title="">
+          <button type="button" id="register" class="headerLoginBtn">
+            Registro
+          </button>
+        </a>
       </nav>
     </header>
 
