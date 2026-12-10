@@ -3,18 +3,91 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" href="/static/assets/favicon.ico" type="image/x-icon" />
-    <title>Veterinaria</title>
+    <title>AgroMascotaDesk</title>
     <link rel="stylesheet" href="/static/css/main.css" />
-    <link rel="stylesheet" href="/static/css/layout/main.css" />
+    <link rel="stylesheet" href="/static/css/landing.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400..700;1,400..700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
-    <header>
-      <span>Menu</span>
+    <header class="header">
+      <a href="#" title="Inicio" class="headerLogoBox">
+        <img
+          class="headerLogo"
+          alt="AgroMascotaDesk Logo"
+          title="Centro AgroMascotaDesk"
+          src="/static/assets/agroMascotaDesk-logo.png"
+        />
+        <div>
+          <h2 class="brandTitle">
+            Centro <span class="brandName">AgroMascotaDesk</span>
+          </h2>
+          <span class="brandSubtitle"> Clinica y campo </span>
+        </div>
+      </a>
+
+      <nav class="navBox">
+        <a href="#" class="navLink">Servicios</a>
+        <a href="#" class="navLink">Citas</a>
+        <a href="#" class="navLink">Ubicacion</a>
+      </nav>
+
+      <div class="actionBox">
+        <a href="{% url 'login' %}">
+          <button type="button" id="loginbtn" class="principalBtn">
+            Iniciar sesión
+          </button>
+        </a>
+      </div>
     </header>
 
-    <main>main</main>
-    <footer>
-      <span>footer</span>
+    <main></main>
+    <footer class="footerBox">
+      <div class="footerTop">
+        <a href="#" title="Inicio" class="headerLogoBox">
+          <img
+            class="headerLogo"
+            alt="AgroMascotaDesk Logo"
+            title="Centro AgroMascotaDesk"
+            src="/static/assets/agroMascotaDesk-logo.png"
+          />
+          <div>
+            <h2 class="brandFooterTitle footerBrandName">
+              Centro
+              <span class="footerBrandName">AgroMascotaDesk</span>
+            </h2>
+            <span class="brandFooterSubtitle footerBrandName">
+              Clinica y campo
+            </span>
+          </div>
+        </a>
+
+        <nav class="navFooterBox">
+          <a href="#" class="navFooterLink">Inicio</a>
+          <a href="#" class="navFooterLink">Servicios</a>
+          <a href="#" class="navFooterLink">Citas</a>
+          <a href="#" class="navFooterLink">Ubicacion</a>
+          <a href="#" class="navFooterLink">Portal Clientes</a>
+        </nav>
+      </div>
+
+      <div class="footerDivider"></div>
+
+      <div class="footerBottom">
+        <p class="copy">
+          &copy; 2026 Centro AgroMascotaDesk. Todos los derechos reservados.
+        </p>
+        <p>Diseñado con cercanía para nuestra comunidad rural y urbana.</p>
+      </div>
     </footer>
   </body>
 </html>

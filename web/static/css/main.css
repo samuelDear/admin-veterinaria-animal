@@ -4,11 +4,13 @@
   --yellow-green: #a7c957ff;
   --vanilla-cream: #f2e8cfff;
   --blushed-brick: #bc4749ff;
+  --text: #1f2d22;
 }
 
 * {
   padding: 0;
   margin: 0;
+  box-sizing: border-box;
 }
 
 button {
@@ -20,6 +22,7 @@ button {
   text-transform: capitalize;
   border-radius: 6px;
   transition: 1s;
+  font-family: "Roboto", sans-serif !important;
 }
 
 .principalBtn {
