@@ -1,3 +1,22 @@
+.headerLogin {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 16px;
+  width: calc(100% - 32px);
+  align-items: center;
+}
+
+.headerLogin > nav {
+  display: flex;
+
+  gap: 6px;
+}
+
+.headerLoginBtn {
+  background-color: var(--hunter-green);
+  color: #fff;
+}
+
 .loginMainBox {
   min-height: calc(100vh - 24px);
   padding: 12px;
@@ -51,7 +70,8 @@
 }
 
 .buttonSubmit {
-  margin-top: 14px;
+  margin-top: 10px;
+  width: 100%;
 }
 
 .formBox > div {

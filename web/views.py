@@ -6,6 +6,12 @@ from django.contrib.auth.models import User
 
 # Create your views here.
 
+# LANDING
+def landingView(request):
+    
+    return render(request, 'landing.html')
+    
+
 # RUTAS DE LOGIN, RECUPERAR REGISTRO
 def LoginAuthView(request):
     error = ''

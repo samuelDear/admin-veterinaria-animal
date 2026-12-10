@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="/static/assets/favicon.ico" type="image/x-icon" />
+    <title>Veterinaria - Administracion</title>
+    <link rel="stylesheet" href="/static/css/main.css" />
+    <link rel="stylesheet" href="/static/css/layout/main.css" />
+  </head>
+  <body>
+    <aside>
+      <span>Sidebar</span>
+    </aside>
+
+    <main>
+      <header>
+        <span>Menu</span>
+      </header>
+
+      {% block contenido_dinamico %}{% endblock %}
+
+      <footer>
+        <span>footer</span>
+      </footer>
+    </main>
+  </body>
+</html>

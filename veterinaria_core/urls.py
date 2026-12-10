@@ -19,6 +19,7 @@ from django.urls import path
 from web import views
 
 urlpatterns = [
+    path('', views.landingView, name="landing"),
     path('admin/', admin.site.urls),
     path('login/', views.LoginAuthView, name="login"),
     path('forgot/', views.ForgotView, name="forgot"),
