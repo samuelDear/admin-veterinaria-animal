@@ -11,13 +11,39 @@ from .models import (
     Treatment
 )
 
+# Columnas customizables
+class PetAdmin(admin.ModelAdmin):
+    list_display = ('name', 'birthdate', 'gender', 'sterilized', 'createdat')
+    list_filter = ('name', 'createdat')
+    
+class ProfileAdmin(admin.ModelAdmin):
+    list_display = ('name', 'lastname', 'contactemail', 'createdat')
+
+class AppointmentAdmin(admin.ModelAdmin):
+    list_display = ('scheduled', 'reason', 'createdat')
+    
+class RecipeAdmin(admin.ModelAdmin):
+    list_display = ('id', 'appointmentid', 'createdat')
+
+class TreatmentAdmin(admin.ModelAdmin):
+    list_display = ('id', 'treatid', 'createdat')
+    
+class TreatmenttypeAdmin(admin.ModelAdmin):
+    list_display = ('name', 'createdat')
+    
+class VaccinationstypeAdmin(admin.ModelAdmin):
+    list_display = ('name', 'createdat')
+    
+class VaccinationAdmin(admin.ModelAdmin):
+    list_display = ('serial', 'vactype', 'createdat')
+
 # Register your models here.
-admin.site.register(Profile)
+admin.site.register(Profile, ProfileAdmin)
 admin.site.register(Notification)
-admin.site.register(Pet)
-admin.site.register(Appointment)
-admin.site.register(Recipe)
-admin.site.register(Vaccinationstype)
-admin.site.register(Vaccination)
-admin.site.register(Treatmenttype)
-admin.site.register(Treatment)
+admin.site.register(Pet, PetAdmin)
+admin.site.register(Appointment, AppointmentAdmin)
+admin.site.register(Recipe, RecipeAdmin)
+admin.site.register(Vaccinationstype, VaccinationstypeAdmin)
+admin.site.register(Vaccination, VaccinationAdmin)
+admin.site.register(Treatmenttype, TreatmenttypeAdmin)
+admin.site.register(Treatment, TreatmentAdmin)

@@ -37,8 +37,14 @@ class Profile(models.Model):
         verbose_name = "Dirección",
         max_length = 500
     )
-    createdat = models.DateTimeField(auto_now_add = True)
-    updatedat = models.DateTimeField(auto_now = True)
+    createdat = models.DateTimeField(
+        verbose_name = "Fecha de creación",
+        auto_now_add = True
+    )
+    updatedat = models.DateTimeField(
+        verbose_name = "Fecha de actualización",
+        auto_now = True
+    )
     
     # FK
     userid = models.ForeignKey(
@@ -82,8 +88,14 @@ class Notification(models.Model):
         null = True
     )
     
-    createdat = models.DateTimeField(auto_now_add = True)
-    updatedat = models.DateTimeField(auto_now = True)
+    createdat = models.DateTimeField(
+        verbose_name = "Fecha de creación",
+        auto_now_add = True
+    )
+    updatedat = models.DateTimeField(
+        verbose_name = "Fecha de actualización",
+        auto_now = True
+    )
     
     # FK
     userid = models.ForeignKey(
@@ -156,8 +168,14 @@ class Pet(models.Model):
         default = True
     )
     
-    createdat = models.DateTimeField(auto_now_add = True)
-    updatedat = models.DateTimeField(auto_now = True)
+    createdat = models.DateTimeField(
+        verbose_name = "Fecha de creación",
+        auto_now_add = True
+    )
+    updatedat = models.DateTimeField(
+        verbose_name = "Fecha de actualización",
+        auto_now = True
+    )
     
     # FK
     ownerid = models.ForeignKey(
@@ -165,6 +183,8 @@ class Pet(models.Model):
         on_delete=models.CASCADE,
         verbose_name = "Dueño"
     )
+    
+    
     
     def __str__(self):
         return f"{self.name} ({self.color})"
@@ -188,7 +208,7 @@ class Appointment(models.Model):
         max_length = 3000
     )
     visitdate = models.DateTimeField(
-        verbose_name = "Fecha de cita"
+        verbose_name = "Fecha asistencia de cita"
     )
     
     weight = models.DecimalField(
@@ -210,8 +230,14 @@ class Appointment(models.Model):
         max_length = 3000
     )
     
-    createdat = models.DateTimeField(auto_now_add = True)
-    updatedat = models.DateTimeField(auto_now = True)
+    createdat = models.DateTimeField(
+        verbose_name = "Fecha de creación",
+        auto_now_add = True
+    )
+    updatedat = models.DateTimeField(
+        verbose_name = "Fecha de actualización",
+        auto_now = True
+    )
     
     # FK
     petid = models.ForeignKey(
@@ -226,7 +252,7 @@ class Appointment(models.Model):
     )
     
     def __str__(self):
-        return f"{self.scheduled}"
+        return f"{self.id} {self.reason}"
     
     
 # Recetas
@@ -251,8 +277,14 @@ class Recipe(models.Model):
         verbose_name = "Frecuencia"
     )
 
-    createdat = models.DateTimeField(auto_now_add = True)
-    updatedat = models.DateTimeField(auto_now = True)
+    createdat = models.DateTimeField(
+        verbose_name = "Fecha de creación",
+        auto_now_add = True
+    )
+    updatedat = models.DateTimeField(
+        verbose_name = "Fecha de actualización",
+        auto_now = True
+    )
     
     # FK
     appointmentid = models.ForeignKey(
@@ -281,8 +313,14 @@ class Vaccinationstype(models.Model):
         max_length = 1000
     )
 
-    createdat = models.DateTimeField(auto_now_add = True)
-    updatedat = models.DateTimeField(auto_now = True)
+    createdat = models.DateTimeField(
+        verbose_name = "Fecha de creación",
+        auto_now_add = True
+    )
+    updatedat = models.DateTimeField(
+        verbose_name = "Fecha de actualización",
+        auto_now = True
+    )
     
     def __str__(self):
         return f"{self.name}"
@@ -322,8 +360,14 @@ class Vaccination(models.Model):
         max_length = 3000
     )
     
-    createdat = models.DateTimeField(auto_now_add = True)
-    updatedat = models.DateTimeField(auto_now = True)
+    createdat = models.DateTimeField(
+        verbose_name = "Fecha de creación",
+        auto_now_add = True
+    )
+    updatedat = models.DateTimeField(
+        verbose_name = "Fecha de actualización",
+        auto_now = True
+    )
     
     # FK
     vactype = models.ForeignKey(
@@ -356,8 +400,14 @@ class Treatmenttype(models.Model):
         max_length = 1000
     )
 
-    createdat = models.DateTimeField(auto_now_add = True)
-    updatedat = models.DateTimeField(auto_now = True)
+    createdat = models.DateTimeField(
+        verbose_name = "Fecha de creación",
+        auto_now_add = True
+    )
+    updatedat = models.DateTimeField(
+        verbose_name = "Fecha de actualización",
+        auto_now = True
+    )
     
     def __str__(self):
         return f"{self.name}"
@@ -374,8 +424,14 @@ class Treatment(models.Model):
         max_length = 3000
     )
     
-    createdat = models.DateTimeField(auto_now_add = True)
-    updatedat = models.DateTimeField(auto_now = True)
+    createdat = models.DateTimeField(
+        verbose_name = "Fecha de creación",
+        auto_now_add = True
+    )
+    updatedat = models.DateTimeField(
+        verbose_name = "Fecha de actualización",
+        auto_now = True
+    )
     
     # FK
     treatid = models.ForeignKey(
