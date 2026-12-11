@@ -1,0 +1,18 @@
+{% extends 'auth/loginbase.html' %} {% block contenido_dinamico %}
+<div class="loginBox">
+  <div class="vetImageBox"></div>
+  <div class="loginFormBox">
+    <h2 class="loginTitleText">Registro</h2>
+
+    <form method="post" class="formBox">
+      {% csrf_token %}
+      <button type="submit" class="principalBtn buttonSubmit">Entrar</button>
+    </form>
+
+    <p class="loginFooterText">
+      Volver a
+      <a href="{% url 'login' %}" title="Iniciar sesion">Inicia sesion</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

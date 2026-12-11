@@ -77,6 +77,16 @@ def ChangePwdView(request):
         
         return render(request, 'auth/change.html', {'form': form})
     
+def RegisterView(request):
+    
+    if request.method == "POST":
+        form = ChangeForm(request.POST)
+        
+    else:
+        form = ChangeForm()
+        
+        return render(request, 'auth/register.html', {'form': form})
+    
     
 # AUTHENTICATED ROUTES
 # Home
@@ -93,7 +103,7 @@ def PetsListView(request):
     
     return render(request, 'home/pets/petsList.html', {'list': pets})
 
-#@login_required
+@login_required
 def PetsFormView(request):
     error = ''
         

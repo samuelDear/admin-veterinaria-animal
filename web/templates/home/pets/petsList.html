@@ -1,6 +1,10 @@
 {% extends 'home/homelayout.html' %} {% block contenido_dinamico %}
 <div>
-  <h2>Listado de mascotas</h2>
+  <div>
+    <h2>Listado de mascotas</h2>
+
+    <a href="{% url 'createPets' %}">Crear Mascota</a>
+  </div>
 
   <ul>
     {% for pet in list %}
