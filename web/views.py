@@ -4,7 +4,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth import login, authenticate
 from django.contrib.auth.models import User
 
-from .models import Pet
+from .models import Pet, Appointment
 
 # Create your views here.
 
@@ -152,3 +152,11 @@ def AppointmentCreateView(request):
         form = AppointmentForm()
     
         return render(request, 'home/appointments/appointmentsForm.html', {'form': form})
+    
+@login_required
+def AppointmentListView(request):
+    appointments = Appointment.objects.all()
+        
+    print('Appointment', appointments)
+    
+    return render(request, 'home/appointments/appointmentsList.html', {'list': appointments})
