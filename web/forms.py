@@ -1,6 +1,6 @@
 from django import forms
 from django.contrib.auth.models import User
-from .models import GENDER
+from .models import Pet
 
 import datetime
 
@@ -57,7 +57,7 @@ class ChangeForm(forms.Form):
     
 
 # PETS
-class PetsForm(forms.Form):
+class PetsForm(forms.ModelForm):
     name = forms.CharField(
         label = "Nombre",
         max_length = 254,
@@ -76,14 +76,13 @@ class PetsForm(forms.Form):
         })
     )
     
-    gender = forms.ChoiceField(
-        choices = GENDER,
-        label = "Género",
-        required = True,
-    )
-    
     birthdate = forms.DateField(
-        initial = datetime.date.today
+        initial=datetime.date.today,
+        label="Fecha de nacimiento",
+        widget=forms.DateInput(
+            format="%Y-%m-%d",
+            attrs={"type": "date"}
+        ),
     )
     
     microchip = forms.CharField(
@@ -117,3 +116,16 @@ class PetsForm(forms.Form):
         })
     )
     
+    
+    class Meta:
+        model = Pet
+        fields = [
+            "name",
+            "color",
+            "gender",
+            "birthdate",
+            "microchip",
+            "sterilized",
+            "species",
+            "notes",
+        ]

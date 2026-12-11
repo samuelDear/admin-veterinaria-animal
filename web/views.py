@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from .forms import LoginUsuarioForm, ForgotForm, ChangeForm, PetsForm
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import login, authenticate
@@ -116,5 +116,23 @@ def PetsFormView(request):
             return render(request, 'home/pets/petsForm.html', {'form': form, 'error': error})
     else:   
         form = PetsForm()
+    
+        return render(request, 'home/pets/petsForm.html', {'form': form})
+    
+    
+@login_required
+def PetsFormEditView(request, petid):
+    error = ''
+    
+    petRes = get_object_or_404(Pet, id=petid)
+    if request.method == "POST":
+        form = PetsForm(request.POST, instance = petRes)
+        if form.is_valid():
+            print(form.cleaned_data)
+
+            # Mostramos el error
+            return render(request, 'home/pets/petsForm.html', {'form': form, 'error': error})
+    else:   
+        form = PetsForm(instance = petRes)
     
         return render(request, 'home/pets/petsForm.html', {'form': form})

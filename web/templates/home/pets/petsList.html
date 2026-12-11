@@ -8,7 +8,9 @@
 
   <ul>
     {% for pet in list %}
-    <li>{{ pet.name }}</li>
+    <li>
+      <a href="/home/pets/edit/{{ pet.id }}/">{{ pet.name }} </a>
+    </li>
     {% endfor %}
   </ul>
 </div>
