@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from .forms import LoginUsuarioForm, ForgotForm, ChangeForm, PetsForm
+from .forms import LoginUsuarioForm, ForgotForm, ChangeForm, PetsForm, AppointmentForm
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import login, authenticate
 from django.contrib.auth.models import User
@@ -136,3 +136,19 @@ def PetsFormEditView(request, petid):
         form = PetsForm(instance = petRes)
     
         return render(request, 'home/pets/petsForm.html', {'form': form})
+    
+@login_required
+def AppointmentCreateView(request):
+    error = ''
+    
+    if request.method == "POST":
+        form = AppointmentForm(request.POST)
+        if form.is_valid():
+            print(form.cleaned_data)
+
+            # Mostramos el error
+            return render(request, 'home/appointments/appointmentsForm.html', {'form': form, 'error': error})
+    else:   
+        form = AppointmentForm()
+    
+        return render(request, 'home/appointments/appointmentsForm.html', {'form': form})

@@ -1,6 +1,6 @@
 from django import forms
 from django.contrib.auth.models import User
-from .models import Pet
+from .models import Pet, Appointment
 
 import datetime
 
@@ -137,3 +137,96 @@ class PetsForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
         self.fields["ownerid"].required = True
         self.fields["ownerid"].empty_label = "Seleccione un dueño..."
+        
+        
+class AppointmentForm(forms.ModelForm):
+    scheduled = forms.DateTimeField(
+        label = "Fecha de cita",
+        required = True,
+        widget = forms.DateTimeInput(
+            format='%Y-%m-%dT%H:%M',
+            attrs={
+                'type': 'datetime-local',
+                'placeholder': 'Ingrese',
+            },    
+        )
+    )
+    
+    reason = forms.CharField(
+        label="Motivo de cita",
+        max_length = 1000,
+        required = True,
+        widget = forms.TextInput(attrs={
+            'placeholder': 'Ingrese',
+        })
+    )
+    
+    notes = forms.CharField(
+        label = "Notas",
+        max_length = 3000,
+        required = False,
+        widget = forms.TextInput(attrs={
+            'placeholder': 'Ingrese',
+        })
+    )
+    
+    weight = forms.DecimalField(
+        label = "Peso",
+        required = True,
+        widget = forms.TextInput(attrs={
+            'placeholder': '0.0',
+        })
+    )
+    
+    symptoms = forms.CharField(
+        label = "Sintomas",
+        max_length = 500,
+        required = True,
+        widget = forms.TextInput(attrs={
+            'placeholder': 'Ingrese',
+        })
+    )
+    
+    diagnosis = forms.CharField(
+        label = "Diagnosticos",
+        max_length = 500,
+        required = True,
+        widget = forms.TextInput(attrs={
+            'placeholder': 'Ingrese',
+        })
+    )
+    
+    observations = forms.CharField(
+        label = "Observaciones",
+        max_length = 3000,
+        required = False,
+        widget = forms.TextInput(attrs={
+            'placeholder': 'Ingrese',
+        })
+    )
+    
+    petid = forms.Select()
+    
+    veterinarianid = forms.Select()
+    
+    class Meta:
+        model = Appointment
+        fields = [
+            "scheduled",
+            "reason",
+            "notes",
+            "weight",
+            "symptoms",
+            "diagnosis",
+            "observations",
+            'petid',
+            "veterinarianid"
+        ]
+        
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["petid"].required = True
+        self.fields["petid"].empty_label = "Seleccione una mascota..."
+                    
+        self.fields["veterinarianid"].required = True
+        self.fields["veterinarianid"].empty_label = "Seleccione un veterinario..."

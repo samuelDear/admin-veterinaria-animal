@@ -1,0 +1,7 @@
+{% extends 'home/homelayout.html' %} {% block contenido_dinamico %}
+<div>
+  <h2>Formulario de citas</h2>
+
+  {% csrf_token %} {{ form }}
+</div>
+{% endblock %}

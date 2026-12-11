@@ -1,0 +1,17 @@
+{% extends 'home/homelayout.html' %} {% block contenido_dinamico %}
+<div>
+  <div>
+    <h2>Listado de citas</h2>
+
+    <a href="{% url 'createPets' %}">Crear cita</a>
+  </div>
+
+  <ul>
+    {% for appoint in list %}
+    <li>
+      <a href="/home/appointment/edit/{{ appoint.id }}/">{{ appoint.name }} </a>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}
