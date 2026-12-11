@@ -160,3 +160,20 @@ def AppointmentListView(request):
     print('Appointment', appointments)
     
     return render(request, 'home/appointments/appointmentsList.html', {'list': appointments})
+
+@login_required
+def AppointmentEditView(request, appid):
+    error = ''
+    
+    appRes = get_object_or_404(Appointment, id=appid)
+    if request.method == "POST":
+        form = AppointmentForm(request.POST, instance = appRes)
+        if form.is_valid():
+            print(form.cleaned_data)
+
+            # Mostramos el error
+            return render(request, 'home/appointments/appointmentsForm.html', {'form': form, 'error': error})
+    else:   
+        form = AppointmentForm(instance = appRes)
+    
+        return render(request, 'home/appointments/appointmentsForm.html', {'form': form})
