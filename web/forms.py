@@ -116,6 +116,8 @@ class PetsForm(forms.ModelForm):
         })
     )
     
+    ownerid = forms.Select(
+    )
     
     class Meta:
         model = Pet
@@ -128,4 +130,10 @@ class PetsForm(forms.ModelForm):
             "sterilized",
             "species",
             "notes",
+            "ownerid"
         ]
+        
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["ownerid"].required = True
+        self.fields["ownerid"].empty_label = "Seleccione un dueño..."
