@@ -9,21 +9,37 @@
   </head>
   <body>
     <aside>
-      <span>Sidebar</span>
+      <div class="sidebarLogoBox">
+        <img src="/static/assets/agroMascotaDesk-logo.png" />
+      </div>
 
-      <a href="{% url 'petslist' %}">Mascotas</a>
-      <a href="{% url 'appointmentsList' %}">Citas</a>
+      <div class="sidebarDivider"></div>
+
+      <a href="{% url 'petslist' %}" class="sidebarItem">Mascotas</a>
+      <a href="{% url 'appointmentsList' %}" class="sidebarItem">Citas</a>
     </aside>
 
     <main>
-      <header>
-        <span>Menu</span>
+      <header class="headerAuth">
+        <div class="headerBurguerBox">
+          <img src="/static/assets/menuBurguer.svg" alt="Menu" title="Menu" />
+          <span class="headerBurguerTitle">AgroMascotaDesk</span>
+        </div>
+
+        <div>
+          <img src="/static/assets/logoutIc.svg" class="headerLogoutIc" />
+        </div>
       </header>
 
-      {% block contenido_dinamico %}{% endblock %}
+      <section class="contentMainBox">
+        {% block contenido_dinamico %}{% endblock %}
+      </section>
 
-      <footer>
-        <span>footer</span>
+      <footer class="footerBox">
+        <span class="footerCopyText"
+          >&copy; 2026 Centro AgroMascotaDesk. Todos los derechos
+          reservados.</span
+        >
       </footer>
     </main>
   </body>
