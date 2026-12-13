@@ -1,0 +1,15 @@
+{% extends 'home/homelayout.html' %} {% block contenido_dinamico %}
+<div>
+  <div>
+    <h2>Listado de Vacunaciones</h2>
+  </div>
+
+  <ul>
+    {% for vacc in list %}
+    <li>
+      <a href="/home/pets/edit/{{ vacc.id }}/">{{ vacc.serial }} </a>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

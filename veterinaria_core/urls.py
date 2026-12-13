@@ -33,6 +33,15 @@ urlpatterns = [
     path('home/pets/create/', views.PetsFormView, name="createPets"),
     path('home/pets/edit/<str:petid>/', views.PetsFormEditView, name="editPets"),
     
+    # RECIPES
+    path('home/recipes/', views.RecipesListView, name="recipeList"),
+    
+    # VACCINATIONS
+    path('home/vaccinations/', views.VaccinationsListView, name="vaccList"),
+    
+    # TREATMENTS
+    path('home/treatments/', views.TreatmentListView, name="treatmentList"),
+    
     # APPOINTMENTS
     path('home/appointments/', views.AppointmentListView, name="appointmentsList"),
     path('home/appointments/create/', views.AppointmentCreateView, name="appointmentsCreate"),

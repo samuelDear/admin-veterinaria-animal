@@ -4,7 +4,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth import login, authenticate
 from django.contrib.auth.models import User
 
-from .models import Pet, Appointment
+from .models import Pet, Appointment, Recipe, Vaccination, Treatment
 
 # Create your views here.
 
@@ -177,3 +177,28 @@ def AppointmentEditView(request, appid):
         form = AppointmentForm(instance = appRes)
     
         return render(request, 'home/appointments/appointmentsForm.html', {'form': form})
+    
+    
+@login_required
+def RecipesListView(request):
+    recipes = Recipe.objects.all()
+        
+    print('recipes', recipes)
+    
+    return render(request, 'home/recipes/recipeList.html', {'list': recipes})
+
+@login_required
+def VaccinationsListView(request):
+    vacc = Vaccination.objects.all()
+        
+    print('vacc', vacc)
+    
+    return render(request, 'home/vaccinations/vaccList.html', {'list': vacc})
+
+@login_required
+def TreatmentListView(request):
+    treat = Treatment.objects.all()
+        
+    print('treat', treat)
+    
+    return render(request, 'home/treatments/treatmentList.html', {'list': treat})

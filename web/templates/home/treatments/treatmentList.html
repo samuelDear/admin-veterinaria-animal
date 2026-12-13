@@ -1,0 +1,15 @@
+{% extends 'home/homelayout.html' %} {% block contenido_dinamico %}
+<div>
+  <div>
+    <h2>Listado de Tratamientos</h2>
+  </div>
+
+  <ul>
+    {% for treat in list %}
+    <li>
+      <a href="/home/pets/edit/{{ treat.id }}/">{{ treat.id }} </a>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}
