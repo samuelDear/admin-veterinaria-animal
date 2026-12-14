@@ -51,6 +51,23 @@ button {
   color: #fff;
 }
 
+.cancelBtn {
+  background-color: transparent;
+  font-weight: 500;
+  color: var(--blushed-brick);
+  border: 1px solid var(--blushed-brick);
+}
+
+.cancelBtn:hover {
+  opacity: 0.85;
+}
+
+.cancelBtn:active {
+  background-color: #ddd;
+  opacity: 1;
+  color: var(--text);
+}
+
 a {
   color: #1a73e8;
 }

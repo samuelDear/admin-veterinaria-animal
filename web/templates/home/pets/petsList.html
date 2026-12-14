@@ -1,17 +1,33 @@
 {% extends 'home/homelayout.html' %} {% block contenido_dinamico %}
-<div>
-  <div>
-    <h2>Listado de mascotas</h2>
+<div class="mainBoxContent">
+  <div class="titleBox">
+    <h2 class="titleView">Listado de mascotas</h2>
 
-    <a href="{% url 'createPets' %}">Crear Mascota</a>
+    <a
+      class="titleButtonAdd"
+      title="Agregar mascotas"
+      href="{% url 'createPets' %}"
+      >Crear Mascota</a
+    >
   </div>
 
-  <ul>
+  <div class="listCardBox">
     {% for pet in list %}
-    <li>
-      <a href="/home/pets/edit/{{ pet.id }}/">{{ pet.name }} </a>
-    </li>
+    <div class="cardItemBox">
+      <span class="cardTitle">{{ pet.name }}</span>
+      <div class="cardDetail">
+        <span>Genero: <b>{{ pet.gender }}</b></span>
+        <span>Raza: <b>{{ pet.species }}</b></span>
+        <span>Dueño: <b>{{ pet.ownerid }}</b></span>
+      </div>
+
+      <div class="cardActionBox">
+        <a href="/home/pets/edit/{{ pet.id }}/" title="Editar Mascota">
+          <img class="editIcon" src="/static/assets/editIc.svg" alt="Editar" />
+        </a>
+      </div>
+    </div>
     {% endfor %}
-  </ul>
+  </div>
 </div>
 {% endblock %}

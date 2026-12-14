@@ -109,11 +109,14 @@ def PetsFormView(request):
         
     if request.method == "POST":
         form = PetsForm(request.POST)
+        print(form.is_valid())
+        print(form.cleaned_data)
         if form.is_valid():
-            print(form.cleaned_data)
+            form.save()
+            return redirect('petslist')
 
-            # Mostramos el error
-            return render(request, 'home/pets/petsForm.html', {'form': form, 'error': error})
+        # Mostramos el error
+        return render(request, 'home/pets/petsForm.html', {'form': form, 'error': error})
     else:   
         form = PetsForm()
     
@@ -127,11 +130,14 @@ def PetsFormEditView(request, petid):
     petRes = get_object_or_404(Pet, id=petid)
     if request.method == "POST":
         form = PetsForm(request.POST, instance = petRes)
+        print(form.is_valid())
+        print(form.cleaned_data)
         if form.is_valid():
-            print(form.cleaned_data)
+            form.save()
+            return redirect('petslist')
 
-            # Mostramos el error
-            return render(request, 'home/pets/petsForm.html', {'form': form, 'error': error})
+        # Mostramos el error
+        return render(request, 'home/pets/petsForm.html', {'form': form, 'error': error})
     else:   
         form = PetsForm(instance = petRes)
     
