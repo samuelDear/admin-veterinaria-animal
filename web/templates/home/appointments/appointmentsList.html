@@ -1,19 +1,31 @@
 {% extends 'home/homelayout.html' %} {% block contenido_dinamico %}
-<div>
-  <div>
-    <h2>Listado de citas</h2>
+<div class="mainBoxContent">
+  <div class="titleBox">
+    <h2 class="titleView">Listado de citas</h2>
 
-    <a href="{% url 'appointmentsCreate' %}">Crear cita</a>
+    <a
+      class="titleButtonAdd"
+      title="Agregar cita"
+      href="{% url 'appointmentsCreate' %}"
+      >Crear Cita</a
+    >
   </div>
 
-  <ul>
+  <div class="listCardBox">
     {% for appoint in list %}
-    <li>
-      <a href="/home/appointments/edit/{{ appoint.id }}/"
-        >{{ appoint.reason }}
-      </a>
-    </li>
+    <div class="cardItemBox">
+      <span class="cardTitle">Cita</span>
+      <div class="cardDetail">
+        <span>Motivo: <b>{{ appoint.reason }}</b></span>
+      </div>
+
+      <div class="cardActionBox">
+        <a href="/home/appointments/edit/{{ appoint.id }}/" title="Editar Cita">
+          <img class="editIcon" src="/static/assets/editIc.svg" alt="Editar" />
+        </a>
+      </div>
+    </div>
     {% endfor %}
-  </ul>
+  </div>
 </div>
 {% endblock %}

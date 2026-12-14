@@ -149,11 +149,14 @@ def AppointmentCreateView(request):
     
     if request.method == "POST":
         form = AppointmentForm(request.POST)
+        print(form.is_valid())
+        print(form.cleaned_data)
         if form.is_valid():
-            print(form.cleaned_data)
+            form.save()
+            return redirect('appointmentsList')
 
-            # Mostramos el error
-            return render(request, 'home/appointments/appointmentsForm.html', {'form': form, 'error': error})
+        # Mostramos el error
+        return render(request, 'home/appointments/appointmentsForm.html', {'form': form, 'error': error})
     else:   
         form = AppointmentForm()
     
@@ -174,11 +177,14 @@ def AppointmentEditView(request, appid):
     appRes = get_object_or_404(Appointment, id=appid)
     if request.method == "POST":
         form = AppointmentForm(request.POST, instance = appRes)
+        print(form.is_valid())
+        print(form.cleaned_data)
         if form.is_valid():
-            print(form.cleaned_data)
+            form.save()
+            return redirect('appointmentsList')
 
-            # Mostramos el error
-            return render(request, 'home/appointments/appointmentsForm.html', {'form': form, 'error': error})
+        # Mostramos el error
+        return render(request, 'home/appointments/appointmentsForm.html', {'form': form, 'error': error})
     else:   
         form = AppointmentForm(instance = appRes)
     

@@ -2,6 +2,15 @@
 <div>
   <h2>Formulario de citas</h2>
 
-  {% csrf_token %} {{ form }}
+  <form method="post">
+    {% csrf_token %} {{ form }}
+
+    <div class="actionBox">
+      <a href="{% url 'appointmentsList' %}" title="Volver">
+        <button type="button" class="cancelBtn">Cancelar</button>
+      </a>
+      <button type="submit" class="principalBtn">Guardar</button>
+    </div>
+  </form>
 </div>
 {% endblock %}
