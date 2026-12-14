@@ -39,9 +39,13 @@
           <span class="headerBurguerTitle">AgroMascotaDesk</span>
         </div>
 
-        <div>
-          <img src="/static/assets/logoutIc.svg" class="headerLogoutIc" />
-        </div>
+        <a href="{% url 'logout' %}" title="Cerrar sesion">
+          <img
+            src="/static/assets/logoutIc.svg"
+            class="headerLogoutIc"
+            alt="Logout"
+          />
+        </a>
       </header>
 
       <section class="contentMainBox">

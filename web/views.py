@@ -1,7 +1,7 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from .forms import LoginUsuarioForm, ForgotForm, ChangeForm, PetsForm, AppointmentForm, VaccTypesForm, TreatTypesForm
 from django.contrib.auth.decorators import login_required
-from django.contrib.auth import login, authenticate
+from django.contrib.auth import login, authenticate, logout
 from django.contrib.auth.models import User
 
 from .models import Pet, Appointment, Recipe, Vaccination, Treatment, Vaccinationstype, Treatmenttype
@@ -313,3 +313,7 @@ def TreatTypesEditView(request, treattypeid):
     
         return render(request, 'home/treatTypes/treatTypesForm.html', {'form': form})
     
+
+def LogoutView(request):
+    logout(request)
+    return redirect('login')
