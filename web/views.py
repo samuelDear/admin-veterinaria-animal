@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from .forms import LoginUsuarioForm, ForgotForm, ChangeForm, PetsForm, AppointmentForm, VaccTypesForm, TreatTypesForm, RegisterUserForm
+from .forms import LoginUsuarioForm, ForgotForm, ChangeForm, PetsForm, AppointmentForm, VaccTypesForm, TreatTypesForm, RegisterUserForm, ProfileForm
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import login, authenticate, logout
 from django.contrib.auth.models import User
@@ -372,3 +372,31 @@ def TreatTypesEditView(request, treattypeid):
 def LogoutView(request):
     logout(request)
     return redirect('login')
+
+
+@login_required
+def ProfileListView(request):
+    users = Profile.objects.all()
+        
+    print('users', users)
+    
+    return render(request, 'home/users/userList.html', {'list': users})
+
+@login_required
+def ProfileCreateFormView(request):    
+    error = ''
+
+    if request.method == "POST":
+        form = ProfileForm(request.POST)
+        print(form.is_valid())
+        print(form.cleaned_data)
+        if form.is_valid():
+            pass
+
+        # Mostramos el error
+        return render(request, 'home/users/userForm.html', {'form': form, 'error': error})
+    else:   
+        form = ProfileForm()
+    
+        return render(request, 'home/users/userForm.html', {'form': form})
+    

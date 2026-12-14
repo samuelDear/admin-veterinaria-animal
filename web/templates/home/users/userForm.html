@@ -1,0 +1,16 @@
+{% extends 'home/homelayout.html' %} {% block contenido_dinamico %}
+<div>
+  <h2>Formulario de Usuario</h2>
+
+  <form method="post">
+    {% csrf_token %} {{ form }}
+
+    <div class="actionBox">
+      <a href="{% url 'usersList' %}" title="Volver">
+        <button type="button" class="cancelBtn">Cancelar</button>
+      </a>
+      <button type="submit" class="principalBtn">Guardar</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -29,6 +29,11 @@ urlpatterns = [
     path('home/', views.HomeView, name="home"),
     path('logout/', views.LogoutView, name='logout'),
     
+    # USERS
+    path('home/users/', views.ProfileListView, name="usersList"),
+    path('home/users/create/', views.ProfileCreateFormView, name="createUserForm"),
+    
+    
     # PETS
     path('home/pets/', views.PetsListView, name="petslist"),
     path('home/pets/create/', views.PetsFormView, name="createPets"),

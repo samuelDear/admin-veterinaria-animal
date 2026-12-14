@@ -1,0 +1,17 @@
+{% extends 'home/homelayout.html' %} {% block contenido_dinamico %}
+<div>
+  <div>
+    <h2>Listado de Usuarios</h2>
+
+    <a href="{% url 'createUserForm' %}">Crear Usuario</a>
+  </div>
+
+  <ul>
+    {% for user in list %}
+    <li>
+      <a href="/home/users/edit/{{ user.id }}/">{{ user.name }} </a>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

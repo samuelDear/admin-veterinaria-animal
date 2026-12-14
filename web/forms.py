@@ -1,6 +1,6 @@
 from django import forms
 from django.contrib.auth.models import User
-from .models import Pet, Appointment, Vaccinationstype, Treatmenttype
+from .models import Pet, Appointment, Vaccinationstype, Treatmenttype, Profile
 
 import datetime
 
@@ -353,3 +353,53 @@ class TreatTypesForm(forms.ModelForm):
             "dsc"
         ]
        
+# Profile
+class ProfileForm(forms.ModelForm):
+    name = forms.CharField(
+        label = "Nombre",
+        max_length = 254,
+        required = True,
+        widget = forms.TextInput(attrs={
+            'placeholder': 'Ingrese',
+        })
+    )
+    
+    lastname = forms.CharField(
+        label = "Apellido",
+        max_length = 254,
+        required = True,
+        widget = forms.TextInput(attrs={
+            'placeholder': 'Ingrese',
+        })
+    )
+    email = forms.EmailField(
+        label = "Correo electronico",
+        max_length = 254,
+        required = True,
+        widget = forms.TextInput(attrs={
+            'placeholder': 'Ej. correo@gmail.com',
+        })
+    )
+    phone = forms.CharField(
+        label = "Teléfono",
+        max_length = 64,
+        required = True,
+        widget = forms.TextInput(attrs={
+            'placeholder': 'Ingrese',
+        })
+    )
+    
+    address = forms.CharField(
+        label = "Dirección",
+        max_length = 500,
+        required = True,
+        widget = forms.TextInput(attrs={
+            'placeholder': 'Ingrese una dirección',
+        })
+    )
+    
+    class Meta:
+        model = Profile
+        fields = [
+            "name"
+        ]
