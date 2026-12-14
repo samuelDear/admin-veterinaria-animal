@@ -27,6 +27,63 @@ class LoginUsuarioForm(forms.Form):
         })
     )
     
+class RegisterUserForm(forms.Form):
+    email = forms.EmailField(
+        label = "Correo electronico",
+        max_length = 254,
+        required = True,
+        widget = forms.TextInput(attrs={
+            'placeholder': 'Ej. correo@gmail.com',
+        })
+    )
+    name = forms.CharField(
+        label = "Nombre",
+        max_length = 254,
+        required = True,
+        widget = forms.TextInput(attrs={
+            'placeholder': 'Ingrese',
+        })
+    )
+    lastname = forms.CharField(
+        label = "Apellidos",
+        max_length = 254,
+        required = True,
+        widget = forms.TextInput(attrs={
+            'placeholder': 'Ingrese',
+        })
+    )
+    phone = forms.CharField(
+        label = "Teléfono",
+        max_length = 64,
+        required = True,
+        widget = forms.TextInput(attrs={
+            'placeholder': 'Ingrese',
+        })
+    )
+    address = forms.CharField(
+        label = "Dirección",
+        max_length = 500,
+        required = True,
+        widget = forms.TextInput(attrs={
+            'placeholder': 'Ingrese una dirección',
+        })
+    )
+    pwd = forms.CharField(
+        label = "Contraseña",
+        max_length = 254,
+        required = True,
+        widget = PasswordInput(attrs={
+            'placeholder': '*******',
+        })
+    )
+    repwd = forms.CharField(
+        label = "Confirmar Contraseña",
+        max_length = 254,
+        required = True,
+       widget = PasswordInput(attrs={
+            'placeholder': '*******',
+       })
+    )
 class ForgotForm(forms.Form):
     email = forms.EmailField(
         label = "Correo electronico",

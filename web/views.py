@@ -1,10 +1,10 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from .forms import LoginUsuarioForm, ForgotForm, ChangeForm, PetsForm, AppointmentForm, VaccTypesForm, TreatTypesForm
+from .forms import LoginUsuarioForm, ForgotForm, ChangeForm, PetsForm, AppointmentForm, VaccTypesForm, TreatTypesForm, RegisterUserForm
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import login, authenticate, logout
 from django.contrib.auth.models import User
 
-from .models import Pet, Appointment, Recipe, Vaccination, Treatment, Vaccinationstype, Treatmenttype
+from .models import Pet, Appointment, Recipe, Vaccination, Treatment, Vaccinationstype, Treatmenttype, Profile
 
 # Create your views here.
 
@@ -58,7 +58,7 @@ def LoginAuthView(request):
         form = LoginUsuarioForm()
     
         return render(request, 'auth/login.html', {'form': form})
-    
+
 # Olvide clave
 def ForgotView(request):
     
@@ -78,12 +78,67 @@ def ChangePwdView(request):
         return render(request, 'auth/change.html', {'form': form})
     
 def RegisterView(request):
+    error = ''
     
     if request.method == "POST":
-        form = ChangeForm(request.POST)
+        form = RegisterUserForm(request.POST)
         
+        print("isvalid", form.is_valid())
+        print(form.cleaned_data)
+        print('errors', form.errors)
+        
+        if form.is_valid():
+            pwd = form.cleaned_data['pwd']
+            email = form.cleaned_data['email']
+            name  = form.cleaned_data['name']
+            lastname = form.cleaned_data['lastname']
+            phone = form.cleaned_data['phone']
+            address = form.cleaned_data['address']
+            username = name.lower()
+            # Validamos si las claves coinciden
+            if pwd != form.cleaned_data['repwd']:
+                error = 'Las contraseñas no coinciden'
+                
+            # Si coinciden vamos a register el usuario
+            user = User.objects.create_user(username, email, pwd)
+            
+            print(user)
+            
+            # Creamos ahora su profile
+            profile = Profile(
+                name = name,
+                lastname = lastname,
+                contactemail = email,
+                phone = phone,
+                address = address,
+                userid = user
+            )
+            
+            profile.save()
+            
+            
+            
+            # Si lllegamos aqui, hacemos login con las utilidades de django a ver si pasa la clave
+            userAuth = authenticate(
+                request,
+                username = username,
+                password = pwd
+            )
+                            
+            # Si es None, no es valido por LO QUE SEA
+            if userAuth != None:
+                # Si error tiene algo, es que fallo...
+                if error:
+                    return render(request, 'auth/register.html', {'form': form, 'error': error})
+                    
+                login(request, userAuth)
+                return redirect('home')
+            
+        
+        # Si llega aqui mostramos el error
+        return render(request, 'auth/register.html', {'form': form, 'error': error})
     else:
-        form = ChangeForm()
+        form = RegisterUserForm()
         
         return render(request, 'auth/register.html', {'form': form})
     

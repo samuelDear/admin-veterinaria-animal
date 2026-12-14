@@ -1,18 +1,34 @@
 {% extends 'auth/loginbase.html' %} {% block contenido_dinamico %}
 <div class="loginBox">
-  <div class="vetImageBox"></div>
-  <div class="loginFormBox">
+  <div class="registerMainBox">
     <h2 class="loginTitleText">Registro</h2>
 
-    <form method="post" class="formBox">
-      {% csrf_token %}
-      <button type="submit" class="principalBtn buttonSubmit">Entrar</button>
-    </form>
+    <form method="post" class="formBoxWrapper">
+      <!-- Error -->
+      {% if error %}
+      <p class="formErrorMsg">{{ error }}</p>
+      {% endif %}
 
-    <p class="loginFooterText">
-      Volver a
-      <a href="{% url 'login' %}" title="Iniciar sesion">Inicia sesion</a>
-    </p>
+      <div class="registerFormBox">
+        {% csrf_token %} {% for field in form %}
+
+        <div class="registerInputBox">{{ field.label_tag }}{{ field }}</div>
+
+        {% endfor %}
+      </div>
+
+      <div class="registerActionBox">
+        <a href="{% url 'login' %}" title="Regresar">
+          <button type="button" class="cancelBtn registerButtons">
+            Volver
+          </button>
+        </a>
+
+        <button type="submit" class="principalBtn registerButtons">
+          Registrarse
+        </button>
+      </div>
+    </form>
   </div>
 </div>
 {% endblock %}
