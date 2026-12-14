@@ -3,13 +3,15 @@
   <div>
     <h2>Listado de Tipos de Vacunas</h2>
 
-    <a href="{% url 'createPets' %}">Crear Tipo de Vacunas</a>
+    <a href="{% url 'createVaccTypes' %}">Crear Tipo de Vacunas</a>
   </div>
 
   <ul>
     {% for vaccType in list %}
     <li>
-      <a href="/home/pets/edit/{{ vaccType.id }}/">{{ vaccType.name }} </a>
+      <a href="/home/typesvaccinations/edit/{{ vaccType.id }}/"
+        >{{ vaccType.name }}
+      </a>
     </li>
     {% endfor %}
   </ul>

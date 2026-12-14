@@ -1,6 +1,6 @@
 from django import forms
 from django.contrib.auth.models import User
-from .models import Pet, Appointment
+from .models import Pet, Appointment, Vaccinationstype, Treatmenttype
 
 import datetime
 
@@ -230,3 +230,60 @@ class AppointmentForm(forms.ModelForm):
                     
         self.fields["veterinarianid"].required = True
         self.fields["veterinarianid"].empty_label = "Seleccione un veterinario..."
+        
+        
+        
+# Tipos de vacunas
+class VaccTypesForm(forms.ModelForm):
+    name = forms.CharField(
+        label = "Nombre",
+        max_length = 254,
+        required = True,
+        widget = forms.TextInput(attrs={
+            'placeholder': 'Ingrese',
+        })
+    )
+
+    dsc = forms.CharField(
+        label = "Descripción",
+        max_length = 1000,
+        required = False,
+        widget = forms.TextInput(attrs={
+            'placeholder': 'Ingrese',
+        })
+    )
+    
+    class Meta:
+        model = Vaccinationstype
+        fields = [
+            "name",
+            "dsc"
+        ]
+        
+# Tipos de vacunas
+class TreatTypesForm(forms.ModelForm):
+    name = forms.CharField(
+        label = "Nombre",
+        max_length = 254,
+        required = True,
+        widget = forms.TextInput(attrs={
+            'placeholder': 'Ingrese',
+        })
+    )
+
+    dsc = forms.CharField(
+        label = "Descripción",
+        max_length = 1000,
+        required = False,
+        widget = forms.TextInput(attrs={
+            'placeholder': 'Ingrese',
+        })
+    )
+    
+    class Meta:
+        model = Treatmenttype
+        fields = [
+            "name",
+            "dsc"
+        ]
+       

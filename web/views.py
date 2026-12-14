@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from .forms import LoginUsuarioForm, ForgotForm, ChangeForm, PetsForm, AppointmentForm
+from .forms import LoginUsuarioForm, ForgotForm, ChangeForm, PetsForm, AppointmentForm, VaccTypesForm
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import login, authenticate
 from django.contrib.auth.models import User
@@ -223,7 +223,47 @@ def VaccTypesListView(request):
     
     return render(request, 'home/vaccTypes/vaccTypesList.html', {'list': vaccTypes})
 
+@login_required
+def VaccTypesCreateView(request):
+    error = ''
+        
+    if request.method == "POST":
+        form = VaccTypesForm(request.POST)
+        print(form.is_valid())
+        print(form.cleaned_data)
+        if form.is_valid():
+            form.save()
+            return redirect('vaccTypesList')
 
+        # Mostramos el error
+        return render(request, 'home/vaccTypes/vaccTypesForm.html', {'form': form, 'error': error})
+    else:   
+        form = VaccTypesForm()
+    
+        return render(request, 'home/vaccTypes/vaccTypesForm.html', {'form': form})
+    
+    
+@login_required
+def VaccTypesEditView(request, vacctypeid):
+    error = ''
+    
+    vaccTypeRes = get_object_or_404(Vaccinationstype, id=vacctypeid)
+    if request.method == "POST":
+        form = VaccTypesForm(request.POST, instance = vaccTypeRes)
+        print(form.is_valid())
+        print(form.cleaned_data)
+        if form.is_valid():
+            form.save()
+            return redirect('vaccTypesList')
+
+        # Mostramos el error
+        return render(request, 'home/vaccTypes/vaccTypesForm.html', {'form': form, 'error': error})
+    else:   
+        form = VaccTypesForm(instance = vaccTypeRes)
+    
+        return render(request, 'home/vaccTypes/vaccTypesForm.html', {'form': form})
+    
+    
 @login_required
 def TreatTypesListView(request):
     treatTypes = Treatmenttype.objects.all()
@@ -231,4 +271,5 @@ def TreatTypesListView(request):
     print('treatTypes', treatTypes)
     
     return render(request, 'home/treatTypes/treatTypesList.html', {'list': treatTypes})
+
 
