@@ -157,11 +157,15 @@ class Pet(models.Model):
         max_length = 254
     )
     photo = models.TextField(
-        verbose_name = "Foto (base64)"
+        verbose_name = "Foto (base64)",
+        null = True,
+        blank = True
     )
     notes = models.CharField(
         verbose_name = "Notas",
-        max_length = 3000
+        max_length = 3000,
+        null = True,
+        blank = True
     )
     active = models.BooleanField(
         verbose_name = "Activo",
@@ -208,26 +212,36 @@ class Appointment(models.Model):
         max_length = 3000
     )
     visitdate = models.DateTimeField(
-        verbose_name = "Fecha asistencia de cita"
+        verbose_name = "Fecha asistencia de cita",
+        null = True,
+        blank = True
     )
     
     weight = models.DecimalField(
         verbose_name = "Peso",
         max_digits = 5,
         decimal_places = 3,
-        default = 0
+        default = 0,
+        null = True,
+        blank = True
     )
     symptoms = models.CharField(
         verbose_name = "Síntomas",
-        max_length = 500
+        max_length = 500,
+        null = True,
+        blank = True
     )
     diagnosis = models.CharField(
         verbose_name = "Diagnosticos",
-        max_length = 500
+        max_length = 500,
+        null = True,
+        blank = True
     )
     observations = models.CharField(
         verbose_name = "Observaciones",
-        max_length = 3000
+        max_length = 3000,
+        null = True,
+        blank = True
     )
     
     createdat = models.DateTimeField(
@@ -310,7 +324,9 @@ class Vaccinationstype(models.Model):
     )
     dsc = models.CharField(
         verbose_name = "Descripción",
-        max_length = 1000
+        max_length = 1000,
+        null = True,
+        blank = True
     )
 
     createdat = models.DateTimeField(
@@ -357,7 +373,9 @@ class Vaccination(models.Model):
     )
     notes = models.CharField(
         verbose_name = "Notas",
-        max_length = 3000
+        max_length = 3000,
+        null = True,
+        blank = True
     )
     
     createdat = models.DateTimeField(
@@ -397,7 +415,9 @@ class Treatmenttype(models.Model):
     )
     dsc = models.CharField(
         verbose_name = "Descripción",
-        max_length = 1000
+        max_length = 1000,
+        null = True,
+        blank = True
     )
 
     createdat = models.DateTimeField(
@@ -421,7 +441,9 @@ class Treatment(models.Model):
     )
     observations = models.CharField(
         verbose_name = "Descripción",
-        max_length = 3000
+        max_length = 3000,
+        null = True,
+        blank = True
     )
     
     createdat = models.DateTimeField(
