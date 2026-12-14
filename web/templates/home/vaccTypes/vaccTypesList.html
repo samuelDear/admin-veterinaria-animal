@@ -1,0 +1,17 @@
+{% extends 'home/homelayout.html' %} {% block contenido_dinamico %}
+<div>
+  <div>
+    <h2>Listado de Tipos de Vacunas</h2>
+
+    <a href="{% url 'createPets' %}">Crear Tipo de Vacunas</a>
+  </div>
+
+  <ul>
+    {% for vaccType in list %}
+    <li>
+      <a href="/home/pets/edit/{{ vaccType.id }}/">{{ vaccType.name }} </a>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

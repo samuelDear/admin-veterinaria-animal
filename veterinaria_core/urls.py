@@ -39,8 +39,14 @@ urlpatterns = [
     # VACCINATIONS
     path('home/vaccinations/', views.VaccinationsListView, name="vaccList"),
     
+    # VACCINATIONS TYPES
+    path('home/typesvaccinations/', views.VaccTypesListView, name="vaccTypesList"),
+    
     # TREATMENTS
     path('home/treatments/', views.TreatmentListView, name="treatmentList"),
+    
+    # VACCINATIONS TYPES
+    path('home/typestreats/', views.TreatTypesListView, name="treatTypesList"),
     
     # APPOINTMENTS
     path('home/appointments/', views.AppointmentListView, name="appointmentsList"),

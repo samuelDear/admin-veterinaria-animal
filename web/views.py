@@ -4,7 +4,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth import login, authenticate
 from django.contrib.auth.models import User
 
-from .models import Pet, Appointment, Recipe, Vaccination, Treatment
+from .models import Pet, Appointment, Recipe, Vaccination, Treatment, Vaccinationstype, Treatmenttype
 
 # Create your views here.
 
@@ -202,3 +202,21 @@ def TreatmentListView(request):
     print('treat', treat)
     
     return render(request, 'home/treatments/treatmentList.html', {'list': treat})
+
+@login_required
+def VaccTypesListView(request):
+    vaccTypes = Vaccinationstype.objects.all()
+        
+    print('vaccTypes', vaccTypes)
+    
+    return render(request, 'home/vaccTypes/vaccTypesList.html', {'list': vaccTypes})
+
+
+@login_required
+def TreatTypesListView(request):
+    treatTypes = Treatmenttype.objects.all()
+        
+    print('treatTypes', treatTypes)
+    
+    return render(request, 'home/treatTypes/treatTypesList.html', {'list': treatTypes})
+
