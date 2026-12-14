@@ -3,13 +3,15 @@
   <div>
     <h2>Listado de Tipos de Tratamientos</h2>
 
-    <a href="{% url 'createPets' %}">Crear Tipo de Tratamiento</a>
+    <a href="{% url 'createTreatTypes' %}">Crear Tipo de Tratamiento</a>
   </div>
 
   <ul>
     {% for treatType in list %}
     <li>
-      <a href="/home/pets/edit/{{ treatType.id }}/">{{ treatType.name }} </a>
+      <a href="/home/typestreats/edit/{{ treatType.id }}/"
+        >{{ treatType.name }}
+      </a>
     </li>
     {% endfor %}
   </ul>

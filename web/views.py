@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from .forms import LoginUsuarioForm, ForgotForm, ChangeForm, PetsForm, AppointmentForm, VaccTypesForm
+from .forms import LoginUsuarioForm, ForgotForm, ChangeForm, PetsForm, AppointmentForm, VaccTypesForm, TreatTypesForm
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import login, authenticate
 from django.contrib.auth.models import User
@@ -273,3 +273,43 @@ def TreatTypesListView(request):
     return render(request, 'home/treatTypes/treatTypesList.html', {'list': treatTypes})
 
 
+@login_required
+def TreatTypesCreateView(request):
+    error = ''
+        
+    if request.method == "POST":
+        form = TreatTypesForm(request.POST)
+        print(form.is_valid())
+        print(form.cleaned_data)
+        if form.is_valid():
+            form.save()
+            return redirect('treatTypesList')
+
+        # Mostramos el error
+        return render(request, 'home/treatTypes/treatTypesForm.html', {'form': form, 'error': error})
+    else:   
+        form = TreatTypesForm()
+    
+        return render(request, 'home/treatTypes/treatTypesForm.html', {'form': form})
+    
+    
+@login_required
+def TreatTypesEditView(request, treattypeid):
+    error = ''
+    
+    treatTypeRes = get_object_or_404(Treatmenttype, id=treattypeid)
+    if request.method == "POST":
+        form = TreatTypesForm(request.POST, instance = treatTypeRes)
+        print(form.is_valid())
+        print(form.cleaned_data)
+        if form.is_valid():
+            form.save()
+            return redirect('treatTypesList')
+
+        # Mostramos el error
+        return render(request, 'home/treatTypes/treatTypesForm.html', {'form': form, 'error': error})
+    else:   
+        form = TreatTypesForm(instance = treatTypeRes)
+    
+        return render(request, 'home/treatTypes/treatTypesForm.html', {'form': form})
+    

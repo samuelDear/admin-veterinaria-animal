@@ -1,7 +1,16 @@
 {% extends 'home/homelayout.html' %} {% block contenido_dinamico %}
 <div>
-  <h2>Formulario de Tipo de tratamiento</h2>
+  <h2>Formulario de Tipo de Tratamiento</h2>
 
-  {% csrf_token %} {{ form }}
+  <form method="post">
+    {% csrf_token %} {{ form }}
+
+    <div class="actionBox">
+      <a href="{% url 'treatTypesList' %}" title="Volver">
+        <button type="button" class="cancelBtn">Cancelar</button>
+      </a>
+      <button type="submit" class="principalBtn">Guardar</button>
+    </div>
+  </form>
 </div>
 {% endblock %}
