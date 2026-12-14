@@ -81,7 +81,11 @@ class PetsForm(forms.ModelForm):
         label="Fecha de nacimiento",
         widget=forms.DateInput(
             format="%Y-%m-%d",
-            attrs={"type": "date"}
+            
+            attrs={
+                "type": "date",
+                "max": datetime.date.today().isoformat()
+            }
         ),
     )
     
@@ -148,6 +152,7 @@ class AppointmentForm(forms.ModelForm):
             attrs={
                 'type': 'datetime-local',
                 'placeholder': 'Ingrese',
+                "min": datetime.date.today().isoformat()
             },    
         )
     )
@@ -228,6 +233,10 @@ class AppointmentForm(forms.ModelForm):
         self.fields["petid"].required = True
         self.fields["petid"].empty_label = "Seleccione una mascota..."
                     
+        # Fecha minima
+        tomorrow = datetime.date.today() + datetime.timedelta(days=1)
+        self.fields["scheduled"].widget.attrs["min"] = f"{tomorrow.isoformat()}T00:00"
+        
         self.fields["veterinarianid"].required = True
         self.fields["veterinarianid"].empty_label = "Seleccione un veterinario..."
         
