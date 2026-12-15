@@ -3,24 +3,33 @@ window.onload = () => {
 
   const btnEye = document.getElementById("pwdshowBtn");
 
-  if (btnEye) {
-    btnEye.addEventListener("click", (e) => {
-      console.log("fue al boton");
+  const btnEyes = document.getElementsByClassName("pwdBtn");
 
-      const wrapper = btnEye.closest(".passwordBox");
-      const input = wrapper.querySelector("input");
-      const eyeOpen = btnEye.querySelector("#showpwd");
-      const eyeClosed = btnEye.querySelector("#hidepwd");
+  //console.log("btnEyes", btnEyes);
 
-      if (input.type === "password") {
-        input.type = "text";
-        eyeOpen.style.display = "none";
-        eyeClosed.style.display = "block";
-      } else {
-        input.type = "password";
-        eyeOpen.style.display = "block";
-        eyeClosed.style.display = "none";
-      }
-    });
+  if (btnEyes) {
+    for (const btnEyeTmp of btnEyes) {
+      // console.log("btnEyeTmpbtnEyeTmpbtnEyeTmp", btnEyeTmp);
+      btnEyeTmp.addEventListener("click", (e) => {
+        console.log("fue al boton");
+
+        const wrapper = btnEyeTmp.closest(".passwordBox");
+        const input = wrapper.querySelector("input");
+        const eyeOpen = btnEyeTmp.querySelector("#showpwd");
+        const eyeClosed = btnEyeTmp.querySelector("#hidepwd");
+
+        //console.log("input", input);
+
+        if (input.type === "password") {
+          input.type = "text";
+          eyeOpen.style.display = "none";
+          eyeClosed.style.display = "block";
+        } else {
+          input.type = "password";
+          eyeOpen.style.display = "block";
+          eyeClosed.style.display = "none";
+        }
+      });
+    }
   }
 };
