@@ -1,4 +1,5 @@
 from django.shortcuts import render, redirect, get_object_or_404
+from django.core.paginator import Paginator
 from .forms import LoginUsuarioForm, ForgotForm, ChangeForm, PetsForm, AppointmentForm, VaccTypesForm, TreatTypesForm, RegisterUserForm, ProfileForm
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import login, authenticate, logout
@@ -275,11 +276,28 @@ def TreatmentListView(request):
 
 @login_required
 def VaccTypesListView(request):
-    vaccTypes = Vaccinationstype.objects.all()
-        
-    print('vaccTypes', vaccTypes)
+    limit = int(request.GET.get('limit', 10))
+    page_number = int(request.GET.get('page', 1))
     
-    return render(request, 'home/vaccTypes/vaccTypesList.html', {'list': vaccTypes})
+    print(page_number)
+    
+    # Obtenemos los datos
+    vaccTypes = Vaccinationstype.objects.all().order_by('name')
+    # Usamoe el paginador de django
+    paginator = Paginator(vaccTypes, limit)
+    
+    page_obj = paginator.get_page(page_number)
+    
+    print(page_obj.__dict__)
+    print()
+    print(page_obj.paginator.__dict__)
+    print()
+    print("Metodos", dir(page_obj))
+
+    return render(request, 'home/vaccTypes/vaccTypesList.html', {
+        'list': page_obj,
+        'limit': limit,
+    })
 
 @login_required
 def VaccTypesCreateView(request):
@@ -324,11 +342,29 @@ def VaccTypesEditView(request, vacctypeid):
     
 @login_required
 def TreatTypesListView(request):
-    treatTypes = Treatmenttype.objects.all()
-        
+    
+    limit = int(request.GET.get('limit', 10))
+    page_number = int(request.GET.get('page', 1))
+    
+    print(page_number)
+    
+    # Obtenemos los datos
+    treatTypes = Treatmenttype.objects.all().order_by('name')
+    # Usamoe el paginador de django
+    paginator = Paginator(treatTypes, limit)
+    
+    page_obj = paginator.get_page(page_number)
+    
+    print(page_obj.__dict__)
+    print()
+    print(page_obj.paginator.__dict__)
+    print()
     print('treatTypes', treatTypes)
     
-    return render(request, 'home/treatTypes/treatTypesList.html', {'list': treatTypes})
+    return render(request, 'home/treatTypes/treatTypesList.html', {
+        'list': page_obj,
+        'limit': limit
+    })
 
 
 @login_required

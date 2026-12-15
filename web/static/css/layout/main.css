@@ -189,3 +189,46 @@ aside {
   align-items: center;
   justify-content: space-between;
 }
+
+/* TABLAS Y PAGINACION */
+.limitBox {
+  margin-right: 12px;
+}
+
+.tableListBox {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fff;
+}
+
+.tableListBox th,
+.tableListBox td {
+  border: 1px solid #ccc;
+  padding: 10px 12px;
+  text-align: left;
+}
+
+.tableListBox tr:nth-child(even) {
+  background-color: #f4f6f8;
+}
+
+.tableListBox thead {
+  background-color: var(--hunter-green);
+  color: var(--vanilla-cream);
+}
+
+.paginationBox {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tableActionCol {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.tableColumnAlignRight {
+  text-align: right !important;
+}
