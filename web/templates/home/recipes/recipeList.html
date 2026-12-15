@@ -1,15 +1,68 @@
 {% extends 'home/homelayout.html' %} {% block contenido_dinamico %}
-<div>
-  <div>
-    <h2>Listado de Recetas</h2>
+<div class="mainBoxContent">
+  <div class="titleBox">
+    <h2 class="titleView">Listado de Recetas</h2>
   </div>
 
-  <ul>
-    {% for recipe in list %}
-    <li>
-      <a href="/home/pets/edit/{{ recipe.id }}/">{{ recipe.medicines }} </a>
-    </li>
-    {% endfor %}
-  </ul>
+  <!-- Tabla -->
+  <table class="tableListBox">
+    <thead>
+      <tr>
+        <th>Medicamentos</th>
+        <th>Indicaciones</th>
+        <th class="tableColumnAlignRight">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for recipe in list %}
+      <tr>
+        <td>{{ recipe.medicines }}</td>
+        <td>{{ recipe.indications }}</td>
+        <td>
+          <div class="tableActionCol">
+            <a
+              href="/home/typestreats/edit/{{ recipe.id }}/"
+              title="Editar"
+            >
+              <img
+                class="editIcon"
+                src="/static/assets/editIc.svg"
+                alt="Editar"
+              />
+            </a>
+          </div>
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="3">No hay registros.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="paginationBox">
+    <form method="get" class="limitBox">
+      <label>Mostrar:</label>
+      <select name="limit" onchange="this.form.submit()">
+        <option value="5" {% if limit == 5 %}selected{% endif %}>5</option>
+        <option value="10" {% if limit == 10 %}selected{% endif %}>10</option>
+        <option value="25" {% if limit == 25 %}selected{% endif %}>25</option>
+        <option value="50" {% if limit == 50 %}selected{% endif %}>50</option>
+      </select>
+    </form>
+
+    {% if list.has_previous %}
+    <a href="?page={{ list.previous_page_number }}&limit={{ limit }}"
+      >Anterior</a
+    >
+    {% endif %}
+
+    <span>Página {{ list.number }} de {{ list.paginator.num_pages }}</span>
+
+    {% if list.has_next %}
+    <a href="?page={{ list.next_page_number }}&limit={{ limit }}">Siguiente</a>
+    {% endif %}
+  </div>
 </div>
 {% endblock %}
