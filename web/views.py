@@ -94,10 +94,13 @@ def RegisterView(request):
             lastname = form.cleaned_data['lastname']
             phone = form.cleaned_data['phone']
             address = form.cleaned_data['address']
-            username = name.lower()
+            username = form.cleaned_data['username']
             # Validamos si las claves coinciden
             if pwd != form.cleaned_data['repwd']:
                 error = 'Las contraseñas no coinciden'
+                
+                
+            #return render(request, 'auth/register.html', {'form': form, 'error': error}) 
                 
             # Si coinciden vamos a register el usuario
             user = User.objects.create_user(username, email, pwd)
@@ -400,3 +403,22 @@ def ProfileCreateFormView(request):
     
         return render(request, 'home/users/userForm.html', {'form': form})
     
+
+@login_required
+def ProfileEditFormView(request, profileid):    
+    error = ''
+
+    profileRes = get_object_or_404(Profile, id=profileid)
+    if request.method == "POST":
+        form = ProfileForm(request.POST, instance = profileRes)
+        print(form.is_valid())
+        print(form.cleaned_data)
+        if form.is_valid():
+            pass
+
+        # Mostramos el error
+        return render(request, 'home/users/userForm.html', {'form': form, 'error': error})
+    else:   
+        form = ProfileForm(instance = profileRes)
+    
+        return render(request, 'home/users/userForm.html', {'form': form})

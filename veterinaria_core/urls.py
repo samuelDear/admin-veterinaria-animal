@@ -32,7 +32,7 @@ urlpatterns = [
     # USERS
     path('home/users/', views.ProfileListView, name="usersList"),
     path('home/users/create/', views.ProfileCreateFormView, name="createUserForm"),
-    
+    path('home/users/edit/<str:profileid>/', views.ProfileEditFormView, name="editUserForm"),
     
     # PETS
     path('home/pets/', views.PetsListView, name="petslist"),

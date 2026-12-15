@@ -36,6 +36,14 @@ class RegisterUserForm(forms.Form):
             'placeholder': 'Ej. correo@gmail.com',
         })
     )
+    username = forms.CharField(
+        label = "Username",
+        max_length = 128,
+        required = True,
+        widget = forms.TextInput(attrs={
+            'placeholder': 'Ej. nomape123',
+        })
+    )
     name = forms.CharField(
         label = "Nombre",
         max_length = 254,
@@ -401,5 +409,9 @@ class ProfileForm(forms.ModelForm):
     class Meta:
         model = Profile
         fields = [
-            "name"
+            "name",
+            "lastname",
+            "email",
+            "phone",
+            "address"
         ]
