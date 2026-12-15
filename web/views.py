@@ -1,9 +1,9 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.core.paginator import Paginator
 from .forms import LoginUsuarioForm, ForgotForm, ChangeForm, PetsForm, AppointmentForm, VaccTypesForm, TreatTypesForm, RegisterUserForm, ProfileForm
-from django.contrib.auth.decorators import login_required
+from django.contrib.auth.decorators import login_required, permission_required
 from django.contrib.auth import login, authenticate, logout
-from django.contrib.auth.models import User
+from django.contrib.auth.models import User, Group
 
 from .models import Pet, Appointment, Recipe, Vaccination, Treatment, Vaccinationstype, Treatmenttype, Profile
 
@@ -106,7 +106,12 @@ def RegisterView(request):
             # Si coinciden vamos a register el usuario
             user = User.objects.create_user(username, email, pwd)
             
+            # Obtenemos el grupo, si entro por aca es cliente
+            group, _ = Group.objects.get_or_create(name = "Usuario")
+            
             print(user)
+            
+            user.groups.add(group)
             
             # Creamos ahora su profile
             profile = Profile(
@@ -163,6 +168,7 @@ def PetsListView(request):
     return render(request, 'home/pets/petsList.html', {'list': pets})
 
 @login_required
+@permission_required('web.add_pet', raise_exception=True)
 def PetsFormView(request):
     error = ''
         
@@ -183,6 +189,7 @@ def PetsFormView(request):
     
     
 @login_required
+@permission_required('web.change_pet', raise_exception=True)
 def PetsFormEditView(request, petid):
     error = ''
     
@@ -203,6 +210,7 @@ def PetsFormEditView(request, petid):
         return render(request, 'home/pets/petsForm.html', {'form': form})
     
 @login_required
+@permission_required('web.add_appointment', raise_exception=True)
 def AppointmentCreateView(request):
     error = ''
     
@@ -230,6 +238,7 @@ def AppointmentListView(request):
     return render(request, 'home/appointments/appointmentsList.html', {'list': appointments})
 
 @login_required
+@permission_required('web.change_appointment', raise_exception=True)
 def AppointmentEditView(request, appid):
     error = ''
     
@@ -300,6 +309,7 @@ def VaccTypesListView(request):
     })
 
 @login_required
+@permission_required('web.add_vaccinationstype', raise_exception=True)
 def VaccTypesCreateView(request):
     error = ''
         
@@ -320,6 +330,7 @@ def VaccTypesCreateView(request):
     
     
 @login_required
+@permission_required('web.change_vaccinationstype', raise_exception=True)
 def VaccTypesEditView(request, vacctypeid):
     error = ''
     
@@ -368,6 +379,7 @@ def TreatTypesListView(request):
 
 
 @login_required
+@permission_required('web.add_treatmenttype', raise_exception=True)
 def TreatTypesCreateView(request):
     error = ''
         
@@ -388,6 +400,7 @@ def TreatTypesCreateView(request):
     
     
 @login_required
+@permission_required('web.change_treatmenttype', raise_exception=True)
 def TreatTypesEditView(request, treattypeid):
     error = ''
     
@@ -422,6 +435,7 @@ def ProfileListView(request):
     return render(request, 'home/users/userList.html', {'list': users})
 
 @login_required
+@permission_required('auth.add_user', raise_exception=True)
 def ProfileCreateFormView(request):    
     error = ''
 
@@ -441,6 +455,7 @@ def ProfileCreateFormView(request):
     
 
 @login_required
+@permission_required('auth.change_user', raise_exception=True)
 def ProfileEditFormView(request, profileid):    
     error = ''
 

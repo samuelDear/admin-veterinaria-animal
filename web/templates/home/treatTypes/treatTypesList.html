@@ -3,12 +3,14 @@
   <div class="titleBox">
     <h2 class="titleView">Listado de Tipos de Tratamientos</h2>
 
+    {% if perms.web.add_treatmenttype %}
     <a
       class="titleButtonAdd"
       title="Crear Tipo de Trtamiento"
       href="{% url 'createTreatTypes' %}"
       >Crear Tipo de Tratamiento</a
     >
+    {% endif %}
   </div>
 
   <!-- Tabla -->
@@ -27,6 +29,7 @@
         <td>{{ treatType.dsc }}</td>
         <td>
           <div class="tableActionCol">
+            {% if perms.web.change_treatmenttype %}
             <a
               href="/home/typestreats/edit/{{ treatType.id }}/"
               title="Editar"
@@ -37,6 +40,7 @@
                 alt="Editar"
               />
             </a>
+            {% endif %}
           </div>
         </td>
       </tr>

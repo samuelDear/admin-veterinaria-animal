@@ -16,20 +16,34 @@
       <div class="sidebarDivider"></div>
 
       <a href="{% url 'home' %}" class="sidebarItem">Inicio</a>
+      {% if perms.web.add_pet or perms.web.view_pet %}
       <a href="{% url 'petslist' %}" class="sidebarItem">Mascotas</a>
+      {% endif %}
+      {% if perms.web.add_appointment or perms.web.view_appointment %}
       <a href="{% url 'appointmentsList' %}" class="sidebarItem">Citas</a>
+      {% endif %}
+      {% if perms.auth.add_user or perms.auth.view_user %}
       <a href="{% url 'usersList' %}" class="sidebarItem">Usuarios</a>
+      {% endif %}
+      {% if perms.web.add_recipe or perms.web.view_recipe %}
       <a href="{% url 'recipeList' %}" class="sidebarItem">Recetas</a>
+      {% endif %}
+      {% if perms.web.add_vaccination or perms.web.view_vaccination %}
       <a href="{% url 'vaccList' %}" class="sidebarItem">Vacunas</a>
-
+      {% endif %}
+      {% if perms.web.add_treatment or perms.web.view_treatment %}
       <a href="{% url 'treatmentList' %}" class="sidebarItem">Tratamientos</a>
+      {% endif %}
+      {% if perms.web.add_vaccinationstype or perms.web.view_vaccinationstype %}
       <a href="{% url 'vaccTypesList' %}" class="sidebarItem"
         >Tipos de Vacunas</a
       >
-
+      {% endif %}
+      {% if perms.web.add_treatmenttype or perms.web.view_treatmenttype %}
       <a href="{% url 'treatTypesList' %}" class="sidebarItem"
         >Tipos de Tratamientos</a
       >
+      {% endif %}
     </aside>
 
     <main>
