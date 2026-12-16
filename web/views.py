@@ -7,6 +7,10 @@ from django.contrib.auth.models import User, Group
 
 from .models import Pet, Appointment, Recipe, Vaccination, Treatment, Vaccinationstype, Treatmenttype, Profile
 
+import logging
+
+logger = logging.getLogger("main")
+
 # Create your views here.
 
 # LANDING
@@ -53,12 +57,15 @@ def LoginAuthView(request):
                         return render(request, 'auth/login.html', {'form': form, 'error': error})
                         
                     login(request, userAuth)
+                    logger.info(f"El usuario '{email.lower()}' realizo un inicio de sesión")
                     return redirect('home')
                 else:
+                    logger(f"El usuario '{email.lower()}' realizo un inicio de sesión")
                     error = 'Credenciales incorrectas'
             else:
                 error = 'Credenciales incorrectas'
-
+                
+            logger.error(error)
             # Mostramos el error
             return render(request, 'auth/login.html', {'form': form, 'error': error})
     else:   
@@ -154,9 +161,12 @@ def RegisterView(request):
             if userAuth != None:
                 # Si error tiene algo, es que fallo...
                 if error:
+                    logger.error(error)
                     return render(request, 'auth/register.html', {'form': form, 'error': error})
                     
                 login(request, userAuth)
+                
+                logger.info(f"El usuario '{email.lower()}' se registro con exito")
                 return redirect('home')
             
         
@@ -219,6 +229,7 @@ def PetsFormView(request):
         print(form.cleaned_data)
         if form.is_valid():
             form.save()
+            logger.info(f"La mascota '{form.cleaned_data['name']}' fue creado con exito")
             return redirect('petslist')
 
         # Mostramos el error
@@ -244,6 +255,7 @@ def PetsFormEditView(request, petid):
         print(form.cleaned_data)
         if form.is_valid():
             form.save()
+            logger.info(f"La mascota '{form.cleaned_data['name']}' fue actualizada con exito")
             return redirect('petslist')
 
         # Mostramos el error
@@ -267,6 +279,7 @@ def AppointmentCreateView(request):
         print(form.cleaned_data)
         if form.is_valid():
             form.save()
+            logger.info(f"Se creo una cita con exito")
             return redirect('appointmentsList')
 
         # Mostramos el error
@@ -302,6 +315,7 @@ def AppointmentEditView(request, appid):
         print(form.cleaned_data)
         if form.is_valid():
             form.save()
+            logger.info(f"Se creo una cita con exito")
             return redirect('appointmentsList')
 
         # Mostramos el error
@@ -398,6 +412,7 @@ def VaccTypesCreateView(request):
                     raise Exception(error)
                 
                 form.save()
+                logger.info(f"El tipo de vacuna '{form.cleaned_data['name']}' fue creada con exito")
                 return redirect('vaccTypesList')
         except Exception as e:
             print(e)
@@ -425,6 +440,7 @@ def VaccTypesEditView(request, vacctypeid):
         print(form.cleaned_data)
         if form.is_valid():
             form.save()
+            logger.info(f"El tipo de vacuna '{form.cleaned_data['name']}' fue actualizada con exito")
             return redirect('vaccTypesList')
 
         # Mostramos el error
@@ -479,6 +495,7 @@ def TreatTypesCreateView(request):
         print(form.cleaned_data)
         if form.is_valid():
             form.save()
+            logger.info(f"El tipo de tratamiento '{form.cleaned_data['name']}' fue creado con exito")
             return redirect('treatTypesList')
 
         # Mostramos el error
@@ -504,6 +521,7 @@ def TreatTypesEditView(request, treattypeid):
         print(form.cleaned_data)
         if form.is_valid():
             form.save()
+            logger.info(f"El tipo de tratamiento '{form.cleaned_data['name']}' fue actualizado con exito")
             return redirect('treatTypesList')
 
         # Mostramos el error
@@ -546,6 +564,7 @@ def ProfileCreateFormView(request):
         print(form.is_valid())
         print(form.cleaned_data)
         if form.is_valid():
+            logger.info(f"El usuario '{form.cleaned_data['email']}' fue creado con exito")
             pass
 
         # Mostramos el error
@@ -570,6 +589,7 @@ def ProfileEditFormView(request, profileid):
         print(form.is_valid())
         print(form.cleaned_data)
         if form.is_valid():
+            logger.info(f"El usuario '{form.cleaned_data['name']}' fue editado con exito")
             pass
 
         # Mostramos el error

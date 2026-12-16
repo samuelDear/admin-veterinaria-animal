@@ -149,3 +149,32 @@ MAILERS = {
 LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'home'
 LOGOUT_REDIRECT_URL = 'login'
+
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {
+        "formatter": {
+            "format": '{asctime} {levelname} {module} - {message}',
+            "style": "{",
+        },
+    },
+    "handlers": {
+        'file':{
+            'class':'logging.FileHandler',
+            'filename': 'info.log',
+            'formatter':'formatter',
+        },
+        'console': {
+            'class':'logging.StreamHandler',
+            'formatter':'formatter',
+        },
+    },
+    "loggers": {
+        "main": {
+            "handlers": ["file"],
+            "level": "DEBUG",
+            "propagate": True,
+        },
+    },
+}
