@@ -237,3 +237,18 @@ aside {
 .tableColumnAlignRight {
   text-align: right !important;
 }
+
+/* Formularios */
+
+.formMainView {
+  max-width: 900px;
+  margin: 12px auto;
+}
+
+.formMainBox {
+  margin: 20px 0px;
+}
+
+.formMainBox > div {
+  margin-bottom: 18px;
+}

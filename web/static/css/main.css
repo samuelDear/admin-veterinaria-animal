@@ -127,3 +127,9 @@ input:focus {
 .pwdBtn:hover img {
   opacity: 1;
 }
+
+.formErrorMsg {
+  color: #f00;
+  font-size: 14px;
+  margin-bottom: 8px;
+}

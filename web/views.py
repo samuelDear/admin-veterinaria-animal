@@ -382,12 +382,25 @@ def VaccTypesCreateView(request):
     error = ''
         
     if request.method == "POST":
-        form = VaccTypesForm(request.POST)
-        print(form.is_valid())
-        print(form.cleaned_data)
-        if form.is_valid():
-            form.save()
-            return redirect('vaccTypesList')
+        try:
+            form = VaccTypesForm(request.POST)
+            print(form.is_valid())
+            print(form.cleaned_data)
+            if form.is_valid():
+                
+                # Validamos si ya existe un tipo de vacuna con el mismo nombre
+                vaccFinded = Vaccinationstype.objects.filter(name = form.cleaned_data["name"])
+                
+                print(len(vaccFinded))
+                # Si es mayor a 0, retornamos error
+                if len(vaccFinded) > 0:
+                    error = f"El tipo de vacuna '{form.cleaned_data['name']}' ya se encuentra registrada"
+                    raise Exception(error)
+                
+                form.save()
+                return redirect('vaccTypesList')
+        except Exception as e:
+            print(e)
 
         # Mostramos el error
         return render(request, 'home/vaccTypes/vaccTypesForm.html', {'form': form, 'error': error})
