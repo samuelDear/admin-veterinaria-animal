@@ -11,12 +11,18 @@ from .models import Pet, Appointment, Recipe, Vaccination, Treatment, Vaccinatio
 
 # LANDING
 def landingView(request):
+    """
+    Vista que renderiza el landing page
+    """
     
     return render(request, 'landing.html')
     
 
 # RUTAS DE LOGIN, RECUPERAR REGISTRO
 def LoginAuthView(request):
+    """
+    Vista que renderiza el login y su logica para iniciar sesion y manejo de errores
+    """
     error = ''
     
     if request.method == "POST":
@@ -62,6 +68,9 @@ def LoginAuthView(request):
 
 # Olvide clave
 def ForgotView(request):
+    """
+    Vista que renderiza el formulario de recuperar contrasena
+    """
     
     form = ForgotForm()
     
@@ -69,6 +78,9 @@ def ForgotView(request):
     
 # Cambiar clave
 def ChangePwdView(request):
+    """
+    Vista que renderiza el formulario para cambiar claves
+    """
     
     if request.method == "POST":
         form = ChangeForm(request.POST)
@@ -79,6 +91,10 @@ def ChangePwdView(request):
         return render(request, 'auth/change.html', {'form': form})
     
 def RegisterView(request):
+    """
+    Vista para creacion y registro de usuarios que tendran animales
+    con su logica de creacion de usuario
+    """
     error = ''
     
     if request.method == "POST":
@@ -156,20 +172,45 @@ def RegisterView(request):
 # Home
 @login_required
 def HomeView(request):
+    """
+    Vista para el home autenticado
+    """
     return render(request, 'home/home.html')
 
 @login_required
 def PetsListView(request):
+    """
+    Vista con el listado de mascotas con su paginacion
+    """
+    limit = int(request.GET.get('limit', 10))
+    page_number = int(request.GET.get('page', 1))
     
-    pets = Pet.objects.all()
+    print(page_number)
     
-    print('fff', pets)
+    # Obtenemos los datos
+    pets = Pet.objects.all().order_by('name')
+    # Usamoe el paginador de django
+    paginator = Paginator(pets, limit)
     
-    return render(request, 'home/pets/petsList.html', {'list': pets})
+    pageObj = paginator.get_page(page_number)
+    
+    print(pageObj.__dict__)
+    print()
+    print(pageObj.paginator.__dict__)
+    print()
+    print('treatTypes', pets)
+    
+    return render(request, 'home/pets/petsList.html', {
+        'list': pageObj,
+        'limit': limit
+    })
 
 @login_required
 @permission_required('web.add_pet', raise_exception=True)
 def PetsFormView(request):
+    """
+    Formulario para creacion de mascotas
+    """
     error = ''
         
     if request.method == "POST":
@@ -191,6 +232,9 @@ def PetsFormView(request):
 @login_required
 @permission_required('web.change_pet', raise_exception=True)
 def PetsFormEditView(request, petid):
+    """
+    Formulario para edicion de mascotas
+    """
     error = ''
     
     petRes = get_object_or_404(Pet, id=petid)
@@ -212,6 +256,9 @@ def PetsFormEditView(request, petid):
 @login_required
 @permission_required('web.add_appointment', raise_exception=True)
 def AppointmentCreateView(request):
+    """
+    Vista para creacion de citas
+    """
     error = ''
     
     if request.method == "POST":
@@ -231,6 +278,9 @@ def AppointmentCreateView(request):
     
 @login_required
 def AppointmentListView(request):
+    """
+    Vistas para el listado de citas
+    """
     appointments = Appointment.objects.all()
         
     print('Appointment', appointments)
@@ -240,6 +290,9 @@ def AppointmentListView(request):
 @login_required
 @permission_required('web.change_appointment', raise_exception=True)
 def AppointmentEditView(request, appid):
+    """
+    Vistas para la edicion de citas
+    """
     error = ''
     
     appRes = get_object_or_404(Appointment, id=appid)
@@ -261,6 +314,9 @@ def AppointmentEditView(request, appid):
     
 @login_required
 def RecipesListView(request):
+    """
+    Vista para el listado de recipes
+    """
     recipes = Recipe.objects.all()
         
     print('recipes', recipes)
@@ -269,6 +325,9 @@ def RecipesListView(request):
 
 @login_required
 def VaccinationsListView(request):
+    """
+    Vista para listas las vacunaciones
+    """
     vacc = Vaccination.objects.all()
         
     print('vacc', vacc)
@@ -277,6 +336,9 @@ def VaccinationsListView(request):
 
 @login_required
 def TreatmentListView(request):
+    """
+    Vista para el listado de tratamientos
+    """
     treat = Treatment.objects.all()
         
     print('treat', treat)
@@ -285,6 +347,9 @@ def TreatmentListView(request):
 
 @login_required
 def VaccTypesListView(request):
+    """
+    Vistas para tipos de vacunacion
+    """
     limit = int(request.GET.get('limit', 10))
     page_number = int(request.GET.get('page', 1))
     
@@ -295,22 +360,25 @@ def VaccTypesListView(request):
     # Usamoe el paginador de django
     paginator = Paginator(vaccTypes, limit)
     
-    page_obj = paginator.get_page(page_number)
+    pageObj = paginator.get_page(page_number)
     
-    print(page_obj.__dict__)
+    print(pageObj.__dict__)
     print()
-    print(page_obj.paginator.__dict__)
+    print(pageObj.paginator.__dict__)
     print()
-    print("Metodos", dir(page_obj))
+    print("Metodos", dir(pageObj))
 
     return render(request, 'home/vaccTypes/vaccTypesList.html', {
-        'list': page_obj,
+        'list': pageObj,
         'limit': limit,
     })
 
 @login_required
 @permission_required('web.add_vaccinationstype', raise_exception=True)
 def VaccTypesCreateView(request):
+    """
+    Vistas para crear diferentes tipos de vacunas
+    """
     error = ''
         
     if request.method == "POST":
@@ -332,6 +400,9 @@ def VaccTypesCreateView(request):
 @login_required
 @permission_required('web.change_vaccinationstype', raise_exception=True)
 def VaccTypesEditView(request, vacctypeid):
+    """
+    Vistas para edicion de tipos de vacuna
+    """
     error = ''
     
     vaccTypeRes = get_object_or_404(Vaccinationstype, id=vacctypeid)
@@ -353,6 +424,9 @@ def VaccTypesEditView(request, vacctypeid):
     
 @login_required
 def TreatTypesListView(request):
+    """
+    Vista para listar los tipos de tratamientos
+    """
     
     limit = int(request.GET.get('limit', 10))
     page_number = int(request.GET.get('page', 1))
@@ -364,16 +438,16 @@ def TreatTypesListView(request):
     # Usamoe el paginador de django
     paginator = Paginator(treatTypes, limit)
     
-    page_obj = paginator.get_page(page_number)
+    pageObj = paginator.get_page(page_number)
     
-    print(page_obj.__dict__)
+    print(pageObj.__dict__)
     print()
-    print(page_obj.paginator.__dict__)
+    print(pageObj.paginator.__dict__)
     print()
     print('treatTypes', treatTypes)
     
     return render(request, 'home/treatTypes/treatTypesList.html', {
-        'list': page_obj,
+        'list': pageObj,
         'limit': limit
     })
 
@@ -381,6 +455,9 @@ def TreatTypesListView(request):
 @login_required
 @permission_required('web.add_treatmenttype', raise_exception=True)
 def TreatTypesCreateView(request):
+    """
+    Vista para crear tipos de tratamientos
+    """
     error = ''
         
     if request.method == "POST":
@@ -402,6 +479,9 @@ def TreatTypesCreateView(request):
 @login_required
 @permission_required('web.change_treatmenttype', raise_exception=True)
 def TreatTypesEditView(request, treattypeid):
+    """
+    Vista para editar los tipos de tratamientos
+    """
     error = ''
     
     treatTypeRes = get_object_or_404(Treatmenttype, id=treattypeid)
@@ -422,12 +502,18 @@ def TreatTypesEditView(request, treattypeid):
     
 
 def LogoutView(request):
+    """
+    Vista para hacer el cierre de sesion del usuario
+    """
     logout(request)
     return redirect('login')
 
 
 @login_required
 def ProfileListView(request):
+    """
+    Vista para listar los diferentes usuarios que se encuentra registrados y tienen profile
+    """
     users = Profile.objects.all()
         
     print('users', users)
@@ -436,7 +522,10 @@ def ProfileListView(request):
 
 @login_required
 @permission_required('auth.add_user', raise_exception=True)
-def ProfileCreateFormView(request):    
+def ProfileCreateFormView(request):  
+    """
+    Vista para crear usuarios nuevos
+    """  
     error = ''
 
     if request.method == "POST":
@@ -457,6 +546,9 @@ def ProfileCreateFormView(request):
 @login_required
 @permission_required('auth.change_user', raise_exception=True)
 def ProfileEditFormView(request, profileid):    
+    """
+    Vista para editar usuarios existentes
+    """
     error = ''
 
     profileRes = get_object_or_404(Profile, id=profileid)
