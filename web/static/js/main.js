@@ -32,4 +32,19 @@ window.onload = () => {
       });
     }
   }
+
+  // Obtenemos el boton de la burger
+  burguerMenu = document.getElementById("menuBurguer");
+  sidebarMenu = document.getElementById("sidebarMenu");
+
+  console.log(burguerMenu);
+  console.log(sidebarMenu);
+
+  // Deben existir ambos elementos, si no, no haremos nada
+  if (burguerMenu && sidebarMenu) {
+    burguerMenu.addEventListener("click", () => {
+      // Validamos que fue clickeado y ocultamos el sidebar, pero le damos un width: 0
+      sidebarMenu.style.width = 0;
+    });
+  }
 };

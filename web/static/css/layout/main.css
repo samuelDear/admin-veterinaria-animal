@@ -107,6 +107,10 @@ aside {
   background-color: var(--vanilla-cream);
 }
 
+#sidebarMenu {
+  transition: 1s;
+}
+
 /* VISTAS */
 .titleView {
   font-family: "Arimo", sans-serif;
