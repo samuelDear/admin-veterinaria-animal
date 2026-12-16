@@ -1,15 +1,23 @@
 from django import forms
 from django.contrib.auth.models import User
-from .models import Pet, Appointment, Vaccinationstype, Treatmenttype, Profile
+from .models import Pet, Appointment, Vaccinationstype, Treatmenttype, Profile, Vaccination, Treatment
 
 import datetime
 
 # Widgets
 class PasswordInput(forms.PasswordInput):
+    """
+    Componente reutilizable para campos de tipo password
+    con funcionalidad para mostrar u ocultar el texto
+    cambiando el tipo del input entre "text" y "password"
+    """
     template_name = 'widgets/passwordInput.html'
 
 
 class LoginUsuarioForm(forms.Form):
+    """
+    Formulario para inicio de sesion de usuarios
+    """
     email = forms.EmailField(
         label = "Correo electronico",
         max_length = 254,
@@ -28,6 +36,9 @@ class LoginUsuarioForm(forms.Form):
     )
     
 class RegisterUserForm(forms.Form):
+    """
+    Formulario para el registro de nuevos usuarios clientes
+    """
     email = forms.EmailField(
         label = "Correo electronico",
         max_length = 254,
@@ -103,6 +114,9 @@ class ForgotForm(forms.Form):
     )
     
 class ChangeForm(forms.Form):
+    """
+    Formulario para cambio de claves
+    """
     pwd = forms.CharField(
         label = "Contraseña",
         max_length = 254,
@@ -123,6 +137,9 @@ class ChangeForm(forms.Form):
 
 # PETS
 class PetsForm(forms.ModelForm):
+    """
+    Formulario para crear y editar mascotas
+    """
     name = forms.CharField(
         label = "Nombre",
         max_length = 254,
@@ -209,6 +226,9 @@ class PetsForm(forms.ModelForm):
         
         
 class AppointmentForm(forms.ModelForm):
+    """
+    Formulario para creacion y edicion de citas
+    """
     scheduled = forms.DateTimeField(
         label = "Fecha de cita",
         required = True,
@@ -309,6 +329,9 @@ class AppointmentForm(forms.ModelForm):
         
 # Tipos de vacunas
 class VaccTypesForm(forms.ModelForm):
+    """
+    Formulario para crear y editar tipos de vacunas
+    """
     name = forms.CharField(
         label = "Nombre",
         max_length = 254,
@@ -336,6 +359,9 @@ class VaccTypesForm(forms.ModelForm):
         
 # Tipos de vacunas
 class TreatTypesForm(forms.ModelForm):
+    """
+    Formulario para crear y editar tipos de tratamientos
+    """
     name = forms.CharField(
         label = "Nombre",
         max_length = 254,
@@ -363,6 +389,9 @@ class TreatTypesForm(forms.ModelForm):
        
 # Profile
 class ProfileForm(forms.ModelForm):
+    """
+    Formulario para crear y editar usuarios veterinarios o clientes
+    """
     name = forms.CharField(
         label = "Nombre",
         max_length = 254,
@@ -415,3 +444,99 @@ class ProfileForm(forms.ModelForm):
             "phone",
             "address"
         ]
+        
+        
+# Vacunas
+class VaccinationForm(forms.ModelForm):
+    """
+    Formulario para crear y editar vacunas
+    """
+    serial = forms.CharField(
+        label = "Serial",
+        max_length = 254,
+        required = True,
+        widget = forms.TextInput(attrs={
+            'placeholder': 'Ingrese',
+        })
+    )
+    
+    vactype = forms.Select()
+    
+    aplieddate = forms.DateTimeField(
+        label = "Fecha de aplicación",
+        required = True,
+        widget = forms.DateTimeInput(
+            format='%Y-%m-%dT%H:%M',
+            attrs={
+                'type': 'datetime-local',
+                'placeholder': 'Ingrese'
+            },    
+        )
+    )
+    
+    scheduled = forms.DateTimeField(
+        label = "Proxima aplicación",
+        required = True,
+        widget = forms.DateTimeInput(
+            format='%Y-%m-%dT%H:%M',
+            attrs={
+                'type': 'datetime-local',
+                'placeholder': 'Ingrese',
+                "min": datetime.date.today().isoformat()
+            },    
+        )
+    )
+
+    notes = forms.CharField(
+        label = "Notas",
+        max_length = 3000,
+        required = False,
+        widget = forms.TextInput(attrs={
+            'placeholder': 'Ingrese',
+        })
+    )
+    
+    class Meta:
+        model = Vaccination
+        fields = [
+            "serial",
+            "vactype",
+            "aplieddate",
+            "scheduled",
+            "notes",
+        ]
+        
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["vactype"].required = True
+        self.fields["vactype"].empty_label = "Seleccione un tipo de vacuna..."
+        
+        
+        
+# Tratamientos
+class TreatmentForm(forms.ModelForm):
+    """
+    Formulario para crear y editar tratamientos
+    """
+    treatid = forms.Select()
+
+    observations = forms.CharField(
+        label = "Descripción",
+        max_length = 3000,
+        required = False,
+        widget = forms.TextInput(attrs={
+            'placeholder': 'Ingrese',
+        })
+    )
+    
+    class Meta:
+        model = Treatment
+        fields = [
+            "treatid",
+            "observations",
+        ]
+        
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["treatid"].required = True
+        self.fields["treatid"].empty_label = "Seleccione un tipo de tratamiento..."
