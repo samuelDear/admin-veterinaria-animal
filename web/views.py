@@ -361,6 +361,7 @@ def TreatmentListView(request):
     return render(request, 'home/treatments/treatmentList.html', {'list': treat})
 
 @login_required
+@permission_required('web.view_vaccinationstype', raise_exception=True)
 def VaccTypesListView(request):
     """
     Vistas para tipos de vacunacion
