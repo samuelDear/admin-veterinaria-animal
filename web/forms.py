@@ -197,8 +197,9 @@ class PetsForm(forms.ModelForm):
         label = "Notas",
         max_length = 3000,
         required = False,
-        widget = forms.TextInput(attrs={
+        widget = forms.Textarea(attrs={
             'placeholder': 'Ingrese',
+            'rows': 4,
         })
     )
     
@@ -255,8 +256,9 @@ class AppointmentForm(forms.ModelForm):
         label = "Notas",
         max_length = 3000,
         required = False,
-        widget = forms.TextInput(attrs={
+        widget = forms.Textarea(attrs={
             'placeholder': 'Ingrese',
+            'rows': 4,
         })
     )
     
@@ -376,8 +378,9 @@ class TreatTypesForm(forms.ModelForm):
         label = "Descripción",
         max_length = 1000,
         required = False,
-        widget = forms.TextInput(attrs={
+        widget = forms.Textarea(attrs={
             'placeholder': 'Ingrese',
+            'rows': 4,
         })
     )
     
@@ -535,8 +538,9 @@ class VaccinationForm(forms.ModelForm):
         label = "Notas",
         max_length = 3000,
         required = False,
-        widget = forms.TextInput(attrs={
+        widget = forms.Textarea(attrs={
             'placeholder': 'Ingrese',
+            'rows': 4,
         })
     )
     
@@ -568,8 +572,9 @@ class TreatmentForm(forms.ModelForm):
         label = "Descripción",
         max_length = 3000,
         required = False,
-        widget = forms.TextInput(attrs={
+        widget = forms.Textarea(attrs={
             'placeholder': 'Ingrese',
+            'rows': 4,
         })
     )
     
