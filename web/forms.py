@@ -1,5 +1,5 @@
 from django import forms
-from django.contrib.auth.models import User
+from django.contrib.auth.models import User, Group
 from .models import Pet, Appointment, Vaccinationstype, Treatmenttype, Profile, Vaccination, Treatment
 
 import datetime
@@ -435,16 +435,50 @@ class ProfileForm(forms.ModelForm):
             'placeholder': 'Ingrese una dirección',
         })
     )
+
+    group = forms.ModelChoiceField(
+        label = "Grupo",
+        queryset = Group.objects.all().order_by('name'),
+        required = True,
+        empty_label = "Seleccione un grupo..."
+    )
+
+    password = forms.CharField(
+        label = "Contraseña",
+        required = False,
+        widget = PasswordInput(attrs={
+            'placeholder': 'Ingrese',
+        })
+    )
     
     class Meta:
         model = Profile
         fields = [
             "name",
             "lastname",
-            "email",
             "phone",
             "address"
         ]
+
+    field_order = [
+        "name",
+        "lastname",
+        "email",
+        "phone",
+        "address",
+        "group",
+        "password",
+    ]
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if self.instance and self.instance.pk:
+            # Si es edicion no es requerida, solo si quiere cambiarsela
+            self.fields["password"].required = False
+            self.fields["password"].help_text = "Dejar vacío si no desea cambiar la contraseña"
+        else:
+            # Si es creando, si se la pedimos requerido por que no podemos dejarla vacia
+            self.fields["password"].required = True
         
         
 # Vacunas
