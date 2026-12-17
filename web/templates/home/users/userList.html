@@ -34,6 +34,7 @@
       <thead>
         <tr>
           <th>Nombre</th>
+          <th>Username</th>
           <th>Correo</th>
           <th>Teléfono</th>
           <th>Rol</th>
@@ -44,6 +45,7 @@
         {% for user in list %}
         <tr>
           <td>{{ user.name }} {{ user.lastname }}</td>
+          <td>{{ user.userid.username|default:"N/A" }}</td>
           <td>{{ user.contactemail|default:"N/A" }}</td>
           <td>{{ user.phone|default:"N/A" }}</td>
           <td>{{ user.userid.groups.first.name|default:"N/A" }}</td>
@@ -66,7 +68,7 @@
         </tr>
         {% empty %}
         <tr>
-          <td colspan="5" class="tableEmptyMsg">No hay registros.</td>
+          <td colspan="6" class="tableEmptyMsg">No hay registros.</td>
         </tr>
         {% endfor %}
       </tbody>
