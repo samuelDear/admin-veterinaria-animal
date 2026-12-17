@@ -98,6 +98,10 @@ textarea:focus {
   border: 1px solid var(--sage-green);
 }
 
+textarea {
+  resize: none;
+}
+
 .passwordBox {
   position: relative;
   display: flex;

@@ -345,8 +345,9 @@ class VaccTypesForm(forms.ModelForm):
         label = "Descripción",
         max_length = 1000,
         required = False,
-        widget = forms.TextInput(attrs={
+        widget = forms.Textarea(attrs={
             'placeholder': 'Ingrese',
+            'rows': 4,
         })
     )
     
