@@ -418,6 +418,14 @@ class ProfileForm(forms.ModelForm):
             'placeholder': 'Ej. correo@gmail.com',
         })
     )
+    username = forms.CharField(
+        label = "Username",
+        max_length = 128,
+        required = True,
+        widget = forms.TextInput(attrs={
+            'placeholder': 'Ej. nomape123',
+        })
+    )
     phone = forms.CharField(
         label = "Teléfono",
         max_length = 64,
@@ -464,6 +472,7 @@ class ProfileForm(forms.ModelForm):
         "name",
         "lastname",
         "email",
+        "username",
         "phone",
         "address",
         "group",
