@@ -160,11 +160,6 @@ LOGGING = {
         },
     },
     "handlers": {
-        'file':{
-            'class':'logging.FileHandler',
-            'filename': 'info.log',
-            'formatter':'formatter',
-        },
         'console': {
             'class':'logging.StreamHandler',
             'formatter':'formatter',
@@ -172,9 +167,18 @@ LOGGING = {
     },
     "loggers": {
         "main": {
-            "handlers": ["file"],
+            "handlers": ["console"],
             "level": "DEBUG",
             "propagate": True,
         },
     },
 }
+
+# SI NO ES VERCEL, PODEMOS CREAR EL FILE en LOCAL pero no en vercel, ya que vercel da error al escribir
+if not os.getenv("VERCEL"):
+    LOGGING["handlers"]["file"] = {
+        "class": "logging.FileHandler",
+        "filename": "info.log",
+        "formatter": "formatter",
+    }
+    LOGGING["loggers"]["main"]["handlers"].append("file")
