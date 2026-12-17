@@ -1,11 +1,13 @@
 body {
   display: flex;
   width: 100%;
-  height: 100vh;
+  min-height: 100vh;
+  background-color: #f7f7f4;
 }
 
 main {
-  width: 100%;
+  flex: 1;
+  min-width: 0;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -14,23 +16,46 @@ main {
 
 aside {
   background-color: var(--hunter-green);
-  border-right: 1px solid var(--vanilla-cream);
+  border-right: 2px solid var(--vanilla-cream);
   display: flex;
   flex-direction: column;
+  width: 250px;
   min-width: 250px;
-  padding: 12px 0px;
+  padding: 14px 0px;
+  transition: 0.3s;
+  overflow: hidden;
+}
+
+aside.sidebarCollapsed {
+  width: 0;
+  min-width: 0;
+  border-right: none;
+}
+
+.sidebarOverlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+  z-index: 90;
+}
+
+.sidebarOverlay.active {
+  display: block;
 }
 
 .contentMainBox {
   flex: 1;
-  margin: 12px 18px;
+  padding: 24px;
 }
 
 .headerAuth {
   background-color: var(--vanilla-cream);
-  padding: 12px 6px;
+  border-bottom: 1px solid #dfd3b5;
+  padding: 14px 24px;
   display: flex;
   flex-direction: row;
+  align-items: center;
   justify-content: space-between;
 }
 
@@ -38,29 +63,39 @@ aside {
   display: flex;
   flex-direction: row;
   align-items: center;
+  gap: 14px;
 }
 
 .headerBurguerBox img,
 .headerLogoutIc {
-  width: 35px;
-  height: auto;
-  margin-right: 8px;
+  width: 34px;
+  height: 34px;
+  padding: 4px;
   cursor: pointer;
-  border-radius: 4px;
-  border: 0.5px solid #999;
+  border-radius: 6px;
+  border: 1px solid #c9be9e;
+  background-color: #fff;
+  transition: 0.3s;
+}
+
+.headerBurguerBox img:hover,
+.headerLogoutIc:hover {
+  background-color: var(--yellow-green);
 }
 
 .headerBurguerTitle {
   font-family: "Arimo", sans-serif;
   font-weight: 600;
-  letter-spacing: 1px;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+  color: var(--hunter-green);
 }
 
 .footerBox {
   background-color: var(--hunter-green);
   color: var(--vanilla-cream);
-  padding: 18px;
-  margin-top: 10px;
+  padding: 16px 24px;
+  margin-top: 16px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -72,49 +107,52 @@ aside {
 }
 
 .sidebarLogoBox {
-  padding: 16px 20px;
+  padding: 14px 24px;
   display: flex;
   justify-content: center;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 
 .sidebarLogoBox img {
-  height: 150px;
+  height: 124px;
   width: auto;
 }
 
 .sidebarDivider {
   width: 80%;
-  margin: 0 auto;
-  margin-bottom: 18px;
+  margin: 0 auto 14px auto;
   border-bottom: 1px solid var(--vanilla-cream);
+  opacity: 0.5;
 }
 
 .sidebarItem {
-  padding: 12px 8px;
-  margin: 2px 16px;
+  padding: 12px 14px;
+  margin: 4px 14px;
   text-decoration: none;
   color: var(--vanilla-cream);
-  transition: 1s;
-  border-radius: 8px;
-  /*border-top: 1px solid #aaa;
-  border-bottom: 1px solid #aaa;*/
+  transition: 0.3s;
+  border-radius: 6px;
+  white-space: nowrap;
+  font-size: 14px;
 }
 
-.sidebarItem:hover {
-  opacity: 0.7;
+.sidebarItem:hover,
+.sidebarItem.active {
   color: var(--text);
   background-color: var(--vanilla-cream);
-}
-
-#sidebarMenu {
-  transition: 1s;
+  font-weight: 500;
 }
 
 /* VISTAS */
+.mainBoxContent {
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
 .titleView {
   font-family: "Arimo", sans-serif;
-  color: #555;
+  color: var(--hunter-green);
+  font-size: 24px;
 }
 
 .titleBox {
@@ -122,21 +160,26 @@ aside {
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 18px;
+  gap: 14px;
+  margin-bottom: 16px;
 }
 
 .titleButtonAdd {
   text-decoration: none;
   cursor: pointer;
-  color: #fff;
-  padding: 10px 18px;
-  transition: 1s;
-  border-radius: 12px;
+  color: var(--text);
+  font-weight: 500;
+  font-size: 14px;
+  padding: 10px 16px;
+  transition: 0.3s;
+  border-radius: 6px;
   background-color: var(--yellow-green);
+  white-space: nowrap;
 }
 
 .titleButtonAdd:hover {
-  opacity: 0.7;
+  background-color: var(--sage-green);
+  color: #fff;
 }
 
 .editIcon {
@@ -144,31 +187,65 @@ aside {
   height: auto;
 }
 
+/* BUSCADOR */
+.searchBox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.searchBox input {
+  max-width: 340px;
+}
+
+.searchBox button {
+  width: auto;
+  white-space: nowrap;
+}
+
+.clearSearchLink {
+  font-size: 14px;
+  color: var(--blushed-brick);
+  text-decoration: none;
+  padding: 8px 14px;
+  border: 1px solid var(--blushed-brick);
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+.clearSearchLink:hover {
+  background-color: var(--blushed-brick);
+  color: #fff;
+}
+
+/* TARJETAS */
 .listCardBox {
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 20px;
+  gap: 16px;
 }
 
 .cardItemBox {
-  padding: 8px;
-  border-radius: 12px;
-  border: 1px solid #222;
-  flex-basis: 30%;
+  padding: 14px;
+  border-radius: 6px;
+  border: 1px solid #d5d9d6;
+  background-color: #fff;
+  flex: 1 1 280px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
 
 .cardTitle {
-  font-size: 24px;
+  font-size: 20px;
   font-weight: 500;
+  color: var(--hunter-green);
 }
 
 .cardDetail {
-  margin: 8px 0px;
+  margin: 10px 0px;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -179,25 +256,16 @@ aside {
   display: flex;
   flex-direction: row;
   justify-content: flex-end;
-  margin-top: 12px;
-}
-
-.mainBoxContent {
-  max-width: 1200px;
-  margin: 10px auto;
-}
-
-/* FORMULARIOS */
-.actionBox {
-  margin-top: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  margin-top: 14px;
 }
 
 /* TABLAS Y PAGINACION */
-.limitBox {
-  margin-right: 12px;
+.tableResponsive {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #d5d9d6;
+  border-radius: 6px;
+  background-color: #fff;
 }
 
 .tableListBox {
@@ -208,47 +276,186 @@ aside {
 
 .tableListBox th,
 .tableListBox td {
-  border: 1px solid #ccc;
-  padding: 10px 12px;
+  border-bottom: 1px solid #e5e8e5;
+  padding: 12px 16px;
   text-align: left;
+  font-size: 14px;
 }
 
-.tableListBox tr:nth-child(even) {
-  background-color: #f4f6f8;
-}
-
-.tableListBox thead {
+.tableListBox thead th {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
   background-color: var(--hunter-green);
   color: var(--vanilla-cream);
 }
 
-.paginationBox {
-  margin-top: 14px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
+.tableListBox tbody tr:nth-child(even) {
+  background-color: #f9faf8;
+}
+
+.tableListBox tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tableListBox tbody tr:hover {
+  background-color: var(--vanilla-cream);
 }
 
 .tableActionCol {
   display: flex;
   justify-content: flex-end;
+  align-items: center;
 }
 
 .tableColumnAlignRight {
   text-align: right !important;
 }
 
-/* Formularios */
+.tableEmptyMsg {
+  text-align: center !important;
+  color: #666;
+  padding: 24px 16px !important;
+}
 
+.paginationBox {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 14px;
+}
+
+.paginationControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.limitBox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.limitBox select {
+  width: auto;
+  padding: 6px 10px;
+}
+
+.paginationBox a {
+  padding: 6px 14px;
+  border: 1px solid #c5ccc7;
+  border-radius: 6px;
+  background-color: #fff;
+  color: var(--text);
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.paginationBox a:hover {
+  background-color: var(--vanilla-cream);
+}
+
+/* FORMULARIOS */
 .formMainView {
-  max-width: 900px;
-  margin: 12px auto;
+  max-width: 720px;
+  margin: 10px auto;
+  background-color: #fff;
+  border: 1px solid #d5d9d6;
+  border-radius: 6px;
+  padding: 24px;
+}
+
+.formMainView h2 {
+  color: var(--hunter-green);
+  font-family: "Arimo", sans-serif;
+  font-size: 24px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e5e8e5;
 }
 
 .formMainBox {
-  margin: 20px 0px;
+  margin-top: 16px;
 }
 
 .formMainBox > div {
-  margin-bottom: 18px;
+  margin-bottom: 16px;
+}
+
+.formMainBox label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.formMainBox .helptext {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: #666;
+}
+
+.formMainBox .errorlist,
+.formErrorMsg {
+  list-style: none;
+  margin-top: 6px;
+  color: var(--blushed-brick);
+  font-size: 13px;
+}
+
+.actionBox {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #e5e8e5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  aside {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 100;
+    width: 250px;
+    min-width: 250px;
+    transform: translateX(-100%);
+    transition: 0.3s;
+  }
+
+  aside.sidebarOpen {
+    transform: translateX(0);
+  }
+
+  .contentMainBox {
+    padding: 14px;
+  }
+
+  .titleBox {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .searchBox {
+    flex-wrap: wrap;
+  }
+
+  .searchBox input {
+    max-width: 100%;
+  }
+
+  .formMainView {
+    padding: 16px;
+  }
 }

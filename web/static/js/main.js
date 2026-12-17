@@ -33,18 +33,41 @@ window.onload = () => {
     }
   }
 
-  // Obtenemos el boton de la burger
-  burguerMenu = document.getElementById("menuBurguer");
-  sidebarMenu = document.getElementById("sidebarMenu");
-
-  console.log(burguerMenu);
-  console.log(sidebarMenu);
+  // Obtenemos el boton de la burger, el sidebar y el fondo oscuro
+  const burguerMenu = document.getElementById("menuBurguer");
+  const sidebarMenu = document.getElementById("sidebarMenu");
+  const sidebarOverlay = document.getElementById("sidebarOverlay");
 
   // Deben existir ambos elementos, si no, no haremos nada
   if (burguerMenu && sidebarMenu) {
     burguerMenu.addEventListener("click", () => {
-      // Validamos que fue clickeado y ocultamos el sidebar, pero le damos un width: 0
-      sidebarMenu.style.width = 0;
+      // Si es pantalla pequena abrimos el menu encima, si no lo encogemos normal
+      if (window.innerWidth <= 768) {
+        sidebarMenu.classList.toggle("sidebarOpen");
+        if (sidebarOverlay) {
+          sidebarOverlay.classList.toggle("active");
+        }
+      } else {
+        sidebarMenu.classList.toggle("sidebarCollapsed");
+      }
     });
+  }
+
+  // Si tocan afuera del menu en movil, lo cerramos
+  if (sidebarOverlay && sidebarMenu) {
+    sidebarOverlay.addEventListener("click", () => {
+      sidebarMenu.classList.remove("sidebarOpen");
+      sidebarOverlay.classList.remove("active");
+    });
+  }
+
+  // Pintamos en el sidebar la vista donde estamos parados ahorita
+  const currentPath = window.location.pathname;
+  const sidebarLinks = document.querySelectorAll(".sidebarItem");
+  for (const link of sidebarLinks) {
+    const href = link.getAttribute("href");
+    if (href === currentPath || (href !== "/home/" && currentPath.startsWith(href))) {
+      link.classList.add("active");
+    }
   }
 };

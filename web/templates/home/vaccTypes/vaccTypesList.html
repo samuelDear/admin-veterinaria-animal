@@ -11,65 +11,89 @@
     >
   </div>
 
+  <!-- Buscador -->
+  <form method="get" class="searchBox">
+    <input
+      type="text"
+      name="filter"
+      value="{{ filter }}"
+      placeholder="Buscar por nombre o descripción..."
+    />
+    <input type="hidden" name="limit" value="{{ limit }}" />
+    <button type="submit" class="principalBtn">Buscar</button>
+    {% if filter %}
+    <a href="{% url 'vaccTypesList' %}?limit={{ limit }}" class="clearSearchLink">Limpiar</a>
+    {% endif %}
+  </form>
+
   <!-- Tabla -->
-  <table class="tableListBox">
-    <thead>
-      <tr>
-        <th>Nombre</th>
-        <th>Descripción</th>
-        <th class="tableColumnAlignRight">Acciones</th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for vaccType in list %}
-      <tr>
-        <td>{{ vaccType.name }}</td>
-        <td>{{ vaccType.dsc }}</td>
-        <td>
-          <div class="tableActionCol">
-            <a
-              href="/home/typesvaccinations/edit/{{ vaccType.id }}/"
-              title="Editar"
-            >
-              <img
-                class="editIcon"
-                src="/static/assets/editIc.svg"
-                alt="Editar"
-              />
-            </a>
-          </div>
-        </td>
-      </tr>
-      {% empty %}
-      <tr>
-        <td colspan="3">No hay registros.</td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
+  <div class="tableResponsive">
+    <table class="tableListBox">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Descripción</th>
+          <th class="tableColumnAlignRight">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for vaccType in list %}
+        <tr>
+          <td>{{ vaccType.name }}</td>
+          <td>{{ vaccType.dsc|default:"N/A" }}</td>
+          <td>
+            <div class="tableActionCol">
+              <a
+                href="/home/typesvaccinations/edit/{{ vaccType.id }}/"
+                title="Editar"
+              >
+                <img
+                  class="editIcon"
+                  src="/static/assets/editIc.svg"
+                  alt="Editar"
+                />
+              </a>
+            </div>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="3" class="tableEmptyMsg">No hay registros.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
 
   <div class="paginationBox">
-    <form method="get" class="limitBox">
-      <label>Mostrar:</label>
-      <select name="limit" onchange="this.form.submit()">
-        <option value="5" {% if limit == 5 %}selected{% endif %}>5</option>
-        <option value="10" {% if limit == 10 %}selected{% endif %}>10</option>
-        <option value="25" {% if limit == 25 %}selected{% endif %}>25</option>
-        <option value="50" {% if limit == 50 %}selected{% endif %}>50</option>
-      </select>
-    </form>
+    <span>Total: <b>{{ list.paginator.count }}</b> registros</span>
 
-    {% if list.has_previous %}
-    <a href="?page={{ list.previous_page_number }}&limit={{ limit }}"
-      >Anterior</a
-    >
-    {% endif %}
+    <div class="paginationControls">
+      <form method="get" class="limitBox">
+        <label>Mostrar:</label>
+        <input type="hidden" name="filter" value="{{ filter }}" />
+        <select name="limit" onchange="this.form.submit()">
+          <option value="5" {% if limit == 5 %}selected{% endif %}>5</option>
+          <option value="10" {% if limit == 10 %}selected{% endif %}>10</option>
+          <option value="25" {% if limit == 25 %}selected{% endif %}>25</option>
+          <option value="50" {% if limit == 50 %}selected{% endif %}>50</option>
+        </select>
+      </form>
 
-    <span>Página {{ list.number }} de {{ list.paginator.num_pages }}</span>
+      {% if list.has_previous %}
+      <a href="?page={{ list.previous_page_number }}&limit={{ limit }}&filter={{ filter }}"
+        >Anterior</a
+      >
+      {% endif %}
 
-    {% if list.has_next %}
-    <a href="?page={{ list.next_page_number }}&limit={{ limit }}">Siguiente</a>
-    {% endif %}
+      <span>Página {{ list.number }} de {{ list.paginator.num_pages }}</span>
+
+      {% if list.has_next %}
+      <a href="?page={{ list.next_page_number }}&limit={{ limit }}&filter={{ filter }}"
+        >Siguiente</a
+      >
+      {% endif %}
+    </div>
   </div>
 </div>
 {% endblock %}

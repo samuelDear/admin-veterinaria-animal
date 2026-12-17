@@ -29,10 +29,10 @@ button {
   outline: none;
   background: none;
   cursor: pointer;
-  padding: 12px 24px;
+  padding: 10px 20px;
   text-transform: capitalize;
   border-radius: 6px;
-  transition: 1s;
+  transition: 0.2s;
   font-family: "Roboto", sans-serif !important;
 }
 
@@ -77,19 +77,25 @@ img {
   width: 100%;
 }
 
-input {
+input,
+select,
+textarea {
   border-radius: 6px;
   outline: none;
-  border: none;
-  border: 1px solid #888;
-  text-indent: 2px;
-  padding: 8px;
+  border: 1px solid #c5ccc7;
+  padding: 9px 12px;
   width: 100%;
-  transition: 0.5s;
+  font-family: "Roboto", sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background-color: #fff;
+  transition: border-color 0.2s;
 }
 
-input:focus {
-  border: 1.5px solid #333;
+input:focus,
+select:focus,
+textarea:focus {
+  border: 1px solid var(--sage-green);
 }
 
 .passwordBox {

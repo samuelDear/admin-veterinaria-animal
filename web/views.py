@@ -1,5 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.core.paginator import Paginator
+from django.db.models import Q
 from .forms import LoginUsuarioForm, ForgotForm, ChangeForm, PetsForm, AppointmentForm, VaccTypesForm, TreatTypesForm, RegisterUserForm, ProfileForm
 from django.contrib.auth.decorators import login_required, permission_required
 from django.contrib.auth import login, authenticate, logout
@@ -366,25 +367,19 @@ def VaccTypesListView(request):
     """
     limit = int(request.GET.get('limit', 10))
     page_number = int(request.GET.get('page', 1))
-    
-    print(page_number)
-    
-    # Obtenemos los datos
+    filter_text = str(request.GET.get('filter', '')).strip()
+
     vaccTypes = Vaccinationstype.objects.all().order_by('name')
-    # Usamoe el paginador de django
+    if filter_text:
+        vaccTypes = vaccTypes.filter(Q(name__icontains=filter_text) | Q(dsc__icontains=filter_text))
+
     paginator = Paginator(vaccTypes, limit)
-    
     pageObj = paginator.get_page(page_number)
-    
-    print(pageObj.__dict__)
-    print()
-    print(pageObj.paginator.__dict__)
-    print()
-    print("Metodos", dir(pageObj))
 
     return render(request, 'home/vaccTypes/vaccTypesList.html', {
         'list': pageObj,
         'limit': limit,
+        'filter': filter_text,
     })
 
 @login_required
