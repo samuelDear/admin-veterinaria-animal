@@ -331,6 +331,7 @@ def AppointmentCreateView(request):
         return render(request, 'home/appointments/appointmentsForm.html', {'form': form})
     
 @login_required
+@permission_required('web.view_appointment', raise_exception=True)
 def AppointmentListView(request):
     """
     Vistas para el listado de citas
@@ -382,15 +383,31 @@ def AppointmentEditView(request, appid):
     
     
 @login_required
+@permission_required('web.view_recipe', raise_exception=True)
 def RecipesListView(request):
     """
     Vista para el listado de recipes
     """
-    recipes = Recipe.objects.all()
-        
-    print('recipes', recipes)
     
-    return render(request, 'home/recipes/recipeList.html', {'list': recipes})
+    limit = int(request.GET.get('limit', 10))
+    page_number = int(request.GET.get('page', 1))
+    filter_text = request.GET.get('filter', '').strip()
+
+    recipes = Recipe.objects.select_related('appointmentid').all().order_by('-createdat')
+    if filter_text:
+        recipes = recipes.filter(
+            Q(appointmentid__petid__name__icontains=filter_text)
+        )
+
+    paginator = Paginator(recipes, limit)
+    pageObj = paginator.get_page(page_number)
+
+    return render(request, 'home/recipes/recipeList.html', {
+        'list': pageObj,
+        'limit': limit,
+        'filter': filter_text,
+    })
+        
 
 @login_required
 @permission_required('web.view_vaccination', raise_exception=True)

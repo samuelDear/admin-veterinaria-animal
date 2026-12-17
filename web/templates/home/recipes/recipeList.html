@@ -4,6 +4,21 @@
     <h2 class="titleView">Listado de Recetas</h2>
   </div>
 
+  <!-- Buscador -->
+  <form method="get" class="searchBox">
+    <input
+      type="text"
+      name="filter"
+      value="{{ filter }}"
+      placeholder="Buscar por nombre de la mascota..."
+    />
+    <input type="hidden" name="limit" value="{{ limit }}" />
+    <button type="submit" class="principalBtn">Buscar</button>
+    {% if filter %}
+    <a href="{% url 'recipeList' %}?limit={{ limit }}" class="clearSearchLink">Limpiar</a>
+    {% endif %}
+  </form>
+
   <!-- Tabla -->
   <table class="tableListBox">
     <thead>
