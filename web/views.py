@@ -335,11 +335,25 @@ def AppointmentListView(request):
     """
     Vistas para el listado de citas
     """
-    appointments = Appointment.objects.all()
-        
-    print('Appointment', appointments)
     
-    return render(request, 'home/appointments/appointmentsList.html', {'list': appointments})
+    limit = int(request.GET.get('limit', 10))
+    page_number = int(request.GET.get('page', 1))
+    filter_text = request.GET.get('filter', '').strip()
+
+    appointments = Appointment.objects.select_related('petid').all().order_by('-scheduled')
+    if filter_text:
+        appointments = appointments.filter(
+            Q(petid__name__icontains=filter_text)
+        )
+
+    paginator = Paginator(appointments, limit)
+    pageObj = paginator.get_page(page_number)
+
+    return render(request, 'home/appointments/appointmentsList.html', {
+        'list': pageObj,
+        'limit': limit,
+        'filter': filter_text,
+    })
 
 @login_required
 @permission_required('web.change_appointment', raise_exception=True)
