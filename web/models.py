@@ -161,6 +161,11 @@ class Pet(models.Model):
         null = True,
         blank = True
     )
+    mimetype = models.CharField(
+        verbose_name = "Tipo de imagen",
+        max_length = 100,
+        blank = True
+    )
     notes = models.CharField(
         verbose_name = "Notas",
         max_length = 3000,
