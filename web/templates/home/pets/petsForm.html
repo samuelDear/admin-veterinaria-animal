@@ -1,9 +1,20 @@
 {% extends 'home/homelayout.html' %} {% block contenido_dinamico %}
-<div>
-  <h2>Formulario de mascotas</h2>
+<div class="formMainView">
+  <h2>Formulario de Mascotas</h2>
 
-  <form method="post">
+  <form method="post" enctype="multipart/form-data" class="formMainBox">
     {% csrf_token %} {{ form }}
+
+    {% if form.instance.photo %}
+    <div class="photoPreviewBox">
+      <img src="{% url 'petPhoto' petid=form.instance.id %}" alt="{{ form.instance.name }}" />
+    </div>
+    {% endif %}
+
+    <!-- Error -->
+    {% if error %}
+    <p class="formErrorMsg">{{ error }}</p>
+    {% endif %}
 
     <div class="actionBox">
       <a href="{% url 'petslist' %}" title="Volver">

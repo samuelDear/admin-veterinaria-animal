@@ -192,6 +192,14 @@ class PetsForm(forms.ModelForm):
             'placeholder': 'Ingrese',
         })
     )
+
+    archivo = forms.FileField(
+        label = "Foto",
+        required = False,
+        widget = forms.FileInput(attrs={
+            'accept': 'image/*',
+        })
+    )
     
     notes = forms.CharField(
         label = "Notas",

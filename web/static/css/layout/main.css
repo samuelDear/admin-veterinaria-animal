@@ -259,6 +259,45 @@ aside.sidebarCollapsed {
   margin-top: 14px;
 }
 
+.petCardImg {
+  width: 100%;
+  height: 184px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  border: 1px solid #e5e8e5;
+}
+
+.petCardPlaceholder {
+  width: 100%;
+  height: 184px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  border: 1px solid #e5e8e5;
+  background-color: #f4f5f2;
+  color: #777;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photoPreviewBox {
+  margin-top: 10px;
+}
+
+.hidden {
+  display: none;
+}
+
+.photoPreviewBox img {
+  max-width: 224px;
+  max-height: 224px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #d5d9d6;
+}
+
 /* TABLAS Y PAGINACION */
 .tableResponsive {
   width: 100%;

@@ -1,6 +1,8 @@
 from django.shortcuts import render, redirect, get_object_or_404
+from django.http import HttpResponse
 from django.core.paginator import Paginator
 from django.db.models import Q
+import base64
 from .forms import LoginUsuarioForm, ForgotForm, ChangeForm, PetsForm, AppointmentForm, VaccTypesForm, TreatTypesForm, RegisterUserForm, ProfileForm
 from django.contrib.auth.decorators import login_required, permission_required
 from django.contrib.auth import login, authenticate, logout
@@ -198,22 +200,31 @@ def PetsListView(request):
     
     print(page_number)
     
-    # Obtenemos los datos
-    pets = Pet.objects.all().order_by('name')
-    # Usamoe el paginador de django
+@login_required
+@permission_required('web.view_pet', raise_exception=True)
+def PetsListView(request):
+    """
+    Vista para el listado de mascotas
+    """
+    limit = int(request.GET.get('limit', 10))
+    page_number = int(request.GET.get('page', 1))
+    filter_text = request.GET.get('filter', '').strip()
+
+    pets = Pet.objects.select_related('ownerid').all().order_by('name')
+    if filter_text:
+        pets = pets.filter(
+            Q(name__icontains=filter_text) |
+            Q(species__icontains=filter_text) |
+            Q(ownerid__username__icontains=filter_text)
+        )
+
     paginator = Paginator(pets, limit)
-    
     pageObj = paginator.get_page(page_number)
-    
-    print(pageObj.__dict__)
-    print()
-    print(pageObj.paginator.__dict__)
-    print()
-    print('treatTypes', pets)
-    
+
     return render(request, 'home/pets/petsList.html', {
         'list': pageObj,
-        'limit': limit
+        'limit': limit,
+        'filter': filter_text,
     })
 
 @login_required
@@ -225,11 +236,18 @@ def PetsFormView(request):
     error = ''
         
     if request.method == "POST":
-        form = PetsForm(request.POST)
-        print(form.is_valid())
-        print(form.cleaned_data)
+        form = PetsForm(request.POST, request.FILES)
         if form.is_valid():
-            form.save()
+            instancia = form.save(commit=False)
+
+            if 'archivo' in request.FILES:
+                archivo_subido = request.FILES['archivo']
+                bytes_archivo = archivo_subido.read()
+                base64_str = base64.b64encode(bytes_archivo).decode('utf-8')
+                instancia.photo = base64_str
+                instancia.mimetype = archivo_subido.content_type
+
+            instancia.save()
             logger.info(f"La mascota '{form.cleaned_data['name']}' fue creado con exito")
             return redirect('petslist')
 
@@ -251,11 +269,18 @@ def PetsFormEditView(request, petid):
     
     petRes = get_object_or_404(Pet, id=petid)
     if request.method == "POST":
-        form = PetsForm(request.POST, instance = petRes)
-        print(form.is_valid())
-        print(form.cleaned_data)
+        form = PetsForm(request.POST, request.FILES, instance = petRes)
         if form.is_valid():
-            form.save()
+            instancia = form.save(commit=False)
+
+            if 'archivo' in request.FILES:
+                archivo_subido = request.FILES['archivo']
+                bytes_archivo = archivo_subido.read()
+                base64_str = base64.b64encode(bytes_archivo).decode('utf-8')
+                instancia.photo = base64_str
+                instancia.mimetype = archivo_subido.content_type
+
+            instancia.save()
             logger.info(f"La mascota '{form.cleaned_data['name']}' fue actualizada con exito")
             return redirect('petslist')
 
@@ -265,6 +290,21 @@ def PetsFormEditView(request, petid):
         form = PetsForm(instance = petRes)
     
         return render(request, 'home/pets/petsForm.html', {'form': form})
+
+
+@login_required
+def PetsPhotoView(request, petid):
+    """
+    Vista para mostrar la foto de una mascota decodificada desde base64
+    """
+    pet = get_object_or_404(Pet, id=petid)
+    if pet.photo:
+        b64_data = pet.photo
+
+        contenido_bytes = base64.b64decode(b64_data)
+        return HttpResponse(contenido_bytes, content_type=pet.mimetype)
+    else:
+        return HttpResponse("No hay imagen disponible para esta mascota.", status=404)
     
 @login_required
 @permission_required('web.add_appointment', raise_exception=True)
