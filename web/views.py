@@ -552,15 +552,31 @@ def LogoutView(request):
 
 
 @login_required
+@permission_required('auth.view_user', raise_exception=True)
 def ProfileListView(request):
     """
     Vista para listar los diferentes usuarios que se encuentra registrados y tienen profile
     """
-    users = Profile.objects.all()
-        
-    print('users', users)
-    
-    return render(request, 'home/users/userList.html', {'list': users})
+    limit = int(request.GET.get('limit', 10))
+    page_number = int(request.GET.get('page', 1))
+    filter_text = request.GET.get('filter', '').strip()
+
+    users = Profile.objects.select_related('userid').all().order_by('name')
+    if filter_text:
+        users = users.filter(
+            Q(name__icontains=filter_text) |
+            Q(lastname__icontains=filter_text) |
+            Q(contactemail__icontains=filter_text)
+        )
+
+    paginator = Paginator(users, limit)
+    pageObj = paginator.get_page(page_number)
+
+    return render(request, 'home/users/userList.html', {
+        'list': pageObj,
+        'limit': limit,
+        'filter': filter_text,
+    })
 
 @login_required
 @permission_required('auth.add_user', raise_exception=True)
@@ -572,11 +588,47 @@ def ProfileCreateFormView(request):
 
     if request.method == "POST":
         form = ProfileForm(request.POST)
-        print(form.is_valid())
-        print(form.cleaned_data)
-        if form.is_valid():
-            logger.info(f"El usuario '{form.cleaned_data['email']}' fue creado con exito")
-            pass
+        try:
+            if form.is_valid():
+                email = form.cleaned_data['email']
+                username = form.cleaned_data['username']
+                password = form.cleaned_data['password']
+                group = form.cleaned_data['group']
+
+                # Validamos si ya existe un usuario con ese username o correo
+                userFinded = User.objects.filter(username=username)
+                if len(userFinded) > 0:
+                    error = f"El username '{username}' ya se encuentra registrado"
+                    raise Exception(error)
+
+                emailFinded = User.objects.filter(email=email)
+                if len(emailFinded) > 0:
+                    error = f"El correo '{email}' ya se encuentra registrado"
+                    raise Exception(error)
+
+                user = User.objects.create_user(
+                    username=username,
+                    email=email,
+                    password=password,
+                    first_name=form.cleaned_data['name'],
+                    last_name=form.cleaned_data['lastname'],
+                )
+
+                if group.name.lower() == 'administrador':
+                    user.is_staff = True
+                    user.save()
+
+                user.groups.add(group)
+
+                profile = form.save(commit=False)
+                profile.userid = user
+                profile.contactemail = email
+                profile.save()
+
+                logger.info(f"El usuario '{email}' fue creado con exito")
+                return redirect('usersList')
+        except Exception as e:
+            print(e)
 
         # Mostramos el error
         return render(request, 'home/users/userForm.html', {'form': form, 'error': error})
@@ -596,16 +648,55 @@ def ProfileEditFormView(request, profileid):
 
     profileRes = get_object_or_404(Profile, id=profileid)
     if request.method == "POST":
-        form = ProfileForm(request.POST, instance = profileRes)
-        print(form.is_valid())
-        print(form.cleaned_data)
-        if form.is_valid():
-            logger.info(f"El usuario '{form.cleaned_data['name']}' fue editado con exito")
-            pass
+        form = ProfileForm(request.POST, instance=profileRes)
+        try:
+            if form.is_valid():
+                email = form.cleaned_data['email']
+                username = form.cleaned_data['username']
+                password = form.cleaned_data['password']
+                group = form.cleaned_data['group']
+                user = profileRes.userid
+
+                userFinded = User.objects.filter(username=username).exclude(id=user.id)
+                if len(userFinded) > 0:
+                    error = f"El username '{username}' ya se encuentra registrado"
+                    raise Exception(error)
+
+                emailFinded = User.objects.filter(email=email).exclude(id=user.id)
+                if len(emailFinded) > 0:
+                    error = f"El correo '{email}' ya se encuentra registrado"
+                    raise Exception(error)
+
+                profile = form.save(commit=False)
+                profile.contactemail = email
+                profile.save()
+
+                user.username = username
+                user.email = email
+                user.first_name = form.cleaned_data['name']
+                user.last_name = form.cleaned_data['lastname']
+                if password:
+                    user.set_password(password)
+                user.is_staff = group.name.lower() == 'administrador'
+                user.save()
+
+                user.groups.set([group])
+
+                logger.info(f"El usuario '{email}' fue editado con exito")
+                return redirect('usersList')
+        except Exception as e:
+            print(e)
 
         # Mostramos el error
         return render(request, 'home/users/userForm.html', {'form': form, 'error': error})
     else:   
-        form = ProfileForm(instance = profileRes)
+        form = ProfileForm(
+            instance=profileRes,
+            initial={
+                'email': profileRes.contactemail,
+                'username': profileRes.userid.username,
+                'group': profileRes.userid.groups.first(),
+            }
+        )
     
         return render(request, 'home/users/userForm.html', {'form': form})
