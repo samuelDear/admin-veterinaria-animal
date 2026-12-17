@@ -66,8 +66,42 @@ window.onload = () => {
   const sidebarLinks = document.querySelectorAll(".sidebarItem");
   for (const link of sidebarLinks) {
     const href = link.getAttribute("href");
-    if (href === currentPath || (href !== "/home/" && currentPath.startsWith(href))) {
+    if (
+      href === currentPath ||
+      (href !== "/home/" && currentPath.startsWith(href))
+    ) {
       link.classList.add("active");
     }
+  }
+
+  // Modal de confirmacion para eliminar registros
+  const deleteModal = document.getElementById("deleteModal");
+  const deleteModalForm = document.getElementById("deleteModalForm");
+  const deleteModalName = document.getElementById("deleteModalName");
+  const closeDeleteModal = document.getElementById("closeDeleteModal");
+  const deleteBtns = document.querySelectorAll(".deleteActionBtn");
+
+  // Si existen todos, acoplamos la logic
+  if (deleteModal && deleteModalForm && deleteModalName) {
+    for (const btn of deleteBtns) {
+      btn.addEventListener("click", () => {
+        deleteModalForm.action = btn.getAttribute("data-delete-url");
+        deleteModalName.textContent = btn.getAttribute("data-delete-name");
+        deleteModal.classList.add("active");
+      });
+    }
+
+    if (closeDeleteModal) {
+      closeDeleteModal.addEventListener("click", () => {
+        deleteModal.classList.remove("active");
+      });
+    }
+
+    // Si tocan afuera del modal, lo cerramos
+    deleteModal.addEventListener("click", (e) => {
+      if (e.target === deleteModal) {
+        deleteModal.classList.remove("active");
+      }
+    });
   }
 };

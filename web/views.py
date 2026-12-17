@@ -445,6 +445,21 @@ def VaccTypesEditView(request, vacctypeid):
         form = VaccTypesForm(instance = vaccTypeRes)
     
         return render(request, 'home/vaccTypes/vaccTypesForm.html', {'form': form})
+
+
+@login_required
+@permission_required('web.delete_vaccinationstype', raise_exception=True)
+def VaccTypesDeleteView(request, vacctypeid):
+    """
+    Vista para eliminar un tipo de vacuna por su ID
+    """
+    vaccTypeRes = get_object_or_404(Vaccinationstype, id=vacctypeid)
+    if request.method == "POST":
+        nombre = vaccTypeRes.name
+        vaccTypeRes.delete()
+        logger.info(f"El tipo de vacuna '{nombre}' fue eliminado con exito")
+
+    return redirect('vaccTypesList')
     
     
 @login_required

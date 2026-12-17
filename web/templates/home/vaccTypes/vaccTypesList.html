@@ -57,6 +57,21 @@
                 />
               </a>
               {% endif %}
+              {% if perms.web.delete_vaccinationstype %}
+              <button
+                type="button"
+                class="deleteActionBtn"
+                title="Eliminar"
+                data-delete-url="{% url 'deleteVaccTypes' vaccType.id %}"
+                data-delete-name="{{ vaccType.name }}"
+              >
+                <img
+                  class="editIcon"
+                  src="/static/assets/trashIc.svg"
+                  alt="Eliminar"
+                />
+              </button>
+              {% endif %}
             </div>
           </td>
         </tr>
@@ -99,5 +114,27 @@
       {% endif %}
     </div>
   </div>
+
+  {% if perms.web.delete_vaccinationstype %}
+  <!-- Modal para confirmar eliminacion -->
+  <div id="deleteModal" class="modalOverlay">
+    <div class="modalBox">
+      <h3>Confirmar eliminación</h3>
+      <p>
+        ¿Estás seguro que deseas eliminar <b id="deleteModalName"></b>?
+      </p>
+
+      <form id="deleteModalForm" method="post" action="">
+        {% csrf_token %}
+        <div class="modalActions">
+          <button type="button" id="closeDeleteModal" class="cancelBtn">
+            Cancelar
+          </button>
+          <button type="submit" class="deleteBtn">Eliminar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  {% endif %}
 </div>
 {% endblock %}
