@@ -1,9 +1,14 @@
 {% extends 'home/homelayout.html' %} {% block contenido_dinamico %}
-<div>
+<div class="formMainView">
   <h2>Formulario de Tipo de Tratamiento</h2>
 
-  <form method="post">
+  <form method="post" class="formMainBox">
     {% csrf_token %} {{ form }}
+
+    <!-- Error -->
+    {% if error %}
+    <p class="formErrorMsg">{{ error }}</p>
+    {% endif %}
 
     <div class="actionBox">
       <a href="{% url 'treatTypesList' %}" title="Volver">

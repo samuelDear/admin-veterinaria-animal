@@ -339,26 +339,56 @@ def RecipesListView(request):
     return render(request, 'home/recipes/recipeList.html', {'list': recipes})
 
 @login_required
+@permission_required('web.view_vaccination', raise_exception=True)
 def VaccinationsListView(request):
     """
     Vista para listas las vacunaciones
     """
-    vacc = Vaccination.objects.all()
-        
-    print('vacc', vacc)
-    
-    return render(request, 'home/vaccinations/vaccList.html', {'list': vacc})
+    limit = int(request.GET.get('limit', 10))
+    page_number = int(request.GET.get('page', 1))
+    filter_text = request.GET.get('filter', '').strip()
+
+    vacc = Vaccination.objects.select_related('vactype').all().order_by('-aplieddate')
+    if filter_text:
+        vacc = vacc.filter(
+            Q(serial__icontains=filter_text) |
+            Q(vactype__name__icontains=filter_text)
+        )
+
+    paginator = Paginator(vacc, limit)
+    pageObj = paginator.get_page(page_number)
+
+    return render(request, 'home/vaccinations/vaccList.html', {
+        'list': pageObj,
+        'limit': limit,
+        'filter': filter_text,
+    })
 
 @login_required
+@permission_required('web.view_treatment', raise_exception=True)
 def TreatmentListView(request):
     """
     Vista para el listado de tratamientos
     """
-    treat = Treatment.objects.all()
-        
-    print('treat', treat)
-    
-    return render(request, 'home/treatments/treatmentList.html', {'list': treat})
+    limit = int(request.GET.get('limit', 10))
+    page_number = int(request.GET.get('page', 1))
+    filter_text = request.GET.get('filter', '').strip()
+
+    treat = Treatment.objects.select_related('treatid').all().order_by('-createdat')
+    if filter_text:
+        treat = treat.filter(
+            Q(treatid__name__icontains=filter_text) |
+            Q(observations__icontains=filter_text)
+        )
+
+    paginator = Paginator(treat, limit)
+    pageObj = paginator.get_page(page_number)
+
+    return render(request, 'home/treatments/treatmentList.html', {
+        'list': pageObj,
+        'limit': limit,
+        'filter': filter_text,
+    })
 
 @login_required
 @permission_required('web.view_vaccinationstype', raise_exception=True)
@@ -463,32 +493,26 @@ def VaccTypesDeleteView(request, vacctypeid):
     
     
 @login_required
+@permission_required('web.view_treatmenttype', raise_exception=True)
 def TreatTypesListView(request):
     """
     Vista para listar los tipos de tratamientos
     """
-    
     limit = int(request.GET.get('limit', 10))
     page_number = int(request.GET.get('page', 1))
-    
-    print(page_number)
-    
-    # Obtenemos los datos
+    filter_text = request.GET.get('filter', '').strip()
+
     treatTypes = Treatmenttype.objects.all().order_by('name')
-    # Usamoe el paginador de django
+    if filter_text:
+        treatTypes = treatTypes.filter(Q(name__icontains=filter_text) | Q(dsc__icontains=filter_text))
+
     paginator = Paginator(treatTypes, limit)
-    
     pageObj = paginator.get_page(page_number)
-    
-    print(pageObj.__dict__)
-    print()
-    print(pageObj.paginator.__dict__)
-    print()
-    print('treatTypes', treatTypes)
-    
+
     return render(request, 'home/treatTypes/treatTypesList.html', {
         'list': pageObj,
-        'limit': limit
+        'limit': limit,
+        'filter': filter_text,
     })
 
 
