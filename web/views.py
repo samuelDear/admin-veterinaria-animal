@@ -189,16 +189,6 @@ def HomeView(request):
     Vista para el home autenticado
     """
     return render(request, 'home/home.html')
-
-@login_required
-def PetsListView(request):
-    """
-    Vista con el listado de mascotas con su paginacion
-    """
-    limit = int(request.GET.get('limit', 10))
-    page_number = int(request.GET.get('page', 1))
-    
-    print(page_number)
     
 @login_required
 @permission_required('web.view_pet', raise_exception=True)
