@@ -102,6 +102,14 @@ input[type="checkbox"] {
   width: auto;
 }
 
+input:disabled,
+select:disabled,
+textarea:disabled {
+  background-color: #f0f2ef;
+  color: #555;
+  cursor: not-allowed;
+}
+
 textarea {
   resize: none;
 }

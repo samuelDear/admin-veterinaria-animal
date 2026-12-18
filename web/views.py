@@ -3,7 +3,7 @@ from django.http import HttpResponse
 from django.core.paginator import Paginator
 from django.db.models import Q
 import base64
-from .forms import LoginUsuarioForm, ForgotForm, ChangeForm, PetsForm, AppointmentForm, VaccTypesForm, TreatTypesForm, RegisterUserForm, ProfileForm
+from .forms import LoginUsuarioForm, ForgotForm, ChangeForm, PetsForm, AppointmentForm, VaccTypesForm, TreatTypesForm, RegisterUserForm, ProfileForm, VaccinationForm
 from django.contrib.auth.decorators import login_required, permission_required
 from django.contrib.auth import login, authenticate, logout
 from django.contrib.auth.models import User, Group
@@ -439,6 +439,41 @@ def VaccinationsListView(request):
         'limit': limit,
         'filter': filter_text,
     })
+
+
+
+@login_required
+@permission_required('web.add_vaccination', raise_exception=True)
+def VaccCreateView(request, petid):
+    """
+    Vista para agregar una vacuna a una mascota
+    """
+    error = ''
+    # Obtenemos los datos para precargarlos en el formulario
+    pet = get_object_or_404(Pet, id=petid)
+    appointments = Appointment.objects.filter(petid=pet).order_by('-scheduled')
+
+    if request.method == "POST":
+        form = VaccinationForm(request.POST, pet=pet)
+        if form.is_valid():
+            form.save()
+            logger.info(f"La vacuna '{form.cleaned_data['serial']}' fue registrada para el animal '{pet.name}'")
+            return redirect('detailPet', petid=pet.id)
+
+        return render(request, 'home/vaccinations/vaccForm.html', {
+            'form': form,
+            'pet': pet,
+            'appointQty': len(appointments),
+            'error': error,
+        })
+    else:
+        form = VaccinationForm(pet=pet)
+
+        return render(request, 'home/vaccinations/vaccForm.html', {
+            'form': form,
+            'pet': pet,
+            'appointQty': len(appointments),
+        })
 
 @login_required
 @permission_required('web.view_treatment', raise_exception=True)

@@ -65,5 +65,16 @@
       </div>
     </div>
   </div>
+
+  {% if perms.web.add_vaccination %}
+  <div class="actionDetailBox">
+    <a
+      class="titleButtonAdd"
+      href="{% url 'createPetVacc' pet.id %}"
+      title="Agregar Vacuna"
+      >Agregar Vacuna</a
+    >
+  </div>
+  {% endif %}
 </div>
 {% endblock %}

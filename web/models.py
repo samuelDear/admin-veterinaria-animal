@@ -271,7 +271,7 @@ class Appointment(models.Model):
     )
     
     def __str__(self):
-        return f"{self.id} {self.reason}"
+        return f"{self.scheduled} {self.reason}"
     
     
 # Recetas

@@ -506,6 +506,14 @@ class VaccinationForm(forms.ModelForm):
     """
     Formulario para crear y editar vacunas
     """
+    petid = forms.CharField(
+        label = "Mascota",
+        disabled = True,
+    )
+
+    appointmentid = forms.Select()
+    
+    
     serial = forms.CharField(
         label = "Serial",
         max_length = 254,
@@ -554,6 +562,7 @@ class VaccinationForm(forms.ModelForm):
     class Meta:
         model = Vaccination
         fields = [
+            "petid",
             "appointmentid",
             "serial",
             "vactype",
@@ -569,6 +578,8 @@ class VaccinationForm(forms.ModelForm):
         self.fields["vactype"].empty_label = "Seleccione un tipo de vacuna..."
         self.fields["appointmentid"].required = True
         self.fields["appointmentid"].empty_label = "Seleccione una cita..."
+        if pet is not None:
+            self.fields["petid"].initial = pet
         
         
         
