@@ -517,27 +517,26 @@ class VaccinationForm(forms.ModelForm):
     
     vactype = forms.Select()
     
-    aplieddate = forms.DateTimeField(
+    aplieddate = forms.DateField(
         label = "Fecha de aplicación",
         required = True,
-        widget = forms.DateTimeInput(
-            format='%Y-%m-%dT%H:%M',
+        widget = forms.DateInput(
+            format='%Y-%m-%d',
             attrs={
-                'type': 'datetime-local',
-                'placeholder': 'Ingrese'
+                'type': 'date',
+                'max': datetime.date.today().isoformat(),
             },    
         )
     )
     
-    scheduled = forms.DateTimeField(
+    nextdate = forms.DateField(
         label = "Proxima aplicación",
         required = True,
-        widget = forms.DateTimeInput(
-            format='%Y-%m-%dT%H:%M',
+        widget = forms.DateInput(
+            format='%Y-%m-%d',
             attrs={
-                'type': 'datetime-local',
-                'placeholder': 'Ingrese',
-                "min": datetime.date.today().isoformat()
+                'type': 'date',
+                'min': datetime.date.today().isoformat()
             },    
         )
     )
@@ -555,17 +554,21 @@ class VaccinationForm(forms.ModelForm):
     class Meta:
         model = Vaccination
         fields = [
+            "appointmentid",
             "serial",
             "vactype",
             "aplieddate",
-            "scheduled",
+            "nextdate",
             "notes",
         ]
         
     def __init__(self, *args, **kwargs):
+        pet = kwargs.pop('pet', None)
         super().__init__(*args, **kwargs)
         self.fields["vactype"].required = True
         self.fields["vactype"].empty_label = "Seleccione un tipo de vacuna..."
+        self.fields["appointmentid"].required = True
+        self.fields["appointmentid"].empty_label = "Seleccione una cita..."
         
         
         
