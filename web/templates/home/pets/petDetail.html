@@ -86,5 +86,139 @@
     {% endif %}
   </div>
   {% endif %}
+
+  {% if perms.web.view_vaccination %}
+  <!-- Lista de vacunas -->
+  <div class="detailSection">
+    <h3 class="detailSectionTitle">Vacunas</h3>
+
+    <div class="tableResponsive">
+      <table class="tableListBox">
+        <thead>
+          <tr>
+            <th>Serial</th>
+            <th>Tipo</th>
+            <th>Aplicación</th>
+            <th>Próxima</th>
+            <th>Cita</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for vacc in vac_list %}
+          <tr>
+            <td>{{ vacc.serial }}</td>
+            <td>{{ vacc.vactype }}</td>
+            <td>{{ vacc.aplieddate|default:"N/A" }}</td>
+            <td>{{ vacc.nextdate|default:"N/A" }}</td>
+            <td>{{ vacc.appointmentid.reason|default:"N/A" }}</td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="5" class="tableEmptyMsg">No hay vacunas registradas.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="paginationBox">
+      <span>Total: <b>{{ vac_list.paginator.count }}</b> registros</span>
+
+      <div class="paginationControls">
+        <form method="get" class="limitBox">
+          <label>Mostrar:</label>
+          <input type="hidden" name="treat_limit" value="{{ treat_limit }}" />
+          <input type="hidden" name="treat_page" value="{{ treat_list.number }}" />
+          <select name="vac_limit" onchange="this.form.submit()">
+            <option value="5" {% if vac_limit == 5 %}selected{% endif %}>5</option>
+            <option value="10" {% if vac_limit == 10 %}selected{% endif %}>10</option>
+            <option value="25" {% if vac_limit == 25 %}selected{% endif %}>25</option>
+            <option value="50" {% if vac_limit == 50 %}selected{% endif %}>50</option>
+          </select>
+        </form>
+
+        {% if vac_list.has_previous %}
+        <a href="?vac_page={{ vac_list.previous_page_number }}&vac_limit={{ vac_limit }}&treat_page={{ treat_list.number }}&treat_limit={{ treat_limit }}"
+          >Anterior</a
+        >
+        {% endif %}
+
+        <span>Página {{ vac_list.number }} de {{ vac_list.paginator.num_pages }}</span>
+
+        {% if vac_list.has_next %}
+        <a href="?vac_page={{ vac_list.next_page_number }}&vac_limit={{ vac_limit }}&treat_page={{ treat_list.number }}&treat_limit={{ treat_limit }}"
+          >Siguiente</a
+        >
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  {% if perms.web.view_treatment %}
+  <!-- Lista de tratamientos -->
+  <div class="detailSection">
+    <h3 class="detailSectionTitle">Tratamientos</h3>
+
+    <div class="tableResponsive">
+      <table class="tableListBox">
+        <thead>
+          <tr>
+            <th>Tratamiento</th>
+            <th>Descripción</th>
+            <th>Fecha</th>
+            <th>Cita</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for treat in treat_list %}
+          <tr>
+            <td>{{ treat.treatid }}</td>
+            <td>{{ treat.observations|default:"N/A" }}</td>
+            <td>{{ treat.createdat }}</td>
+            <td>{{ treat.appointmentid.reason|default:"N/A" }}</td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="4" class="tableEmptyMsg">No hay tratamientos registrados.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="paginationBox">
+      <span>Total: <b>{{ treat_list.paginator.count }}</b> registros</span>
+
+      <div class="paginationControls">
+        <form method="get" class="limitBox">
+          <label>Mostrar:</label>
+          <input type="hidden" name="vac_limit" value="{{ vac_limit }}" />
+          <input type="hidden" name="vac_page" value="{{ vac_list.number }}" />
+          <select name="treat_limit" onchange="this.form.submit()">
+            <option value="5" {% if treat_limit == 5 %}selected{% endif %}>5</option>
+            <option value="10" {% if treat_limit == 10 %}selected{% endif %}>10</option>
+            <option value="25" {% if treat_limit == 25 %}selected{% endif %}>25</option>
+            <option value="50" {% if treat_limit == 50 %}selected{% endif %}>50</option>
+          </select>
+        </form>
+
+        {% if treat_list.has_previous %}
+        <a href="?treat_page={{ treat_list.previous_page_number }}&treat_limit={{ treat_limit }}&vac_page={{ vac_list.number }}&vac_limit={{ vac_limit }}"
+          >Anterior</a
+        >
+        {% endif %}
+
+        <span>Página {{ treat_list.number }} de {{ treat_list.paginator.num_pages }}</span>
+
+        {% if treat_list.has_next %}
+        <a href="?treat_page={{ treat_list.next_page_number }}&treat_limit={{ treat_limit }}&vac_page={{ vac_list.number }}&vac_limit={{ vac_limit }}"
+          >Siguiente</a
+        >
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% endif %}
 </div>
 {% endblock %}

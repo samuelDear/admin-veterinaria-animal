@@ -306,9 +306,25 @@ def PetsDetailView(request, petid):
     pet = get_object_or_404(Pet.objects.select_related('ownerid'), id=petid)
     owner = Profile.objects.filter(userid=pet.ownerid).first()
 
+    # Paginacion de vacunas
+    vac_limit = int(request.GET.get('vac_limit', 5))
+    vac_page = int(request.GET.get('vac_page', 1))
+    vaccinations = Vaccination.objects.select_related('vactype', 'appointmentid').filter(appointmentid__petid=pet).order_by('-aplieddate')
+    vac_page_obj = Paginator(vaccinations, vac_limit).get_page(vac_page)
+
+    # Paginacion de tratamientos
+    treat_limit = int(request.GET.get('treat_limit', 5))
+    treat_page = int(request.GET.get('treat_page', 1))
+    treatments = Treatment.objects.select_related('treatid', 'appointmentid').filter(appointmentid__petid=pet).order_by('-createdat')
+    treat_page_obj = Paginator(treatments, treat_limit).get_page(treat_page)
+
     return render(request, 'home/pets/petDetail.html', {
         'pet': pet,
         'owner': owner,
+        'vac_list': vac_page_obj,
+        'vac_limit': vac_limit,
+        'treat_list': treat_page_obj,
+        'treat_limit': treat_limit,
     })
     
 @login_required

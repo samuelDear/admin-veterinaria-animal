@@ -605,6 +605,10 @@ aside.sidebarCollapsed {
   font-size: 16px;
 }
 
+.detailSection {
+  margin-top: 24px;
+}
+
 /* RESPONSIVE */
 @media (max-width: 768px) {
   aside {
