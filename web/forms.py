@@ -588,6 +588,12 @@ class TreatmentForm(forms.ModelForm):
     """
     Formulario para crear y editar tratamientos
     """
+    petid = forms.CharField(
+        label = "Mascota",
+        disabled = True,
+    )
+
+    appointmentid = forms.Select()
     treatid = forms.Select()
 
     observations = forms.CharField(
@@ -603,11 +609,18 @@ class TreatmentForm(forms.ModelForm):
     class Meta:
         model = Treatment
         fields = [
+            "petid",
+            "appointmentid",
             "treatid",
             "observations",
         ]
         
     def __init__(self, *args, **kwargs):
+        pet = kwargs.pop('pet', None)
         super().__init__(*args, **kwargs)
         self.fields["treatid"].required = True
         self.fields["treatid"].empty_label = "Seleccione un tipo de tratamiento..."
+        self.fields["appointmentid"].required = True
+        self.fields["appointmentid"].empty_label = "Seleccione una cita..."
+        if pet is not None:
+            self.fields["petid"].initial = pet
