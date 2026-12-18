@@ -66,14 +66,24 @@
     </div>
   </div>
 
-  {% if perms.web.add_vaccination %}
+  {% if perms.web.add_vaccination or perms.web.add_treatment %}
   <div class="actionDetailBox">
+    {% if perms.web.add_vaccination %}
     <a
       class="titleButtonAdd"
       href="{% url 'createPetVacc' pet.id %}"
       title="Agregar Vacuna"
       >Agregar Vacuna</a
     >
+    {% endif %}
+    {% if perms.web.add_treatment %}
+    <a
+      class="titleButtonAdd"
+      href="{% url 'createPetTreat' pet.id %}"
+      title="Agregar Tratamiento"
+      >Agregar Tratamiento</a
+    >
+    {% endif %}
   </div>
   {% endif %}
 </div>

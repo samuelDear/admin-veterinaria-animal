@@ -1,0 +1,35 @@
+{% extends 'home/homelayout.html' %} {% block contenido_dinamico %}
+<div class="formMainView">
+  <h2>Formulario de Tratamiento a {{ pet.name }}</h2>
+
+  {% if appointQty == 0 %}
+  <p class="formErrorMsg">
+    Esta mascota no tiene citas médicas registradas. Debes crear una cita primero para poder registrar un tratamiento.
+  </p>
+  <div class="actionBox">
+    <a href="{% url 'detailPet' pet.id %}" title="Volver">
+      <button type="button" class="cancelBtn">Volver</button>
+    </a>
+    <a href="{% url 'appointmentsCreate' %}" class="titleButtonAdd">
+      Crear Cita
+    </a>
+  </div>
+  {% else %}
+  <form method="post" class="formMainBox">
+    {% csrf_token %} {{ form }}
+
+    <!-- Error -->
+    {% if error %}
+    <p class="formErrorMsg">{{ error }}</p>
+    {% endif %}
+
+    <div class="actionBox">
+      <a href="{% url 'detailPet' pet.id %}" title="Volver">
+        <button type="button" class="cancelBtn">Cancelar</button>
+      </a>
+      <button type="submit" class="principalBtn">Guardar</button>
+    </div>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}

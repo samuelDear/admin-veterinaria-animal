@@ -3,7 +3,7 @@ from django.http import HttpResponse
 from django.core.paginator import Paginator
 from django.db.models import Q
 import base64
-from .forms import LoginUsuarioForm, ForgotForm, ChangeForm, PetsForm, AppointmentForm, VaccTypesForm, TreatTypesForm, RegisterUserForm, ProfileForm, VaccinationForm
+from .forms import LoginUsuarioForm, ForgotForm, ChangeForm, PetsForm, AppointmentForm, VaccTypesForm, TreatTypesForm, RegisterUserForm, ProfileForm, VaccinationForm, TreatmentForm
 from django.contrib.auth.decorators import login_required, permission_required
 from django.contrib.auth import login, authenticate, logout
 from django.contrib.auth.models import User, Group
@@ -500,6 +500,39 @@ def TreatmentListView(request):
         'limit': limit,
         'filter': filter_text,
     })
+
+
+@login_required
+@permission_required('web.add_treatment', raise_exception=True)
+def TreatCreateView(request, petid):
+    """
+    Vista para agregar un tratamiento a una mascota
+    """
+    error = ''
+    pet = get_object_or_404(Pet, id=petid)
+    appointments = Appointment.objects.filter(petid=pet).order_by('-scheduled')
+
+    if request.method == "POST":
+        form = TreatmentForm(request.POST, pet=pet)
+        if form.is_valid():
+            form.save()
+            logger.info(f"El tratamiento '{form.cleaned_data['treatid']}' fue registrado para '{pet.name}'")
+            return redirect('detailPet', petid=pet.id)
+
+        return render(request, 'home/treatments/treatmentForm.html', {
+            'form': form,
+            'pet': pet,
+            'appointQty': len(appointments),
+            'error': error,
+        })
+    else:
+        form = TreatmentForm(pet=pet)
+
+        return render(request, 'home/treatments/treatmentForm.html', {
+            'form': form,
+            'pet': pet,
+            'appointQty': len(appointments),
+        })
 
 @login_required
 @permission_required('web.view_vaccinationstype', raise_exception=True)

@@ -56,6 +56,7 @@ urlpatterns = [
     
     # TREATMENTS
     path('home/treatments/', views.TreatmentListView, name="treatmentList"),
+    path('home/pets/<str:petid>/treatment/create/', views.TreatCreateView, name="createPetTreat"),
     
     # TREATMENTS TYPES
     path('home/typestreats/', views.TreatTypesListView, name="treatTypesList"),

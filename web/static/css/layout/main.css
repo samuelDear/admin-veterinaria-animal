@@ -170,6 +170,7 @@ aside.sidebarCollapsed {
   justify-content: flex-end;
   gap: 14px;
   margin-bottom: 16px;
+  flex-wrap: wrap;
 }
 
 .titleButtonAdd {
