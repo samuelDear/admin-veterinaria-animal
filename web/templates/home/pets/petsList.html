@@ -47,11 +47,18 @@
         </div>
       </div>
 
-      {% if perms.web.change_pet %}
+      {% if perms.web.view_pet or perms.web.change_pet %}
       <div class="cardActionBox">
+        {% if perms.web.view_pet %}
+        <a href="{% url 'detailPet' pet.id %}" title="Ver Detalle">
+          <img class="editIcon" src="/static/assets/viewIc.svg" alt="Ver" />
+        </a>
+        {% endif %}
+        {% if perms.web.change_pet %}
         <a href="/home/pets/edit/{{ pet.id }}/" title="Editar Mascota">
           <img class="editIcon" src="/static/assets/editIc.svg" alt="Editar" />
         </a>
+        {% endif %}
       </div>
       {% endif %}
     </div>

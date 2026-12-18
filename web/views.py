@@ -295,6 +295,21 @@ def PetsPhotoView(request, petid):
         return HttpResponse(contenido_bytes, content_type=pet.mimetype)
     else:
         return HttpResponse("No hay imagen disponible para esta mascota.", status=404)
+
+
+@login_required
+@permission_required('web.view_pet', raise_exception=True)
+def PetsDetailView(request, petid):
+    """
+    Vista para ver el detalle completo de una mascota
+    """
+    pet = get_object_or_404(Pet.objects.select_related('ownerid'), id=petid)
+    owner = Profile.objects.filter(userid=pet.ownerid).first()
+
+    return render(request, 'home/pets/petDetail.html', {
+        'pet': pet,
+        'owner': owner,
+    })
     
 @login_required
 @permission_required('web.add_appointment', raise_exception=True)

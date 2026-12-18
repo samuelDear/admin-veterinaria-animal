@@ -38,6 +38,7 @@ urlpatterns = [
     path('home/pets/', views.PetsListView, name="petslist"),
     path('home/pets/create/', views.PetsFormView, name="createPets"),
     path('home/pets/edit/<str:petid>/', views.PetsFormEditView, name="editPets"),
+    path('home/pets/detail/<str:petid>/', views.PetsDetailView, name="detailPet"),
     path('home/pets/<str:petid>/photo/', views.PetsPhotoView, name="petPhoto"),
     
     # RECIPES
