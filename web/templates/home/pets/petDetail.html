@@ -1,51 +1,69 @@
 {% extends 'home/homelayout.html' %} {% block contenido_dinamico %}
-<div>
-  <div>
-    <h2>Detalle de Mascota</h2>
-    <a href="{% url 'petslist' %}">Volver al listado</a>
+<div class="mainBoxContent">
+  <div class="titleBox">
+    <h2 class="titleView">Detalle de Mascota</h2>
+    <a class="cancelBtn detailBackBtn" href="{% url 'petslist' %}" title="Volver">
+      Volver al listado
+    </a>
   </div>
 
-  <div>
-    {% if pet.photo %}
-    <img
-      src="{% url 'petPhoto' petid=pet.id %}"
-      alt="{{ pet.name }}"
-      width="200"
-    />
-    {% endif %}
-
-    <h3>{{ pet.name }}</h3>
-    <p><b>Raza:</b> {{ pet.species|default:"N/A" }}</p>
-    <p><b>Color:</b> {{ pet.color|default:"N/A" }}</p>
-    <p><b>Género:</b> {{ pet.get_gender_display|default:"N/A" }}</p>
-    <p><b>Nacimiento:</b> {{ pet.birthdate|default:"N/A" }}</p>
-    <p><b>Microchip:</b> {{ pet.microchip|default:"N/A" }}</p>
-    <p><b>Esterilizado:</b> {% if pet.sterilized %}Sí{% else %}No{% endif %}</p>
-    <p><b>Estado:</b> {% if pet.active %}Activo{% else %}Inactivo{% endif %}</p>
-    <p><b>Notas:</b> {{ pet.notes|default:"N/A" }}</p>
-
-    <h4>Datos del Dueño</h4>
-
-    <p>
-      <b>Nombre:</b>
-      {% if owner %} 
-        {{ owner.name }} {{ owner.lastname }}
+  <div class="petDetailCard">
+    <div class="petDetailPhotoBox">
+      {% if pet.photo %}
+      <img
+        class="petDetailPhoto"
+        src="{% url 'petPhoto' petid=pet.id %}"
+        alt="{{ pet.name }}"
+      />
       {% else %}
-        {{pet.ownerid.username|default:"N/A" }}
+      <div class="petCardPlaceholder">Sin foto</div>
       {% endif %}
-    </p>
-    <p>
-      <b>Correo:</b>
-      {% if owner %} 
-        {{ owner.contactemail|default:"N/A" }} 
-      {% else %} 
-        {{ pet.ownerid.email|default:"N/A" }} 
-      {% endif %}
-    </p>
-    <p>
-      <b>Teléfono:</b>
-      {% if owner %} {{ owner.phone|default:"N/A" }} {% else %} N/A {% endif %}
-    </p>
+    </div>
+
+    <div class="petDetailInfo">
+      <h3 class="detailSectionTitle">{{ pet.name }}</h3>
+
+      <div class="petDetailGrid">
+        <span><b>Raza:</b> {{ pet.species|default:"N/A" }}</span>
+        <span><b>Color:</b> {{ pet.color|default:"N/A" }}</span>
+        <span><b>Género:</b> {{ pet.get_gender_display|default:"N/A" }}</span>
+        <span><b>Nacimiento:</b> {{ pet.birthdate|default:"N/A" }}</span>
+        <span><b>Microchip:</b> {{ pet.microchip|default:"N/A" }}</span>
+        <span><b>Esterilizado:</b> {% if pet.sterilized %}Sí{% else %}No{% endif %}</span>
+        <span><b>Estado:</b> {% if pet.active %}Activo{% else %}Inactivo{% endif %}</span>
+        <span><b>Notas:</b> {{ pet.notes|default:"N/A" }}</span>
+      </div>
+
+      <div class="petOwnerBox">
+        <h4>Datos del Dueño</h4>
+        <div class="petDetailGrid">
+          <span>
+            <b>Nombre:</b>
+            {% if owner %}
+              {{ owner.name }} {{ owner.lastname }}
+            {% else %}
+              {{pet.ownerid.username|default:"N/A" }}
+            {% endif %}
+          </span>
+          <span>
+            <b>Correo:</b>
+            {% if owner %}
+              {{ owner.contactemail|default:"N/A" }}
+            {% else %}
+              {{ pet.ownerid.email|default:"N/A" }}
+            {% endif %}
+          </span>
+          <span>
+            <b>Teléfono:</b>
+            {% if owner %}
+              {{ owner.phone|default:"N/A" }}
+            {% else %}
+              N/A
+            {% endif %}
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 {% endblock %}

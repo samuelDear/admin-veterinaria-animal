@@ -524,6 +524,67 @@ aside.sidebarCollapsed {
   opacity: 0.85;
 }
 
+/* DETALLE DE MASCOTA */
+.detailBackBtn {
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.petDetailCard {
+  background-color: #fff;
+  border: 1px solid #d5d9d6;
+  border-radius: 6px;
+  padding: 24px;
+  display: flex;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.petDetailPhotoBox {
+  width: 224px;
+  min-width: 224px;
+}
+
+.petDetailPhoto {
+  width: 100%;
+  height: 224px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #e5e8e5;
+}
+
+.petDetailInfo {
+  flex: 1;
+}
+
+.detailSectionTitle {
+  font-family: "Arimo", sans-serif;
+  color: var(--hunter-green);
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.petDetailGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.petOwnerBox {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #e5e8e5;
+}
+
+.petOwnerBox h4 {
+  color: var(--hunter-green);
+  font-size: 16px;
+}
+
 /* RESPONSIVE */
 @media (max-width: 768px) {
   aside {
@@ -561,5 +622,15 @@ aside.sidebarCollapsed {
 
   .formMainView {
     padding: 16px;
+  }
+
+  .petDetailCard {
+    flex-direction: column;
+    padding: 16px;
+  }
+
+  .petDetailPhotoBox {
+    width: 100%;
+    min-width: 0;
   }
 }
