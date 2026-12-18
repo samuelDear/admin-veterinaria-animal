@@ -1,6 +1,6 @@
 from django import forms
 from django.contrib.auth.models import User, Group
-from .models import Pet, Appointment, Vaccinationstype, Treatmenttype, Profile, Vaccination, Treatment
+from .models import Pet, Appointment, Vaccinationstype, Treatmenttype, Profile, Vaccination, Treatment, Recipe
 
 import datetime
 
@@ -620,6 +620,67 @@ class TreatmentForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
         self.fields["treatid"].required = True
         self.fields["treatid"].empty_label = "Seleccione un tipo de tratamiento..."
+        self.fields["appointmentid"].required = True
+        self.fields["appointmentid"].empty_label = "Seleccione una cita..."
+        if pet is not None:
+            self.fields["petid"].initial = pet
+
+
+# Recetas
+class RecipeForm(forms.ModelForm):
+    """
+    Formulario para crear y editar recetas
+    """
+    petid = forms.CharField(
+        label = "Mascota",
+        disabled = True,
+    )
+
+    appointmentid = forms.Select()
+    
+    medicines = forms.CharField(
+        label = "Medicamentos",
+        max_length = 254,
+        required = True,
+        help_text = "Separadas por coma (,)",
+        widget = forms.TextInput(attrs={
+            'placeholder': 'Ej. Amoxicilina, Ibuprofeno',
+        })
+    )
+       
+    indications = forms.CharField(
+        label = "Indicaciones",
+        max_length = 254,
+        required = True,
+        help_text = "Separadas por coma (,)",
+        widget = forms.TextInput(attrs={
+            'placeholder': 'Ej. Tomar con Agua, Reposo',
+        })
+    ) 
+
+    frequency = forms.CharField(
+        label = "Frecuencia",
+        max_length = 1000,
+        required = True,
+        widget = forms.Textarea(attrs={
+            'placeholder': 'Ingrese',
+            'rows': 3,
+        })
+    )
+
+    class Meta:
+        model = Recipe
+        fields = [
+            "petid",
+            "appointmentid",
+            "medicines",
+            "indications",
+            "frequency",
+        ]
+
+    def __init__(self, *args, **kwargs):
+        pet = kwargs.pop('pet', None)
+        super().__init__(*args, **kwargs)
         self.fields["appointmentid"].required = True
         self.fields["appointmentid"].empty_label = "Seleccione una cita..."
         if pet is not None:

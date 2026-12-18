@@ -66,7 +66,7 @@
     </div>
   </div>
 
-  {% if perms.web.add_vaccination or perms.web.add_treatment %}
+  {% if perms.web.add_vaccination or perms.web.add_treatment or perms.web.add_recipe %}
   <div class="actionDetailBox">
     {% if perms.web.add_vaccination %}
     <a
@@ -82,6 +82,14 @@
       href="{% url 'createPetTreat' pet.id %}"
       title="Agregar Tratamiento"
       >Agregar Tratamiento</a
+    >
+    {% endif %}
+    {% if perms.web.add_recipe %}
+    <a
+      class="titleButtonAdd"
+      href="{% url 'createPetRecipe' pet.id %}"
+      title="Agregar Receta"
+      >Agregar Receta</a
     >
     {% endif %}
   </div>
@@ -195,6 +203,8 @@
           <label>Mostrar:</label>
           <input type="hidden" name="vac_limit" value="{{ vac_limit }}" />
           <input type="hidden" name="vac_page" value="{{ vac_list.number }}" />
+          <input type="hidden" name="rec_limit" value="{{ rec_limit }}" />
+          <input type="hidden" name="rec_page" value="{{ rec_list.number }}" />
           <select name="treat_limit" onchange="this.form.submit()">
             <option value="5" {% if treat_limit == 5 %}selected{% endif %}>5</option>
             <option value="10" {% if treat_limit == 10 %}selected{% endif %}>10</option>
@@ -204,7 +214,7 @@
         </form>
 
         {% if treat_list.has_previous %}
-        <a href="?treat_page={{ treat_list.previous_page_number }}&treat_limit={{ treat_limit }}&vac_page={{ vac_list.number }}&vac_limit={{ vac_limit }}"
+        <a href="?treat_page={{ treat_list.previous_page_number }}&treat_limit={{ treat_limit }}&vac_page={{ vac_list.number }}&vac_limit={{ vac_limit }}&rec_page={{ rec_list.number }}&rec_limit={{ rec_limit }}"
           >Anterior</a
         >
         {% endif %}
@@ -212,7 +222,75 @@
         <span>Página {{ treat_list.number }} de {{ treat_list.paginator.num_pages }}</span>
 
         {% if treat_list.has_next %}
-        <a href="?treat_page={{ treat_list.next_page_number }}&treat_limit={{ treat_limit }}&vac_page={{ vac_list.number }}&vac_limit={{ vac_limit }}"
+        <a href="?treat_page={{ treat_list.next_page_number }}&treat_limit={{ treat_limit }}&vac_page={{ vac_list.number }}&vac_limit={{ vac_limit }}&rec_page={{ rec_list.number }}&rec_limit={{ rec_limit }}"
+          >Siguiente</a
+        >
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  {% if perms.web.view_recipe %}
+  <!-- Lista de recetas -->
+  <div class="detailSection">
+    <h3 class="detailSectionTitle">Recetas</h3>
+
+    <div class="tableResponsive">
+      <table class="tableListBox">
+        <thead>
+          <tr>
+            <th>Medicamentos</th>
+            <th>Indicaciones</th>
+            <th>Frecuencia</th>
+            <th>Cita</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for rec in rec_list %}
+          <tr>
+            <td>{{ rec.medicines|join:", "|default:"N/A" }}</td>
+            <td>{{ rec.indications|join:", "|default:"N/A" }}</td>
+            <td>{{ rec.frequency|default:"N/A" }}</td>
+            <td>{{ rec.appointmentid.reason|default:"N/A" }}</td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="4" class="tableEmptyMsg">No hay recetas registradas.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="paginationBox">
+      <span>Total: <b>{{ rec_list.paginator.count }}</b> registros</span>
+
+      <div class="paginationControls">
+        <form method="get" class="limitBox">
+          <label>Mostrar:</label>
+          <input type="hidden" name="vac_limit" value="{{ vac_limit }}" />
+          <input type="hidden" name="vac_page" value="{{ vac_list.number }}" />
+          <input type="hidden" name="treat_limit" value="{{ treat_limit }}" />
+          <input type="hidden" name="treat_page" value="{{ treat_list.number }}" />
+          <select name="rec_limit" onchange="this.form.submit()">
+            <option value="5" {% if rec_limit == 5 %}selected{% endif %}>5</option>
+            <option value="10" {% if rec_limit == 10 %}selected{% endif %}>10</option>
+            <option value="25" {% if rec_limit == 25 %}selected{% endif %}>25</option>
+            <option value="50" {% if rec_limit == 50 %}selected{% endif %}>50</option>
+          </select>
+        </form>
+
+        {% if rec_list.has_previous %}
+        <a href="?rec_page={{ rec_list.previous_page_number }}&rec_limit={{ rec_limit }}&vac_page={{ vac_list.number }}&vac_limit={{ vac_limit }}&treat_page={{ treat_list.number }}&treat_limit={{ treat_limit }}"
+          >Anterior</a
+        >
+        {% endif %}
+
+        <span>Página {{ rec_list.number }} de {{ rec_list.paginator.num_pages }}</span>
+
+        {% if rec_list.has_next %}
+        <a href="?rec_page={{ rec_list.next_page_number }}&rec_limit={{ rec_limit }}&vac_page={{ vac_list.number }}&vac_limit={{ vac_limit }}&treat_page={{ treat_list.number }}&treat_limit={{ treat_limit }}"
           >Siguiente</a
         >
         {% endif %}

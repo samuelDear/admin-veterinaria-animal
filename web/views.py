@@ -3,7 +3,7 @@ from django.http import HttpResponse
 from django.core.paginator import Paginator
 from django.db.models import Q
 import base64
-from .forms import LoginUsuarioForm, ForgotForm, ChangeForm, PetsForm, AppointmentForm, VaccTypesForm, TreatTypesForm, RegisterUserForm, ProfileForm, VaccinationForm, TreatmentForm
+from .forms import LoginUsuarioForm, ForgotForm, ChangeForm, PetsForm, AppointmentForm, VaccTypesForm, TreatTypesForm, RegisterUserForm, ProfileForm, VaccinationForm, TreatmentForm, RecipeForm
 from django.contrib.auth.decorators import login_required, permission_required
 from django.contrib.auth import login, authenticate, logout
 from django.contrib.auth.models import User, Group
@@ -318,6 +318,12 @@ def PetsDetailView(request, petid):
     treatments = Treatment.objects.select_related('treatid', 'appointmentid').filter(appointmentid__petid=pet).order_by('-createdat')
     treat_page_obj = Paginator(treatments, treat_limit).get_page(treat_page)
 
+    # Paginacion de recetas
+    rec_limit = int(request.GET.get('rec_limit', 5))
+    rec_page = int(request.GET.get('rec_page', 1))
+    recipes = Recipe.objects.select_related('appointmentid').filter(appointmentid__petid=pet).order_by('-createdat')
+    rec_page_obj = Paginator(recipes, rec_limit).get_page(rec_page)
+
     return render(request, 'home/pets/petDetail.html', {
         'pet': pet,
         'owner': owner,
@@ -325,6 +331,8 @@ def PetsDetailView(request, petid):
         'vac_limit': vac_limit,
         'treat_list': treat_page_obj,
         'treat_limit': treat_limit,
+        'rec_list': rec_page_obj,
+        'rec_limit': rec_limit,
     })
     
 @login_required
@@ -428,6 +436,39 @@ def RecipesListView(request):
         'limit': limit,
         'filter': filter_text,
     })
+
+
+@login_required
+@permission_required('web.add_recipe', raise_exception=True)
+def RecipeCreateView(request, petid):
+    """
+    Vista para agregar una receta a una mascota
+    """
+    error = ''
+    pet = get_object_or_404(Pet, id=petid)
+    appointments = Appointment.objects.filter(petid=pet).order_by('-scheduled')
+
+    if request.method == "POST":
+        form = RecipeForm(request.POST, pet=pet)
+        if form.is_valid():
+            form.save()
+            logger.info(f"La receta fue registrada para el animal '{pet.name}'")
+            return redirect('detailPet', petid=pet.id)
+
+        return render(request, 'home/recipes/recipeForm.html', {
+            'form': form,
+            'pet': pet,
+            'appointQty': len(appointments),
+            'error': error,
+        })
+    else:
+        form = RecipeForm(pet=pet)
+
+        return render(request, 'home/recipes/recipeForm.html', {
+            'form': form,
+            'pet': pet,
+            'appointQty': len(appointments),
+        })
         
 
 @login_required
