@@ -31,8 +31,8 @@
     <tbody>
       {% for recipe in list %}
       <tr>
-        <td>{{ recipe.medicines }}</td>
-        <td>{{ recipe.indications }}</td>
+        <td>{{ recipe.medicines|join:", "|default:"N/A" }}</td>
+        <td>{{ recipe.indications|join:", "|default:"N/A" }}</td>
         <td>
           <div class="tableActionCol">
             <a
