@@ -3,7 +3,7 @@ from django.http import HttpResponse
 from django.core.paginator import Paginator
 from django.db.models import Q
 import base64
-from .forms import LoginUsuarioForm, ForgotForm, ChangeForm, PetsForm, AppointmentForm, VaccTypesForm, TreatTypesForm, RegisterUserForm, ProfileForm, VaccinationForm, TreatmentForm, RecipeForm
+from .forms import LoginUsuarioForm, ForgotForm, ChangeForm, PetsForm, AppointmentForm, VaccTypesForm, TreatTypesForm, RegisterUserForm, ProfileForm, VaccinationForm, TreatmentForm, RecipeForm, AppointmentAttendForm
 from django.contrib.auth.decorators import login_required, permission_required
 from django.contrib.auth import login, authenticate, logout
 from django.contrib.auth.models import User, Group
@@ -306,6 +306,12 @@ def PetsDetailView(request, petid):
     pet = get_object_or_404(Pet.objects.select_related('ownerid'), id=petid)
     owner = Profile.objects.filter(userid=pet.ownerid).first()
 
+    # Paginacion de citas
+    app_limit = int(request.GET.get('app_limit', 5))
+    app_page = int(request.GET.get('app_page', 1))
+    appointments = Appointment.objects.select_related('veterinarianid').filter(petid=pet).order_by('-scheduled')
+    app_page_obj = Paginator(appointments, app_limit).get_page(app_page)
+
     # Paginacion de vacunas
     vac_limit = int(request.GET.get('vac_limit', 5))
     vac_page = int(request.GET.get('vac_page', 1))
@@ -327,6 +333,8 @@ def PetsDetailView(request, petid):
     return render(request, 'home/pets/petDetail.html', {
         'pet': pet,
         'owner': owner,
+        'app_list': app_page_obj,
+        'app_limit': app_limit,
         'vac_list': vac_page_obj,
         'vac_limit': vac_limit,
         'treat_list': treat_page_obj,
@@ -409,6 +417,36 @@ def AppointmentEditView(request, appid):
         form = AppointmentForm(instance = appRes)
     
         return render(request, 'home/appointments/appointmentsForm.html', {'form': form})
+
+
+@login_required
+@permission_required('web.change_appointment', raise_exception=True)
+def AppointmentAttendView(request, appid):
+    """
+    Vista corta para registrar que la mascota asistio a la consulta
+    """
+    error = ''
+    appRes = get_object_or_404(Appointment.objects.select_related('petid', 'veterinarianid'), id=appid)
+
+    if request.method == "POST":
+        form = AppointmentAttendForm(request.POST, instance=appRes)
+        if form.is_valid():
+            form.save()
+            logger.info(f"Se registro la consulta de la mascota '{appRes.petid.name}'")
+            return redirect('detailPet', petid=appRes.petid.id)
+
+        return render(request, 'home/appointments/appointmentAttendForm.html', {
+            'form': form,
+            'appointment': appRes,
+            'error': error,
+        })
+    else:
+        form = AppointmentAttendForm(instance=appRes)
+
+        return render(request, 'home/appointments/appointmentAttendForm.html', {
+            'form': form,
+            'appointment': appRes,
+        })
     
     
 @login_required

@@ -68,4 +68,5 @@ urlpatterns = [
     path('home/appointments/', views.AppointmentListView, name="appointmentsList"),
     path('home/appointments/create/', views.AppointmentCreateView, name="appointmentsCreate"),
     path('home/appointments/edit/<str:appid>/', views.AppointmentEditView, name="appointmentsEdit"),
+    path('home/appointments/attend/<str:appid>/', views.AppointmentAttendView, name="appointmentsAttend"),
 ]

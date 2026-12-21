@@ -685,3 +685,72 @@ class RecipeForm(forms.ModelForm):
         self.fields["appointmentid"].empty_label = "Seleccione una cita..."
         if pet is not None:
             self.fields["petid"].initial = pet
+
+
+# Atencion de consulta (cuando la mascota asiste a la cita)
+class AppointmentAttendForm(forms.ModelForm):
+    """
+    Formulario corto para registrar la atencion medica de una cita
+    """
+    visitdate = forms.DateTimeField(
+        label = "Fecha de asistencia",
+        required = True,
+        initial = datetime.datetime.now,
+        widget = forms.DateTimeInput(
+            format='%Y-%m-%dT%H:%M',
+            attrs={
+                'type': 'datetime-local',
+            },
+        )
+    )
+
+    weight = forms.DecimalField(
+        label = "Peso (kg)",
+        max_digits = 5,
+        decimal_places = 2,
+        required = True,
+        widget = forms.NumberInput(attrs={
+            'step': '0.01',
+            'placeholder': 'Ej. 4.50',
+        })
+    )
+
+    symptoms = forms.CharField(
+        label = "Síntomas",
+        max_length = 500,
+        required = True,
+        widget = forms.Textarea(attrs={
+            'placeholder': 'Ingrese',
+            'rows': 3,
+        })
+    )
+
+    diagnosis = forms.CharField(
+        label = "Diagnóstico",
+        max_length = 500,
+        required = True,
+        widget = forms.Textarea(attrs={
+            'placeholder': 'Ingrese',
+            'rows': 3,
+        })
+    )
+
+    observations = forms.CharField(
+        label = "Observaciones",
+        max_length = 3000,
+        required = False,
+        widget = forms.Textarea(attrs={
+            'placeholder': 'Ingrese',
+            'rows': 4,
+        })
+    )
+
+    class Meta:
+        model = Appointment
+        fields = [
+            "visitdate",
+            "weight",
+            "symptoms",
+            "diagnosis",
+            "observations",
+        ]

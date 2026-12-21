@@ -609,6 +609,35 @@ aside.sidebarCollapsed {
   margin-top: 24px;
 }
 
+.attendSummaryBox {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+  padding: 14px;
+  margin-top: 14px;
+  background-color: #f9faf8;
+  border: 1px solid #e5e8e5;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.tableActionBtn {
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  background-color: var(--yellow-green);
+  color: var(--text);
+  white-space: nowrap;
+  transition: 0.3s;
+}
+
+.tableActionBtn:hover {
+  background-color: var(--sage-green);
+  color: #fff;
+}
+
 /* RESPONSIVE */
 @media (max-width: 768px) {
   aside {

@@ -95,6 +95,94 @@
   </div>
   {% endif %}
 
+  {% if perms.web.view_appointment %}
+  <!-- Lista de citas medicas -->
+  <div class="detailSection">
+    <h3 class="detailSectionTitle">Citas Médicas</h3>
+
+    <div class="tableResponsive">
+      <table class="tableListBox">
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Motivo</th>
+            <th>Veterinario</th>
+            <th>Asistencia</th>
+            <th>Peso</th>
+            <th>Diagnóstico</th>
+            <th class="tableColumnAlignRight">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for app in app_list %}
+          <tr>
+            <td>{{ app.scheduled }}</td>
+            <td>{{ app.reason|default:"N/A" }}</td>
+            <td>{{ app.veterinarianid.username|default:"N/A" }}</td>
+            <td>{{ app.visitdate|default:"Pendiente" }}</td>
+            <td>{{ app.weight|default:"N/A" }}</td>
+            <td>{{ app.diagnosis|default:"N/A" }}</td>
+            <td>
+              <div class="tableActionCol">
+                {% if perms.web.change_appointment %}
+                <a
+                  href="{% url 'appointmentsAttend' app.id %}"
+                  target="_blank"
+                  class="tableActionBtn"
+                  title="Atender Consulta"
+                  >Atender</a
+                >
+                {% endif %}
+              </div>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="7" class="tableEmptyMsg">No hay citas registradas.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="paginationBox">
+      <span>Total: <b>{{ app_list.paginator.count }}</b> registros</span>
+
+      <div class="paginationControls">
+        <form method="get" class="limitBox">
+          <label>Mostrar:</label>
+          <input type="hidden" name="vac_limit" value="{{ vac_limit }}" />
+          <input type="hidden" name="vac_page" value="{{ vac_list.number }}" />
+          <input type="hidden" name="treat_limit" value="{{ treat_limit }}" />
+          <input type="hidden" name="treat_page" value="{{ treat_list.number }}" />
+          <input type="hidden" name="rec_limit" value="{{ rec_limit }}" />
+          <input type="hidden" name="rec_page" value="{{ rec_list.number }}" />
+          <select name="app_limit" onchange="this.form.submit()">
+            <option value="5" {% if app_limit == 5 %}selected{% endif %}>5</option>
+            <option value="10" {% if app_limit == 10 %}selected{% endif %}>10</option>
+            <option value="25" {% if app_limit == 25 %}selected{% endif %}>25</option>
+            <option value="50" {% if app_limit == 50 %}selected{% endif %}>50</option>
+          </select>
+        </form>
+
+        {% if app_list.has_previous %}
+        <a href="?app_page={{ app_list.previous_page_number }}&app_limit={{ app_limit }}&vac_page={{ vac_list.number }}&vac_limit={{ vac_limit }}&treat_page={{ treat_list.number }}&treat_limit={{ treat_limit }}&rec_page={{ rec_list.number }}&rec_limit={{ rec_limit }}"
+          >Anterior</a
+        >
+        {% endif %}
+
+        <span>Página {{ app_list.number }} de {{ app_list.paginator.num_pages }}</span>
+
+        {% if app_list.has_next %}
+        <a href="?app_page={{ app_list.next_page_number }}&app_limit={{ app_limit }}&vac_page={{ vac_list.number }}&vac_limit={{ vac_limit }}&treat_page={{ treat_list.number }}&treat_limit={{ treat_limit }}&rec_page={{ rec_list.number }}&rec_limit={{ rec_limit }}"
+          >Siguiente</a
+        >
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
   {% if perms.web.view_vaccination %}
   <!-- Lista de vacunas -->
   <div class="detailSection">
@@ -135,6 +223,8 @@
       <div class="paginationControls">
         <form method="get" class="limitBox">
           <label>Mostrar:</label>
+          <input type="hidden" name="app_limit" value="{{ app_limit }}" />
+          <input type="hidden" name="app_page" value="{{ app_list.number }}" />
           <input type="hidden" name="treat_limit" value="{{ treat_limit }}" />
           <input type="hidden" name="treat_page" value="{{ treat_list.number }}" />
           <select name="vac_limit" onchange="this.form.submit()">
@@ -146,7 +236,7 @@
         </form>
 
         {% if vac_list.has_previous %}
-        <a href="?vac_page={{ vac_list.previous_page_number }}&vac_limit={{ vac_limit }}&treat_page={{ treat_list.number }}&treat_limit={{ treat_limit }}"
+        <a href="?vac_page={{ vac_list.previous_page_number }}&vac_limit={{ vac_limit }}&app_page={{ app_list.number }}&app_limit={{ app_limit }}&treat_page={{ treat_list.number }}&treat_limit={{ treat_limit }}&rec_page={{ rec_list.number }}&rec_limit={{ rec_limit }}"
           >Anterior</a
         >
         {% endif %}
@@ -154,7 +244,7 @@
         <span>Página {{ vac_list.number }} de {{ vac_list.paginator.num_pages }}</span>
 
         {% if vac_list.has_next %}
-        <a href="?vac_page={{ vac_list.next_page_number }}&vac_limit={{ vac_limit }}&treat_page={{ treat_list.number }}&treat_limit={{ treat_limit }}"
+        <a href="?vac_page={{ vac_list.next_page_number }}&vac_limit={{ vac_limit }}&app_page={{ app_list.number }}&app_limit={{ app_limit }}&treat_page={{ treat_list.number }}&treat_limit={{ treat_limit }}&rec_page={{ rec_list.number }}&rec_limit={{ rec_limit }}"
           >Siguiente</a
         >
         {% endif %}
@@ -201,6 +291,8 @@
       <div class="paginationControls">
         <form method="get" class="limitBox">
           <label>Mostrar:</label>
+          <input type="hidden" name="app_limit" value="{{ app_limit }}" />
+          <input type="hidden" name="app_page" value="{{ app_list.number }}" />
           <input type="hidden" name="vac_limit" value="{{ vac_limit }}" />
           <input type="hidden" name="vac_page" value="{{ vac_list.number }}" />
           <input type="hidden" name="rec_limit" value="{{ rec_limit }}" />
@@ -214,7 +306,7 @@
         </form>
 
         {% if treat_list.has_previous %}
-        <a href="?treat_page={{ treat_list.previous_page_number }}&treat_limit={{ treat_limit }}&vac_page={{ vac_list.number }}&vac_limit={{ vac_limit }}&rec_page={{ rec_list.number }}&rec_limit={{ rec_limit }}"
+        <a href="?treat_page={{ treat_list.previous_page_number }}&treat_limit={{ treat_limit }}&app_page={{ app_list.number }}&app_limit={{ app_limit }}&vac_page={{ vac_list.number }}&vac_limit={{ vac_limit }}&rec_page={{ rec_list.number }}&rec_limit={{ rec_limit }}"
           >Anterior</a
         >
         {% endif %}
@@ -222,7 +314,7 @@
         <span>Página {{ treat_list.number }} de {{ treat_list.paginator.num_pages }}</span>
 
         {% if treat_list.has_next %}
-        <a href="?treat_page={{ treat_list.next_page_number }}&treat_limit={{ treat_limit }}&vac_page={{ vac_list.number }}&vac_limit={{ vac_limit }}&rec_page={{ rec_list.number }}&rec_limit={{ rec_limit }}"
+        <a href="?treat_page={{ treat_list.next_page_number }}&treat_limit={{ treat_limit }}&app_page={{ app_list.number }}&app_limit={{ app_limit }}&vac_page={{ vac_list.number }}&vac_limit={{ vac_limit }}&rec_page={{ rec_list.number }}&rec_limit={{ rec_limit }}"
           >Siguiente</a
         >
         {% endif %}
@@ -269,6 +361,8 @@
       <div class="paginationControls">
         <form method="get" class="limitBox">
           <label>Mostrar:</label>
+          <input type="hidden" name="app_limit" value="{{ app_limit }}" />
+          <input type="hidden" name="app_page" value="{{ app_list.number }}" />
           <input type="hidden" name="vac_limit" value="{{ vac_limit }}" />
           <input type="hidden" name="vac_page" value="{{ vac_list.number }}" />
           <input type="hidden" name="treat_limit" value="{{ treat_limit }}" />
@@ -282,7 +376,7 @@
         </form>
 
         {% if rec_list.has_previous %}
-        <a href="?rec_page={{ rec_list.previous_page_number }}&rec_limit={{ rec_limit }}&vac_page={{ vac_list.number }}&vac_limit={{ vac_limit }}&treat_page={{ treat_list.number }}&treat_limit={{ treat_limit }}"
+        <a href="?rec_page={{ rec_list.previous_page_number }}&rec_limit={{ rec_limit }}&app_page={{ app_list.number }}&app_limit={{ app_limit }}&vac_page={{ vac_list.number }}&vac_limit={{ vac_limit }}&treat_page={{ treat_list.number }}&treat_limit={{ treat_limit }}"
           >Anterior</a
         >
         {% endif %}
@@ -290,7 +384,7 @@
         <span>Página {{ rec_list.number }} de {{ rec_list.paginator.num_pages }}</span>
 
         {% if rec_list.has_next %}
-        <a href="?rec_page={{ rec_list.next_page_number }}&rec_limit={{ rec_limit }}&vac_page={{ vac_list.number }}&vac_limit={{ vac_limit }}&treat_page={{ treat_list.number }}&treat_limit={{ treat_limit }}"
+        <a href="?rec_page={{ rec_list.next_page_number }}&rec_limit={{ rec_limit }}&app_page={{ app_list.number }}&app_limit={{ app_limit }}&vac_page={{ vac_list.number }}&vac_limit={{ vac_limit }}&treat_page={{ treat_list.number }}&treat_limit={{ treat_limit }}"
           >Siguiente</a
         >
         {% endif %}
