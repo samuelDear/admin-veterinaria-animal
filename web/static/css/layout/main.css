@@ -553,6 +553,11 @@ aside.sidebarCollapsed {
   opacity: 0.85;
 }
 
+.deleteBtn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
 /* DETALLE DE MASCOTA */
 .detailBackBtn {
   text-decoration: none;

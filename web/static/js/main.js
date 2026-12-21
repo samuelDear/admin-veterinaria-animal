@@ -103,5 +103,21 @@ window.onload = () => {
         deleteModal.classList.remove("active");
       }
     });
+
+    // Evitamos que le den mil veces al boton de eliminar mientras carga
+    deleteModalForm.addEventListener("submit", (e) => {
+      const submitBtn = deleteModalForm.querySelector('button[type="submit"]');
+      if (submitBtn) {
+        if (submitBtn.disabled) {
+          e.preventDefault();
+          return;
+        }
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Eliminando...";
+      }
+      if (closeDeleteModal) {
+        closeDeleteModal.disabled = true;
+      }
+    });
   }
 };
