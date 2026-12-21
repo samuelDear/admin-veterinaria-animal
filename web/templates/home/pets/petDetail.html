@@ -72,25 +72,25 @@
     <a
       class="titleButtonAdd"
       href="{% url 'createPetVacc' pet.id %}"
-      title="Agregar Vacuna"
-      >Agregar Vacuna</a
-    >
+      title="Agregar Vacuna">
+      Agregar Vacuna
+    </a>
     {% endif %}
     {% if perms.web.add_treatment %}
     <a
       class="titleButtonAdd"
       href="{% url 'createPetTreat' pet.id %}"
-      title="Agregar Tratamiento"
-      >Agregar Tratamiento</a
-    >
+      title="Agregar Tratamiento">
+      Agregar Tratamiento
+    </a>
     {% endif %}
     {% if perms.web.add_recipe %}
     <a
       class="titleButtonAdd"
       href="{% url 'createPetRecipe' pet.id %}"
-      title="Agregar Receta"
-      >Agregar Receta</a
-    >
+      title="Agregar Receta">
+      Agregar Receta
+    </a>
     {% endif %}
   </div>
   {% endif %}
@@ -124,14 +124,21 @@
             <td>{{ app.diagnosis|default:"N/A" }}</td>
             <td>
               <div class="tableActionCol">
-                {% if perms.web.change_appointment %}
+                {% if perms.web.change_appointment and not app.visitdate %}
                 <a
                   href="{% url 'appointmentsAttend' app.id %}"
                   target="_blank"
                   class="tableActionBtn"
-                  title="Atender Consulta"
-                  >Atender</a
-                >
+                  title="Atender Consulta">
+                  Atender
+                </a>
+                {% endif %}
+                {% if app.visitdate %}
+                <span
+                  class="tableActionBtn"
+                  title="Atender Consulta">
+                  Atendido
+                </span>
                 {% endif %}
               </div>
             </td>
@@ -166,17 +173,19 @@
         </form>
 
         {% if app_list.has_previous %}
-        <a href="?app_page={{ app_list.previous_page_number }}&app_limit={{ app_limit }}&vac_page={{ vac_list.number }}&vac_limit={{ vac_limit }}&treat_page={{ treat_list.number }}&treat_limit={{ treat_limit }}&rec_page={{ rec_list.number }}&rec_limit={{ rec_limit }}"
-          >Anterior</a
-        >
+        <a 
+          href="?app_page={{ app_list.previous_page_number }}&app_limit={{ app_limit }}&vac_page={{ vac_list.number }}&vac_limit={{ vac_limit }}&treat_page={{ treat_list.number }}&treat_limit={{ treat_limit }}&rec_page={{ rec_list.number }}&rec_limit={{ rec_limit }}">
+          Anterior
+        </a>
         {% endif %}
 
         <span>Página {{ app_list.number }} de {{ app_list.paginator.num_pages }}</span>
 
         {% if app_list.has_next %}
-        <a href="?app_page={{ app_list.next_page_number }}&app_limit={{ app_limit }}&vac_page={{ vac_list.number }}&vac_limit={{ vac_limit }}&treat_page={{ treat_list.number }}&treat_limit={{ treat_limit }}&rec_page={{ rec_list.number }}&rec_limit={{ rec_limit }}"
-          >Siguiente</a
-        >
+        <a 
+          href="?app_page={{ app_list.next_page_number }}&app_limit={{ app_limit }}&vac_page={{ vac_list.number }}&vac_limit={{ vac_limit }}&treat_page={{ treat_list.number }}&treat_limit={{ treat_limit }}&rec_page={{ rec_list.number }}&rec_limit={{ rec_limit }}">
+          Siguiente
+        </a>
         {% endif %}
       </div>
     </div>
@@ -236,17 +245,19 @@
         </form>
 
         {% if vac_list.has_previous %}
-        <a href="?vac_page={{ vac_list.previous_page_number }}&vac_limit={{ vac_limit }}&app_page={{ app_list.number }}&app_limit={{ app_limit }}&treat_page={{ treat_list.number }}&treat_limit={{ treat_limit }}&rec_page={{ rec_list.number }}&rec_limit={{ rec_limit }}"
-          >Anterior</a
-        >
+        <a 
+          href="?vac_page={{ vac_list.previous_page_number }}&vac_limit={{ vac_limit }}&app_page={{ app_list.number }}&app_limit={{ app_limit }}&treat_page={{ treat_list.number }}&treat_limit={{ treat_limit }}&rec_page={{ rec_list.number }}&rec_limit={{ rec_limit }}">
+          Anterior
+        </a>
         {% endif %}
 
         <span>Página {{ vac_list.number }} de {{ vac_list.paginator.num_pages }}</span>
 
         {% if vac_list.has_next %}
-        <a href="?vac_page={{ vac_list.next_page_number }}&vac_limit={{ vac_limit }}&app_page={{ app_list.number }}&app_limit={{ app_limit }}&treat_page={{ treat_list.number }}&treat_limit={{ treat_limit }}&rec_page={{ rec_list.number }}&rec_limit={{ rec_limit }}"
-          >Siguiente</a
-        >
+        <a 
+          href="?vac_page={{ vac_list.next_page_number }}&vac_limit={{ vac_limit }}&app_page={{ app_list.number }}&app_limit={{ app_limit }}&treat_page={{ treat_list.number }}&treat_limit={{ treat_limit }}&rec_page={{ rec_list.number }}&rec_limit={{ rec_limit }}">
+          Siguiente
+        </a>
         {% endif %}
       </div>
     </div>
@@ -306,17 +317,19 @@
         </form>
 
         {% if treat_list.has_previous %}
-        <a href="?treat_page={{ treat_list.previous_page_number }}&treat_limit={{ treat_limit }}&app_page={{ app_list.number }}&app_limit={{ app_limit }}&vac_page={{ vac_list.number }}&vac_limit={{ vac_limit }}&rec_page={{ rec_list.number }}&rec_limit={{ rec_limit }}"
-          >Anterior</a
-        >
+        <a 
+          href="?treat_page={{ treat_list.previous_page_number }}&treat_limit={{ treat_limit }}&app_page={{ app_list.number }}&app_limit={{ app_limit }}&vac_page={{ vac_list.number }}&vac_limit={{ vac_limit }}&rec_page={{ rec_list.number }}&rec_limit={{ rec_limit }}">
+          Anterior
+        </a>
         {% endif %}
 
         <span>Página {{ treat_list.number }} de {{ treat_list.paginator.num_pages }}</span>
 
         {% if treat_list.has_next %}
-        <a href="?treat_page={{ treat_list.next_page_number }}&treat_limit={{ treat_limit }}&app_page={{ app_list.number }}&app_limit={{ app_limit }}&vac_page={{ vac_list.number }}&vac_limit={{ vac_limit }}&rec_page={{ rec_list.number }}&rec_limit={{ rec_limit }}"
-          >Siguiente</a
-        >
+        <a 
+          href="?treat_page={{ treat_list.next_page_number }}&treat_limit={{ treat_limit }}&app_page={{ app_list.number }}&app_limit={{ app_limit }}&vac_page={{ vac_list.number }}&vac_limit={{ vac_limit }}&rec_page={{ rec_list.number }}&rec_limit={{ rec_limit }}">
+          Siguiente
+        </a>
         {% endif %}
       </div>
     </div>
@@ -376,17 +389,19 @@
         </form>
 
         {% if rec_list.has_previous %}
-        <a href="?rec_page={{ rec_list.previous_page_number }}&rec_limit={{ rec_limit }}&app_page={{ app_list.number }}&app_limit={{ app_limit }}&vac_page={{ vac_list.number }}&vac_limit={{ vac_limit }}&treat_page={{ treat_list.number }}&treat_limit={{ treat_limit }}"
-          >Anterior</a
-        >
+        <a 
+          href="?rec_page={{ rec_list.previous_page_number }}&rec_limit={{ rec_limit }}&app_page={{ app_list.number }}&app_limit={{ app_limit }}&vac_page={{ vac_list.number }}&vac_limit={{ vac_limit }}&treat_page={{ treat_list.number }}&treat_limit={{ treat_limit }}">
+          Anterior
+        </a>
         {% endif %}
 
         <span>Página {{ rec_list.number }} de {{ rec_list.paginator.num_pages }}</span>
 
         {% if rec_list.has_next %}
-        <a href="?rec_page={{ rec_list.next_page_number }}&rec_limit={{ rec_limit }}&app_page={{ app_list.number }}&app_limit={{ app_limit }}&vac_page={{ vac_list.number }}&vac_limit={{ vac_limit }}&treat_page={{ treat_list.number }}&treat_limit={{ treat_limit }}"
-          >Siguiente</a
-        >
+        <a 
+          href="?rec_page={{ rec_list.next_page_number }}&rec_limit={{ rec_limit }}&app_page={{ app_list.number }}&app_limit={{ app_limit }}&vac_page={{ vac_list.number }}&vac_limit={{ vac_limit }}&treat_page={{ treat_list.number }}&treat_limit={{ treat_limit }}">
+          Siguiente
+        </a>
         {% endif %}
       </div>
     </div>

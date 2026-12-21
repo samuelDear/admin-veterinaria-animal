@@ -6,10 +6,9 @@
     <span><b>Mascota:</b> {{ appointment.petid.name }}</span>
     <span><b>Motivo:</b> {{ appointment.reason|default:"N/A" }}</span>
     <span><b>Fecha programada:</b> {{ appointment.scheduled }}</span>
-    <span
-      ><b>Veterinario:</b> {{ appointment.veterinarianid.username|default:"N/A"
-      }}</span
-    >
+    <span>
+      <b>Veterinario:</b> {{ appointment.veterinarianid.username|default:"N/A"}}
+    </span>
   </div>
 
   <form method="post" class="formMainBox">
