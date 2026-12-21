@@ -114,6 +114,8 @@ def RegisterView(request):
         print(form.cleaned_data)
         print('errors', form.errors)
         
+        
+        
         if form.is_valid():
             pwd = form.cleaned_data['pwd']
             email = form.cleaned_data['email']
@@ -171,6 +173,8 @@ def RegisterView(request):
                 
                 logger.info(f"El usuario '{email.lower()}' se registro con exito")
                 return redirect('home')
+        else:
+            error = form.errors
             
         
         # Si llega aqui mostramos el error
@@ -196,11 +200,27 @@ def PetsListView(request):
     """
     Vista para el listado de mascotas
     """
+    
+    user = request.user
+    
+    userGroup = request.user.groups.values_list('name', flat=True)
+    
+    #print('staff', user.is_staff)
+    
+    #print('groups', request.user.groups.values_list('name', flat=True))
+    
+    #print('user', dir(user))
+    
     limit = int(request.GET.get('limit', 10))
     page_number = int(request.GET.get('page', 1))
     filter_text = request.GET.get('filter', '').strip()
 
     pets = Pet.objects.select_related('ownerid').all().order_by('name')
+    
+    # Si es un usuario, le mandamos solo sus mascotas
+    if not user.is_staff and 'Usuario' in userGroup:
+        pets = pets.filter(ownerid = user)
+    
     if filter_text:
         pets = pets.filter(
             Q(name__icontains=filter_text) |
@@ -378,11 +398,21 @@ def AppointmentListView(request):
     Vistas para el listado de citas
     """
     
+    user = request.user
+        
+    userGroup = request.user.groups.values_list('name', flat=True)
+    
     limit = int(request.GET.get('limit', 10))
     page_number = int(request.GET.get('page', 1))
     filter_text = request.GET.get('filter', '').strip()
 
     appointments = Appointment.objects.select_related('petid').all().order_by('-scheduled')
+    
+    
+    # Si es un usuario, le mandamos solo las citas de sus mascotas
+    if not user.is_staff and 'Usuario' in userGroup:
+        appointments = appointments.filter(petid__ownerid = user)
+    
     if filter_text:
         appointments = appointments.filter(
             Q(petid__name__icontains=filter_text)
@@ -476,11 +506,22 @@ def RecipesListView(request):
     Vista para el listado de recipes
     """
     
+    user = request.user
+            
+    userGroup = request.user.groups.values_list('name', flat=True)
+        
     limit = int(request.GET.get('limit', 10))
     page_number = int(request.GET.get('page', 1))
     filter_text = request.GET.get('filter', '').strip()
 
     recipes = Recipe.objects.select_related('appointmentid').all().order_by('-createdat')
+    
+    
+    # Si es un usuario, le mandamos solo las recetas de sus mascotas
+    if not user.is_staff and 'Usuario' in userGroup:
+        recipes = recipes.filter(appointmentid__petid__ownerid = user)
+            
+            
     if filter_text:
         recipes = recipes.filter(
             Q(appointmentid__petid__name__icontains=filter_text)
@@ -535,11 +576,22 @@ def VaccinationsListView(request):
     """
     Vista para listas las vacunaciones
     """
+    
+    user = request.user
+                
+    userGroup = request.user.groups.values_list('name', flat=True)
+    
     limit = int(request.GET.get('limit', 10))
     page_number = int(request.GET.get('page', 1))
     filter_text = request.GET.get('filter', '').strip()
 
     vacc = Vaccination.objects.select_related('vactype').all().order_by('-aplieddate')
+    
+    
+     # Si es un usuario, le mandamos solo vacunas de sus mascotas
+    if not user.is_staff and 'Usuario' in userGroup:
+        vacc = vacc.filter(appointmentid__petid__ownerid = user)
+            
     if filter_text:
         vacc = vacc.filter(
             Q(serial__icontains=filter_text) |
@@ -596,11 +648,21 @@ def TreatmentListView(request):
     """
     Vista para el listado de tratamientos
     """
+    
+    user = request.user
+                    
+    userGroup = request.user.groups.values_list('name', flat=True)
     limit = int(request.GET.get('limit', 10))
     page_number = int(request.GET.get('page', 1))
     filter_text = request.GET.get('filter', '').strip()
 
     treat = Treatment.objects.select_related('treatid').all().order_by('-createdat')
+    
+    
+    # Si es un usuario, le mandamos solo los tratamientos de sus mascotas
+    if not user.is_staff and 'Usuario' in userGroup:
+        treat = treat.filter(appointmentid__petid__ownerid = user)
+        
     if filter_text:
         treat = treat.filter(
             Q(treatid__name__icontains=filter_text) |
