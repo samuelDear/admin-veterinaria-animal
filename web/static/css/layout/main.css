@@ -15,6 +15,10 @@ main {
 }
 
 aside {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  max-height: 100vh;
   background-color: var(--hunter-green);
   border-right: 4px solid var(--yellow-green);
   display: flex;
@@ -23,13 +27,15 @@ aside {
   min-width: 250px;
   padding: 16px 0px;
   transition: 0.3s;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 aside.sidebarCollapsed {
   width: 0;
   min-width: 0;
   border-right: none;
+  overflow: hidden;
 }
 
 .sidebarOverlay {
@@ -50,6 +56,9 @@ aside.sidebarCollapsed {
 }
 
 .headerAuth {
+  position: sticky;
+  top: 0;
+  z-index: 50;
   background-color: #fff;
   border-bottom: 1px solid #e2e5e3;
   height: 64px;
