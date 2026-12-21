@@ -182,6 +182,7 @@ class PetsForm(forms.ModelForm):
     
     sterilized = forms.BooleanField(
         label = "Esterilizado",
+        required = False,
     )
     
     species = forms.CharField(
