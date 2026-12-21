@@ -53,6 +53,11 @@ class Profile(models.Model):
         verbose_name = "Usuario"
     )
     
+    class Meta:
+        ordering = ["name"]
+        verbose_name = "Perfil"
+        verbose_name_plural = "Perfiles"
+    
     def __str__(self):
         return f"{self.name} {self.lastname}"
 
@@ -103,6 +108,11 @@ class Notification(models.Model):
         on_delete=models.CASCADE,
         verbose_name = "Usuario"
     )
+    
+    class Meta:
+        ordering = ["createdat"]
+        verbose_name = "Notificación"
+        verbose_name_plural = "Notificaciones"
     
     def __str__(self):
         return f"Notificaciones ({self.get_type_display()})"
@@ -193,7 +203,10 @@ class Pet(models.Model):
         verbose_name = "Dueño"
     )
     
-    
+    class Meta:
+        ordering = ["createdat"]
+        verbose_name = "Mascota"
+        verbose_name_plural = "Mascotas"
     
     def __str__(self):
         return f"{self.name} ({self.color})"
@@ -270,6 +283,11 @@ class Appointment(models.Model):
         verbose_name = "Veterinario responsable"
     )
     
+    class Meta:
+        ordering = ["createdat"]
+        verbose_name = "Cita"
+        verbose_name_plural = "Citas"
+    
     def __str__(self):
         return f"{self.scheduled} {self.reason}"
     
@@ -312,6 +330,11 @@ class Recipe(models.Model):
         verbose_name = "Cita médica"
     )
     
+    class Meta:
+        ordering = ["createdat"]
+        verbose_name = "Receta"
+        verbose_name_plural = "Recetas"
+    
     def __str__(self):
         return f"{self.id}"
     
@@ -342,6 +365,11 @@ class Vaccinationstype(models.Model):
         verbose_name = "Fecha de actualización",
         auto_now = True
     )
+    
+    class Meta:
+        ordering = ["name"]
+        verbose_name = "Tipo de vacuna"
+        verbose_name_plural = "Tipos de vacunas"
     
     def __str__(self):
         return f"{self.name}"
@@ -404,6 +432,11 @@ class Vaccination(models.Model):
         verbose_name = "Cita médica"
     )
     
+    class Meta:
+        ordering = ["createdat"]
+        verbose_name = "Vacuna"
+        verbose_name_plural = "Vacunas"
+    
     def __str__(self):
         return f"{self.serial}"
     
@@ -433,6 +466,11 @@ class Treatmenttype(models.Model):
         verbose_name = "Fecha de actualización",
         auto_now = True
     )
+    
+    class Meta:
+        ordering = ["createdat"]
+        verbose_name = "Tipo de tratamiento"
+        verbose_name_plural = "Tipos de tratamientos"
     
     def __str__(self):
         return f"{self.name}"
@@ -471,6 +509,11 @@ class Treatment(models.Model):
         on_delete=models.RESTRICT,
         verbose_name = "Cita médica"
     )
+    
+    class Meta:
+        ordering = ["createdat"]
+        verbose_name = "Tratamiento"
+        verbose_name_plural = "Tratamientos"
     
     def __str__(self):
         return f"{self.treatid.name}"
