@@ -12,6 +12,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 
 from pathlib import Path
 import os
+from django.templatetags.static import static
 from dotenv import load_dotenv
 from urllib.parse import urlparse, parse_qsl
 
@@ -54,6 +55,27 @@ INSTALLED_APPS = [
     'django_tables2',
     'web'
 ]
+
+UNFOLD = {
+    "SITE_HEADER": "AgroMascotaDesk",
+    "SITE_SUBHEADER": "Clinica y campo",
+     "SITE_ICON": {
+        "light": lambda request: static("assets/agroMascotaDesk-logo.png"),
+        "dark": lambda request: static("assets/agroMascotaDesk-logo.png"),
+    },
+    "SITE_LOGO": {
+        "light": lambda request: static("assets/agroMascotaDesk-logo.png"),
+        "dark": lambda request: static("assets/agroMascotaDesk-logo.png"),
+    },
+    "SITE_FAVICONS": [
+        {
+            "rel": "icon",
+            "sizes": "32x32",
+            "href": lambda request: static("assets/favicon.ico"),
+        },
+    ],
+    #"SHOW_BACK_BUTTON": True
+}
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
