@@ -7,5 +7,5 @@ dependencies = [
     "python-dotenv>=1.2.4",
     "psycopg>=3.3.9",
     "psycopg-binary>=3.3.9",
-    "django-unfold>=0.113.0"
+    "django-unfold<=0.113.0"
 ]
