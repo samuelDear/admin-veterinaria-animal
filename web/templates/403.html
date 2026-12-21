@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/static/assets/favicon.ico" type="image/x-icon" />
+    <title>Acceso Denegado - AgroMascotaDesk</title>
+    <link rel="stylesheet" href="/static/css/main.css" />
+  </head>
+  <body class="errorPageWrap">
+    <div class="errorPageCard">
+      <img
+        src="/static/assets/agroMascotaDesk-logo.png"
+        alt="AgroMascotaDesk"
+        class="errorLogo"
+      />
+      <span class="errorCodeText">403</span>
+      <h1 class="errorTitleText">¡Alto ahí, patitas!</h1>
+      <p class="errorDescText">
+        Parece que no tienes permiso para entrar a esta zona de la clínica.
+      </p>
+      {% if request.user.is_authenticated %}
+      <a href="{% url 'home' %}" class="errorBackLink">Volver al inicio</a>
+      {% else %}
+      <a href="{% url 'landing' %}" class="errorBackLink">Volver al inicio</a>
+      {% endif %}
+    </div>
+  </body>
+</html>

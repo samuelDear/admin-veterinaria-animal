@@ -1,5 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpResponse
+from django.core.exceptions import PermissionDenied
 from django.core.paginator import Paginator
 from django.db.models import Q
 import base64
@@ -307,7 +308,14 @@ def PetsPhotoView(request, petid):
     """
     Vista para mostrar la foto de una mascota decodificada desde base64
     """
+    user = request.user
+    userGroup = user.groups.values_list('name', flat=True)
     pet = get_object_or_404(Pet, id=petid)
+
+    # Validacion por si entra por la url directo
+    if not user.is_staff and 'Usuario' in userGroup and pet.ownerid != user:
+        raise PermissionDenied
+
     if pet.photo:
         b64_data = pet.photo
 
@@ -323,7 +331,14 @@ def PetsDetailView(request, petid):
     """
     Vista para ver el detalle completo de una mascota
     """
+    user = request.user
+    userGroup = user.groups.values_list('name', flat=True)
     pet = get_object_or_404(Pet.objects.select_related('ownerid'), id=petid)
+
+    # Validacion por si entra por la url directo
+    if not user.is_staff and 'Usuario' in userGroup and pet.ownerid != user:
+        raise PermissionDenied
+
     owner = Profile.objects.filter(userid=pet.ownerid).first()
 
     # Paginacion de citas
@@ -489,10 +504,16 @@ def RecipeDetailView(request, recipeid):
     """
     Vista para ver el detalle de una receta
     """
+    user = request.user
+    userGroup = user.groups.values_list('name', flat=True)
     recipe = get_object_or_404(
         Recipe.objects.select_related('appointmentid', 'appointmentid__petid', 'appointmentid__veterinarianid'),
         id=recipeid
     )
+
+    # Validacion por si entra por la url directo
+    if not user.is_staff and 'Usuario' in userGroup and recipe.appointmentid.petid.ownerid != user:
+        raise PermissionDenied
 
     return render(request, 'home/recipes/recipeDetail.html', {
         'recipe': recipe,
@@ -1045,3 +1066,18 @@ def ProfileEditFormView(request, profileid):
         )
     
         return render(request, 'home/users/userForm.html', {'form': form})
+
+
+# Vistas de error personalizadas
+def Error403View(request, exception=None):
+    """
+    Vista personalizada para error 403 (Sin permisos)
+    """
+    return render(request, '403.html', status=403)
+
+
+def Error404View(request, exception=None):
+    """
+    Vista personalizada para error 404 (Pagina no encontrada)
+    """
+    return render(request, '404.html', status=404)

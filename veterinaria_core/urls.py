@@ -71,3 +71,6 @@ urlpatterns = [
     path('home/appointments/edit/<str:appid>/', views.AppointmentEditView, name="appointmentsEdit"),
     path('home/appointments/attend/<str:appid>/', views.AppointmentAttendView, name="appointmentsAttend"),
 ]
+
+handler403 = 'web.views.Error403View'
+handler404 = 'web.views.Error404View'
