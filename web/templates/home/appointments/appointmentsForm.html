@@ -1,9 +1,16 @@
 {% extends 'home/homelayout.html' %} {% block contenido_dinamico %}
-<div>
+<div class="formMainView">
   <h2>Formulario de citas</h2>
 
-  <form method="post">
-    {% csrf_token %} {{ form }}
+  <form method="post" class="formMainBox">
+    {% csrf_token %} 
+    
+    {{ form }}
+
+    <!-- Error -->
+    {% if error %}
+    <p class="formErrorMsg">{{ error }}</p>
+    {% endif %}
 
     <div class="actionBox">
       <a href="{% url 'appointmentsList' %}" title="Volver">
