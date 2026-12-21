@@ -66,8 +66,16 @@
     </div>
   </div>
 
-  {% if perms.web.add_vaccination or perms.web.add_treatment or perms.web.add_recipe %}
+  {% if perms.web.add_vaccination or perms.web.add_treatment or perms.web.add_recipe or perms.web.add_appointment %}
   <div class="actionDetailBox">
+    {% if perms.web.add_appointment %}
+    <a
+      class="titleButtonAdd"
+      href="{% url 'appointmentsCreate' %}?petid={{ pet.id }}"
+      title="Crear Cita">
+      Crear Cita
+    </a>
+    {% endif %}
     {% if perms.web.add_vaccination %}
     <a
       class="titleButtonAdd"
