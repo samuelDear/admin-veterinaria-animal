@@ -74,6 +74,9 @@ UNFOLD = {
             "href": lambda request: static("assets/favicon.ico"),
         },
     ],
+    "STYLES": [
+        lambda request: static("css/adminmain.css"),
+    ],
     #"SHOW_BACK_BUTTON": True
 }
 

@@ -1,0 +1,36 @@
+input,
+select,
+textarea {
+  border-radius: 6px;
+  outline: none;
+  border: 1px solid #c5ccc7;
+  padding: 9px 12px;
+  width: 100%;
+  font-family: "Roboto", sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background-color: #fff;
+  transition: border-color 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border: 1px solid var(--sage-green);
+}
+
+input[type="checkbox"] {
+  width: auto;
+}
+
+input:disabled,
+select:disabled,
+textarea:disabled {
+  background-color: #f0f2ef;
+  color: #555;
+  cursor: not-allowed;
+}
+
+textarea {
+  resize: none;
+}
