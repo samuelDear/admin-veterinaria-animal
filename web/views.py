@@ -363,7 +363,11 @@ def AppointmentCreateView(request):
         # Mostramos el error
         return render(request, 'home/appointments/appointmentsForm.html', {'form': form, 'error': error})
     else:   
-        form = AppointmentForm()
+        petid = request.GET.get('petid')
+        if petid:
+            form = AppointmentForm(initial={'petid': petid})
+        else:
+            form = AppointmentForm()
     
         return render(request, 'home/appointments/appointmentsForm.html', {'form': form})
     
@@ -449,6 +453,22 @@ def AppointmentAttendView(request, appid):
         })
     
     
+@login_required
+@permission_required('web.view_recipe', raise_exception=True)
+def RecipeDetailView(request, recipeid):
+    """
+    Vista para ver el detalle de una receta
+    """
+    recipe = get_object_or_404(
+        Recipe.objects.select_related('appointmentid', 'appointmentid__petid', 'appointmentid__veterinarianid'),
+        id=recipeid
+    )
+
+    return render(request, 'home/recipes/recipeDetail.html', {
+        'recipe': recipe,
+    })
+
+
 @login_required
 @permission_required('web.view_recipe', raise_exception=True)
 def RecipesListView(request):

@@ -23,21 +23,37 @@
     <div class="petDetailInfo">
       <h3 class="detailSectionTitle">{{ pet.name }}</h3>
 
-      <div class="petDetailGrid">
-        <span><b>Raza:</b> {{ pet.species|default:"N/A" }}</span>
-        <span><b>Color:</b> {{ pet.color|default:"N/A" }}</span>
-        <span><b>Género:</b> {{ pet.get_gender_display|default:"N/A" }}</span>
-        <span><b>Nacimiento:</b> {{ pet.birthdate|default:"N/A" }}</span>
-        <span><b>Microchip:</b> {{ pet.microchip|default:"N/A" }}</span>
-        <span><b>Esterilizado:</b> {% if pet.sterilized %}Sí{% else %}No{% endif %}</span>
-        <span><b>Estado:</b> {% if pet.active %}Activo{% else %}Inactivo{% endif %}</span>
-        <span><b>Notas:</b> {{ pet.notes|default:"N/A" }}</span>
+      <div class="petDetailBox">
+        <span class="petDetailItemBox">
+          <b>Raza:</b> {{ pet.species|default:"N/A" }}
+        </span>
+        <span class="petDetailItemBox">
+          <b>Color:</b> {{ pet.color|default:"N/A" }}
+        </span>
+        <span class="petDetailItemBox">
+          <b>Género:</b> {{ pet.get_gender_display|default:"N/A" }}
+        </span>
+        <span class="petDetailItemBox">
+          <b>Nacimiento:</b> {{ pet.birthdate|default:"N/A" }}
+        </span>
+        <span class="petDetailItemBox">
+          <b>Microchip:</b> {{ pet.microchip|default:"N/A" }}
+        </span>
+        <span class="petDetailItemBox">
+          <b>Esterilizado:</b> {% if pet.sterilized %}Sí{% else %}No{% endif %}
+        </span>
+        <span class="petDetailItemBox">
+          <b>Estado:</b> {% if pet.active %}Activo{% else %}Inactivo{% endif %}
+        </span>
+        <span class="petDetailItemBox">
+          <b>Notas:</b> {{ pet.notes|default:"N/A" }}
+        </span>
       </div>
 
       <div class="petOwnerBox">
         <h4>Datos del Dueño</h4>
-        <div class="petDetailGrid">
-          <span>
+        <div class="petDetailBox">
+          <span class="petDetailItemBox">
             <b>Nombre:</b>
             {% if owner %}
               {{ owner.name }} {{ owner.lastname }}
@@ -45,7 +61,7 @@
               {{pet.ownerid.username|default:"N/A" }}
             {% endif %}
           </span>
-          <span>
+          <span class="petDetailItemBox">
             <b>Correo:</b>
             {% if owner %}
               {{ owner.contactemail|default:"N/A" }}
@@ -53,7 +69,7 @@
               {{ pet.ownerid.email|default:"N/A" }}
             {% endif %}
           </span>
-          <span>
+          <span class="petDetailItemBox">
             <b>Teléfono:</b>
             {% if owner %}
               {{ owner.phone|default:"N/A" }}

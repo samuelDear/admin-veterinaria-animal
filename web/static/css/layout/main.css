@@ -600,12 +600,18 @@ aside.sidebarCollapsed {
   margin-bottom: 12px;
 }
 
-.petDetailGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 10px;
-  margin-top: 12px;
+.petDetailBox {
+  display: flex;
+  gap: 14px;
+  margin-top: 16px;
   font-size: 14px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.petDetailItemBox {
+  flex-basis: 30%;
+  width: 30%;
 }
 
 .petOwnerBox {
@@ -653,7 +659,7 @@ aside.sidebarCollapsed {
 }
 
 /* RESPONSIVE */
-@media (max-width: 768px) {
+@media (max-width: 760px) {
   aside {
     position: fixed;
     top: 0;
@@ -699,5 +705,14 @@ aside.sidebarCollapsed {
   .petDetailPhotoBox {
     width: 100%;
     min-width: 0;
+  }
+
+  .petDetailBox {
+    gap: 22px;
+  }
+
+  .petDetailItemBox {
+    flex-basis: 100%;
+    width: 100%;
   }
 }

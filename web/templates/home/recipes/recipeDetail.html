@@ -1,0 +1,48 @@
+{% extends 'home/homelayout.html' %} {% block contenido_dinamico %}
+<div class="mainBoxContent">
+  <div class="titleBox">
+    <h2 class="titleView">Detalle de Receta</h2>
+    <a class="cancelBtn detailBackBtn" href="{% url 'recipeList' %}" title="Volver">
+      Volver al listado
+    </a>
+  </div>
+
+  <div class="petDetailCard">
+    <div class="petDetailInfo">
+      <h3 class="detailSectionTitle">
+        Mascota: {{ recipe.appointmentid.petid.name|default:"N/A" }}
+      </h3>
+
+      <div class="petDetailBox">
+        <span class="petDetailItemBox">
+          <b>Cita:</b> {{ recipe.appointmentid.reason|default:"N/A" }}
+        </span>
+        <span class="petDetailItemBox">
+          <b>Fecha de cita:</b> {{ recipe.appointmentid.scheduled|default:"N/A" }}
+        </span>
+        <span class="petDetailItemBox">
+          <b>Veterinario:</b> {{ recipe.appointmentid.veterinarianid.username|default:"N/A" }}
+        </span>
+        <span class="petDetailItemBox">
+          <b>Fecha de emisión:</b> {{ recipe.createdat }}
+        </span>
+      </div>
+
+      <div class="petOwnerBox">
+        <h4>Indicaciones Médicas</h4>
+        <div class="petDetailBox">
+          <span class="petDetailItemBox">
+            <b>Medicamentos:</b> {{ recipe.medicines|join:", "|default:"N/A" }}
+          </span>
+          <span class="petDetailItemBox">
+            <b>Indicaciones:</b> {{ recipe.indications|join:", "|default:"N/A" }}
+          </span>
+          <span class="petDetailItemBox">
+            <b>Frecuencia:</b> {{ recipe.frequency|default:"N/A" }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

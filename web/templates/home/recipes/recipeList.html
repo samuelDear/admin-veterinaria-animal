@@ -35,16 +35,15 @@
         <td>{{ recipe.indications|join:", "|default:"N/A" }}</td>
         <td>
           <div class="tableActionCol">
-            <a
-              href="/home/typestreats/edit/{{ recipe.id }}/"
-              title="Editar"
-            >
+            {% if perms.web.view_recipe %}
+            <a href="{% url 'recipeDetail' recipe.id %}" title="Ver Detalle">
               <img
                 class="editIcon"
-                src="/static/assets/editIc.svg"
-                alt="Editar"
+                src="/static/assets/viewIc.svg"
+                alt="Ver"
               />
             </a>
+            {% endif %}
           </div>
         </td>
       </tr>
