@@ -34,3 +34,77 @@ textarea:disabled {
 textarea {
   resize: none;
 }
+
+p.datetime {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 8px;
+  align-items: center;
+}
+
+p.datetime label {
+  grid-column: 1 / -1;
+}
+
+p.datetime br {
+  display: none;
+}
+
+p.datetime .datetimeshortcuts {
+  position: static;
+  transform: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+
+div.help.timezonewarning {
+  position: static;
+  inset-inline-end: auto;
+  top: auto;
+  transform: none;
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.related-widget-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.related-widget-wrapper select {
+  flex: 1;
+  width: auto;
+}
+
+.related-widget-wrapper-link {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* MODO OSCURO EN ADMIN */
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background-color: #1f2937;
+  color: #f3f4f6;
+  border-color: #374151;
+}
+
+html.dark input:focus,
+html.dark select:focus,
+html.dark textarea:focus {
+  border-color: #a855f7;
+}
+
+html.dark input:disabled,
+html.dark select:disabled,
+html.dark textarea:disabled {
+  background-color: #111827;
+  color: #9ca3af;
+}
