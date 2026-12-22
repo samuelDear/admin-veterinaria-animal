@@ -1,5 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpResponse
+from django.utils import timezone
 from django.core.exceptions import PermissionDenied
 from django.core.paginator import Paginator
 from django.db.models import Q, Count
@@ -14,6 +15,10 @@ from .models import Pet, Appointment, Recipe, Vaccination, Treatment, Vaccinatio
 import logging
 
 logger = logging.getLogger("main")
+
+
+class RegistroDuplicadoError(Exception):
+    pass
 
 # Create your views here.
 
@@ -67,7 +72,7 @@ def LoginAuthView(request):
                     logger.info(f"El usuario '{email.lower()}' realizo un inicio de sesión")
                     return redirect('home')
                 else:
-                    logger(f"El usuario '{email.lower()}' realizo un inicio de sesión")
+                    logger.warning(f"Intento fallido de inicio de sesión para '{email.lower()}'")
                     error = 'Credenciales incorrectas'
             else:
                 error = 'Credenciales incorrectas'
@@ -254,19 +259,23 @@ def PetsFormView(request):
         
     if request.method == "POST":
         form = PetsForm(request.POST, request.FILES)
-        if form.is_valid():
-            instancia = form.save(commit=False)
+        try:
+            if form.is_valid():
+                instancia = form.save(commit=False)
 
-            if 'archivo' in request.FILES:
-                archivo_subido = request.FILES['archivo']
-                bytes_archivo = archivo_subido.read()
-                base64_str = base64.b64encode(bytes_archivo).decode('utf-8')
-                instancia.photo = base64_str
-                instancia.mimetype = archivo_subido.content_type
+                if 'archivo' in request.FILES:
+                    archivo_subido = request.FILES['archivo']
+                    bytes_archivo = archivo_subido.read()
+                    base64_str = base64.b64encode(bytes_archivo).decode('utf-8')
+                    instancia.photo = base64_str
+                    instancia.mimetype = archivo_subido.content_type
 
-            instancia.save()
-            logger.info(f"La mascota '{form.cleaned_data['name']}' fue creado con exito")
-            return redirect('petslist')
+                instancia.save()
+                logger.info(f"La mascota '{form.cleaned_data['name']}' fue creado con exito")
+                return redirect('petslist')
+        except Exception as e:
+            error = "Error al guardar la mascota"
+            logger.error(f"Error al crear mascota: {e}")
 
         # Mostramos el error
         return render(request, 'home/pets/petsForm.html', {'form': form, 'error': error})
@@ -287,19 +296,23 @@ def PetsFormEditView(request, petid):
     petRes = get_object_or_404(Pet, id=petid)
     if request.method == "POST":
         form = PetsForm(request.POST, request.FILES, instance = petRes)
-        if form.is_valid():
-            instancia = form.save(commit=False)
+        try:
+            if form.is_valid():
+                instancia = form.save(commit=False)
 
-            if 'archivo' in request.FILES:
-                archivo_subido = request.FILES['archivo']
-                bytes_archivo = archivo_subido.read()
-                base64_str = base64.b64encode(bytes_archivo).decode('utf-8')
-                instancia.photo = base64_str
-                instancia.mimetype = archivo_subido.content_type
+                if 'archivo' in request.FILES:
+                    archivo_subido = request.FILES['archivo']
+                    bytes_archivo = archivo_subido.read()
+                    base64_str = base64.b64encode(bytes_archivo).decode('utf-8')
+                    instancia.photo = base64_str
+                    instancia.mimetype = archivo_subido.content_type
 
-            instancia.save()
-            logger.info(f"La mascota '{form.cleaned_data['name']}' fue actualizada con exito")
-            return redirect('petslist')
+                instancia.save()
+                logger.info(f"La mascota '{form.cleaned_data['name']}' fue actualizada con exito")
+                return redirect('petslist')
+        except Exception as e:
+            error = "Error al actualizar la mascota"
+            logger.error(f"Error al editar mascota '{petid}': {e}")
 
         # Mostramos el error
         return render(request, 'home/pets/petsForm.html', {'form': form, 'error': error})
@@ -374,6 +387,7 @@ def PetsDetailView(request, petid):
     return render(request, 'home/pets/petDetail.html', {
         'pet': pet,
         'owner': owner,
+        'now': timezone.now(),
         'app_list': app_page_obj,
         'app_limit': app_limit,
         'vac_list': vac_page_obj,
@@ -394,12 +408,14 @@ def AppointmentCreateView(request):
     
     if request.method == "POST":
         form = AppointmentForm(request.POST)
-        print(form.is_valid())
-        print(form.cleaned_data)
-        if form.is_valid():
-            form.save()
-            logger.info(f"Se creo una cita con exito")
-            return redirect('appointmentsList')
+        try:
+            if form.is_valid():
+                form.save()
+                logger.info("Se creo una cita con exito")
+                return redirect('appointmentsList')
+        except Exception as e:
+            error = "Error al crear la cita"
+            logger.error(f"Error al crear cita: {e}")
 
         # Mostramos el error
         return render(request, 'home/appointments/appointmentsForm.html', {'form': form, 'error': error})
@@ -446,6 +462,7 @@ def AppointmentListView(request):
         'list': pageObj,
         'limit': limit,
         'filter': filter_text,
+        'now': timezone.now(),
     })
 
 @login_required
@@ -459,12 +476,14 @@ def AppointmentEditView(request, appid):
     appRes = get_object_or_404(Appointment, id=appid)
     if request.method == "POST":
         form = AppointmentForm(request.POST, instance = appRes)
-        print(form.is_valid())
-        print(form.cleaned_data)
-        if form.is_valid():
-            form.save()
-            logger.info(f"Se creo una cita con exito")
-            return redirect('appointmentsList')
+        try:
+            if form.is_valid():
+                form.save()
+                logger.info(f"Se edito la cita '{appid}' con exito")
+                return redirect('appointmentsList')
+        except Exception as e:
+            error = "Error al actualizar la cita"
+            logger.error(f"Error al editar cita '{appid}': {e}")
 
         # Mostramos el error
         return render(request, 'home/appointments/appointmentsForm.html', {'form': form, 'error': error})
@@ -485,10 +504,14 @@ def AppointmentAttendView(request, appid):
 
     if request.method == "POST":
         form = AppointmentAttendForm(request.POST, instance=appRes)
-        if form.is_valid():
-            form.save()
-            logger.info(f"Se registro la consulta de la mascota '{appRes.petid.name}'")
-            return redirect('detailPet', petid=appRes.petid.id)
+        try:
+            if form.is_valid():
+                form.save()
+                logger.info(f"Se registro la consulta de la mascota '{appRes.petid.name}'")
+                return redirect('detailPet', petid=appRes.petid.id)
+        except Exception as e:
+            error = "Error al registrar la atencion de la cita"
+            logger.error(f"Error al atender cita '{appid}': {e}")
 
         return render(request, 'home/appointments/appointmentAttendForm.html', {
             'form': form,
@@ -512,9 +535,12 @@ def AppointmentDeleteView(request, appid):
     """
     appRes = get_object_or_404(Appointment, id=appid)
     if request.method == "POST" and appRes.visitdate is None:
-        motivo = appRes.reason
-        appRes.delete()
-        logger.info(f"La cita '{motivo}' fue eliminada con exito")
+        try:
+            motivo = appRes.reason
+            appRes.delete()
+            logger.info(f"La cita '{motivo}' fue eliminada con exito")
+        except Exception as e:
+            logger.error(f"Error al eliminar cita '{appid}': {e}")
 
     return redirect('appointmentsList')
     
@@ -591,10 +617,14 @@ def RecipeCreateView(request, petid):
 
     if request.method == "POST":
         form = RecipeForm(request.POST, pet=pet)
-        if form.is_valid():
-            form.save()
-            logger.info(f"La receta fue registrada para el animal '{pet.name}'")
-            return redirect('detailPet', petid=pet.id)
+        try:
+            if form.is_valid():
+                form.save()
+                logger.info(f"La receta fue registrada para el animal '{pet.name}'")
+                return redirect('detailPet', petid=pet.id)
+        except Exception as e:
+            error = "Error al registrar la receta"
+            logger.error(f"Error al crear receta para '{petid}': {e}")
 
         return render(request, 'home/recipes/recipeForm.html', {
             'form': form,
@@ -664,10 +694,14 @@ def VaccCreateView(request, petid):
 
     if request.method == "POST":
         form = VaccinationForm(request.POST, pet=pet)
-        if form.is_valid():
-            form.save()
-            logger.info(f"La vacuna '{form.cleaned_data['serial']}' fue registrada para el animal '{pet.name}'")
-            return redirect('detailPet', petid=pet.id)
+        try:
+            if form.is_valid():
+                form.save()
+                logger.info(f"La vacuna '{form.cleaned_data['serial']}' fue registrada para el animal '{pet.name}'")
+                return redirect('detailPet', petid=pet.id)
+        except Exception as e:
+            error = "Error al registrar la vacuna"
+            logger.error(f"Error al crear vacuna para '{petid}': {e}")
 
         return render(request, 'home/vaccinations/vaccForm.html', {
             'form': form,
@@ -733,10 +767,14 @@ def TreatCreateView(request, petid):
 
     if request.method == "POST":
         form = TreatmentForm(request.POST, pet=pet)
-        if form.is_valid():
-            form.save()
-            logger.info(f"El tratamiento '{form.cleaned_data['treatid']}' fue registrado para '{pet.name}'")
-            return redirect('detailPet', petid=pet.id)
+        try:
+            if form.is_valid():
+                form.save()
+                logger.info(f"El tratamiento '{form.cleaned_data['treatid']}' fue registrado para '{pet.name}'")
+                return redirect('detailPet', petid=pet.id)
+        except Exception as e:
+            error = "Error al registrar el tratamiento"
+            logger.error(f"Error al crear tratamiento para '{petid}': {e}")
 
         return render(request, 'home/treatments/treatmentForm.html', {
             'form': form,
@@ -798,13 +836,16 @@ def VaccTypesCreateView(request):
                 # Si es mayor a 0, retornamos error
                 if len(vaccFinded) > 0:
                     error = f"El tipo de vacuna '{form.cleaned_data['name']}' ya se encuentra registrada"
-                    raise Exception(error)
+                    raise RegistroDuplicadoError(error)
                 
                 form.save()
                 logger.info(f"El tipo de vacuna '{form.cleaned_data['name']}' fue creada con exito")
                 return redirect('vaccTypesList')
+        except RegistroDuplicadoError as e:
+            logger.warning(str(e))
         except Exception as e:
-            print(e)
+            error = "Error al crear el tipo de vacuna"
+            logger.error(f"Error al crear tipo de vacuna: {e}")
 
         # Mostramos el error
         return render(request, 'home/vaccTypes/vaccTypesForm.html', {'form': form, 'error': error})
@@ -825,12 +866,14 @@ def VaccTypesEditView(request, vacctypeid):
     vaccTypeRes = get_object_or_404(Vaccinationstype, id=vacctypeid)
     if request.method == "POST":
         form = VaccTypesForm(request.POST, instance = vaccTypeRes)
-        print(form.is_valid())
-        print(form.cleaned_data)
-        if form.is_valid():
-            form.save()
-            logger.info(f"El tipo de vacuna '{form.cleaned_data['name']}' fue actualizada con exito")
-            return redirect('vaccTypesList')
+        try:
+            if form.is_valid():
+                form.save()
+                logger.info(f"El tipo de vacuna '{form.cleaned_data['name']}' fue actualizada con exito")
+                return redirect('vaccTypesList')
+        except Exception as e:
+            error = "Error al actualizar el tipo de vacuna"
+            logger.error(f"Error al editar tipo de vacuna '{vacctypeid}': {e}")
 
         # Mostramos el error
         return render(request, 'home/vaccTypes/vaccTypesForm.html', {'form': form, 'error': error})
@@ -848,9 +891,12 @@ def VaccTypesDeleteView(request, vacctypeid):
     """
     vaccTypeRes = get_object_or_404(Vaccinationstype, id=vacctypeid)
     if request.method == "POST":
-        nombre = vaccTypeRes.name
-        vaccTypeRes.delete()
-        logger.info(f"El tipo de vacuna '{nombre}' fue eliminado con exito")
+        try:
+            nombre = vaccTypeRes.name
+            vaccTypeRes.delete()
+            logger.info(f"El tipo de vacuna '{nombre}' fue eliminado con exito")
+        except Exception as e:
+            logger.error(f"Error al eliminar tipo de vacuna '{vacctypeid}': {e}")
 
     return redirect('vaccTypesList')
     
@@ -938,9 +984,12 @@ def TreatTypesDeleteView(request, treattypeid):
     """
     treatTypeRes = get_object_or_404(Treatmenttype, id=treattypeid)
     if request.method == "POST":
-        nombre = treatTypeRes.name
-        treatTypeRes.delete()
-        logger.info(f"El tipo de tratamiento '{nombre}' fue eliminado con exito")
+        try:
+            nombre = treatTypeRes.name
+            treatTypeRes.delete()
+            logger.info(f"El tipo de tratamiento '{nombre}' fue eliminado con exito")
+        except Exception as e:
+            logger.error(f"Error al eliminar tipo de tratamiento '{treattypeid}': {e}")
 
     return redirect('treatTypesList')
     
@@ -1008,12 +1057,12 @@ def ProfileCreateFormView(request):
                 userFinded = User.objects.filter(username=username)
                 if len(userFinded) > 0:
                     error = f"El username '{username}' ya se encuentra registrado"
-                    raise Exception(error)
+                    raise RegistroDuplicadoError(error)
 
                 emailFinded = User.objects.filter(email=email)
                 if len(emailFinded) > 0:
                     error = f"El correo '{email}' ya se encuentra registrado"
-                    raise Exception(error)
+                    raise RegistroDuplicadoError(error)
 
                 user = User.objects.create_user(
                     username=username,
@@ -1036,8 +1085,11 @@ def ProfileCreateFormView(request):
 
                 logger.info(f"El usuario '{email}' fue creado con exito")
                 return redirect('usersList')
+        except RegistroDuplicadoError as e:
+            logger.warning(str(e))
         except Exception as e:
-            print(e)
+            error = "Error al crear el usuario"
+            logger.error(f"Error al crear usuario: {e}")
 
         # Mostramos el error
         return render(request, 'home/users/userForm.html', {'form': form, 'error': error})
@@ -1069,12 +1121,12 @@ def ProfileEditFormView(request, profileid):
                 userFinded = User.objects.filter(username=username).exclude(id=user.id)
                 if len(userFinded) > 0:
                     error = f"El username '{username}' ya se encuentra registrado"
-                    raise Exception(error)
+                    raise RegistroDuplicadoError(error)
 
                 emailFinded = User.objects.filter(email=email).exclude(id=user.id)
                 if len(emailFinded) > 0:
                     error = f"El correo '{email}' ya se encuentra registrado"
-                    raise Exception(error)
+                    raise RegistroDuplicadoError(error)
 
                 profile = form.save(commit=False)
                 profile.contactemail = email
@@ -1093,8 +1145,11 @@ def ProfileEditFormView(request, profileid):
 
                 logger.info(f"El usuario '{email}' fue editado con exito")
                 return redirect('usersList')
+        except RegistroDuplicadoError as e:
+            logger.warning(str(e))
         except Exception as e:
-            print(e)
+            error = "Error al editar el usuario"
+            logger.error(f"Error al editar usuario '{profileid}': {e}")
 
         # Mostramos el error
         return render(request, 'home/users/userForm.html', {'form': form, 'error': error})
@@ -1119,12 +1174,15 @@ def ProfileDeleteView(request, profileid):
     """
     profileRes = get_object_or_404(Profile, id=profileid)
     if request.method == "POST" and profileRes.userid != request.user:
-        pets = Pet.objects.filter(ownerid=profileRes.userid)
-        apps = Appointment.objects.filter(veterinarianid=profileRes.userid)
-        if len(pets) == 0 and len(apps) == 0:
-            email = profileRes.contactemail or profileRes.userid.username
-            profileRes.userid.delete()
-            logger.info(f"El usuario '{email}' fue eliminado con exito")
+        try:
+            pets = Pet.objects.filter(ownerid=profileRes.userid)
+            apps = Appointment.objects.filter(veterinarianid=profileRes.userid)
+            if len(pets) == 0 and len(apps) == 0:
+                email = profileRes.contactemail or profileRes.userid.username
+                profileRes.userid.delete()
+                logger.info(f"El usuario '{email}' fue eliminado con exito")
+        except Exception as e:
+            logger.error(f"Error al eliminar usuario '{profileid}': {e}")
 
     return redirect('usersList')
 

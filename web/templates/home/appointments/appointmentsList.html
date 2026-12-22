@@ -45,10 +45,18 @@
         <td>{{ appoint.scheduled }}</td>
         <td>{{ appoint.reason }}</td>
         <td>{{ appoint.petid }}</td>
-        <td>{{ appoint.visitdate|default:"Pendiente" }}</td>
+        <td>
+          {% if appoint.visitdate %}
+            {{ appoint.visitdate }}
+          {% elif appoint.scheduled < now %}
+            No asistió
+          {% else %}
+            Pendiente
+          {% endif %}
+        </td>
         <td>
           <div class="tableActionCol">
-            {% if perms.web.change_appointment and not appoint.visitdate %}
+            {% if perms.web.change_appointment and not appoint.visitdate and appoint.scheduled >= now %}
             <a
               href="{% url 'appointmentsAttend' appoint.id %}"
               target="_blank"

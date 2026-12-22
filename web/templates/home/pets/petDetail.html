@@ -143,12 +143,20 @@
             <td>{{ app.scheduled }}</td>
             <td>{{ app.reason|default:"N/A" }}</td>
             <td>{{ app.veterinarianid.username|default:"N/A" }}</td>
-            <td>{{ app.visitdate|default:"Pendiente" }}</td>
+            <td>
+              {% if app.visitdate %}
+                {{ app.visitdate }}
+              {% elif app.scheduled < now %}
+                No asistió
+              {% else %}
+                Pendiente
+              {% endif %}
+            </td>
             <td>{{ app.weight|default:"N/A" }}</td>
             <td>{{ app.diagnosis|default:"N/A" }}</td>
             <td>
               <div class="tableActionCol">
-                {% if perms.web.change_appointment and not app.visitdate %}
+                {% if perms.web.change_appointment and not app.visitdate and app.scheduled >= now %}
                 <a
                   href="{% url 'appointmentsAttend' app.id %}"
                   target="_blank"
