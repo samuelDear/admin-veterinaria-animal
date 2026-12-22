@@ -7,6 +7,11 @@ from django.utils import timezone
 
 # Create your models here.
 class Profile(models.Model):
+    """
+    Entidad de perfil, usada para guardar datos personales de los usuarios
+
+    
+    """
     id = models.UUIDField(
         primary_key = True,
         default = uuid.uuid4,
@@ -72,6 +77,9 @@ NOTI_TYPE = [
 
 # Notificaciones
 class Notification(models.Model):
+    """
+    Entidad para notificaciones de los usuarios
+    """
     id = models.UUIDField(
         primary_key = True,
         default = uuid.uuid4,
@@ -126,6 +134,24 @@ GENDER = [
 
 # Mascotas
 class Pet(models.Model):
+    """
+    Entidad con los datos de las mascotas y tabla central del proyecto, 
+    permitiendo el guardado de imagenes en base64
+
+    Columnas:
+        id (UUID): Identificador de la mascota.
+        name (str): Nombre de la mascota.
+        color (str): Color del pelaje.
+        gender (str): Género de la mascota (Macho/Hembra).
+        birthdate (date): Fecha de nacimiento
+        microchip (str): Numero o serial del microchip de la mascota
+        sterilized (bool): Check para saber si esta o no esterilizada la mascota
+        species (str): Raza de la mascota
+        photo (str): String del base64 de la imagen
+        mimetype (str): String con el tipo de imagen de la columna 'photo'
+        noes (str): Campo de notas u observaciones sobre la mascota
+        ownerid (User): Usuario propietario de la mascota.
+    """
     id = models.UUIDField(
         primary_key = True,
         default = uuid.uuid4,
@@ -213,6 +239,9 @@ class Pet(models.Model):
     
 # Citas Medicas
 class Appointment(models.Model):
+    """
+    Entidad para las citas de los animales y datos de la consulta
+    """
     id = models.UUIDField(
         primary_key = True,
         default = uuid.uuid4,
@@ -294,6 +323,10 @@ class Appointment(models.Model):
     
 # Recetas
 class Recipe(models.Model):
+    """
+    Entidad para guardado de recetas medicas en caso de ser necesarios
+    Esto va relacionado con las citas medicas
+    """
     id = models.UUIDField(
         primary_key = True,
         default = uuid.uuid4,
@@ -341,6 +374,10 @@ class Recipe(models.Model):
     
 # Tipos de Vacuna
 class Vaccinationstype(models.Model):
+    """
+    Entidad que alimenta el select de tipo de vacunacion
+    Permitiendo crecer la lista en caso de ser necesario
+    """
     id = models.UUIDField(
         primary_key = True,
         default = uuid.uuid4,
@@ -377,6 +414,12 @@ class Vaccinationstype(models.Model):
 
 # Vacunaciones
 class Vaccination(models.Model):
+    """
+    Entidad para las vacunas de los animales
+    Esto permite llevar un control de cuando se aplico
+    el serial de la vacuna
+    y cuando es la proxima vacunacion ya que algunas varian
+    """
     id = models.UUIDField(
         primary_key = True,
         default = uuid.uuid4,
@@ -442,6 +485,11 @@ class Vaccination(models.Model):
     
 # Tipos de tratamientos
 class Treatmenttype(models.Model):
+    """
+    Entidad para los tipos de tratamientos
+    esto permite alimentar el select de los tipo de tratamiento al crear tratamientos
+    permitiendo que pueda crecer con la aplicacion y aplicar servicios de la veterinaria
+    """
     id = models.UUIDField(
         primary_key = True,
         default = uuid.uuid4,
@@ -477,6 +525,10 @@ class Treatmenttype(models.Model):
     
 # Tratamientos
 class Treatment(models.Model):
+    """
+    Entidad para guardado y control de tratamientos en animales
+    Aca van las operaciones, desparasitaciones, peluqueria
+    """
     id = models.UUIDField(
         primary_key = True,
         default = uuid.uuid4,
