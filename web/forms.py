@@ -16,7 +16,7 @@ class PasswordInput(forms.PasswordInput):
 
 class LoginUsuarioForm(forms.Form):
     """
-    Formulario para inicio de sesion de usuarios
+    Formulario para inicio de sesion de usuarios que posean un registro valido
     """
     email = forms.EmailField(
         label = "Correo electronico",
@@ -104,6 +104,9 @@ class RegisterUserForm(forms.Form):
        })
     )
 class ForgotForm(forms.Form):
+    """
+    Formulario para recuperar la clave
+    """
     email = forms.EmailField(
         label = "Correo electronico",
         max_length = 254,
@@ -139,6 +142,8 @@ class ChangeForm(forms.Form):
 class PetsForm(forms.ModelForm):
     """
     Formulario para crear y editar mascotas
+    
+    Permite crear y editar una mascota por completo incluida su foto
     """
     name = forms.CharField(
         label = "Nombre",
@@ -236,6 +241,9 @@ class PetsForm(forms.ModelForm):
         
 
 class PetAdminForm(forms.ModelForm):
+    """
+    Formulario para el panel adminsitrativo donde se maneja de forma personalizada la carga de la foto
+    """
     archivo = forms.FileField(
         label="Foto",
         required=False,
