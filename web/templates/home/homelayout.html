@@ -56,13 +56,24 @@
           <span class="headerBurguerTitle">AgroMascotaDesk</span>
         </div>
 
-        <a href="{% url 'logout' %}" title="Cerrar sesion">
-          <img
-            src="/static/assets/logoutIc.svg"
-            class="headerLogoutIc"
-            alt="Logout"
-          />
-        </a>
+        <div class="headerActionsBox">
+          <a href="{% url 'myProfile' %}" class="headerUserLink" title="Mi Perfil">
+            <img
+              src="/static/assets/profileIc.svg"
+              class="headerLogoutIc"
+              alt="Perfil"
+            />
+            <span>{{ request.user.first_name|default:request.user.username }}</span>
+          </a>
+
+          <a href="{% url 'logout' %}" title="Cerrar sesion">
+            <img
+              src="/static/assets/logoutIc.svg"
+              class="headerLogoutIc"
+              alt="Logout"
+            />
+          </a>
+        </div>
       </header>
 
       <section class="contentMainBox">

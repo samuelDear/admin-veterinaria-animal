@@ -519,17 +519,6 @@ class ProfileForm(forms.ModelForm):
             "address"
         ]
 
-    field_order = [
-        "name",
-        "lastname",
-        "email",
-        "username",
-        "phone",
-        "address",
-        "group",
-        "password",
-    ]
-
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         if self.instance and self.instance.pk:
@@ -793,4 +782,87 @@ class AppointmentAttendForm(forms.ModelForm):
             "symptoms",
             "diagnosis",
             "observations",
+        ]
+
+
+# Mi perfil (edicion propia del usuario autenticado)
+class MyProfileForm(forms.ModelForm):
+    """
+    Formulario para que el usuario autenticado edite sus propios datos
+    """
+    name = forms.CharField(
+        label = "Nombre",
+        max_length = 254,
+        required = True,
+        widget = forms.TextInput(attrs={
+            'placeholder': 'Ingrese',
+            'oninput': "this.value = this.value.replace(/[0-9]/g, '')",
+        })
+    )
+
+    lastname = forms.CharField(
+        label = "Apellido",
+        max_length = 254,
+        required = True,
+        widget = forms.TextInput(attrs={
+            'placeholder': 'Ingrese',
+            'oninput': "this.value = this.value.replace(/[0-9]/g, '')",
+        })
+    )
+
+    email = forms.EmailField(
+        label = "Correo electronico",
+        max_length = 254,
+        required = True,
+        widget = forms.TextInput(attrs={
+            'placeholder': 'Ej. correo@gmail.com',
+            'oninput': "this.value = this.value.replace(/\s/g, '')",
+        })
+    )
+
+    username = forms.CharField(
+        label = "Username",
+        max_length = 128,
+        required = True,
+        widget = forms.TextInput(attrs={
+            'placeholder': 'Ej. nomape123',
+            'oninput': "this.value = this.value.replace(/\s/g, '')",
+        })
+    )
+
+    phone = forms.CharField(
+        label = "Teléfono",
+        max_length = 64,
+        required = True,
+        widget = forms.TextInput(attrs={
+            'placeholder': 'Ingrese',
+            'oninput': "this.value = this.value.replace(/[^0-9]/g, '')",
+        })
+    )
+
+    address = forms.CharField(
+        label = "Dirección",
+        max_length = 500,
+        required = True,
+        widget = forms.TextInput(attrs={
+            'placeholder': 'Ingrese una dirección',
+        })
+    )
+
+    password = forms.CharField(
+        label = "Nueva contraseña",
+        required = False,
+        help_text = "Dejar vacío si no desea cambiar la contraseña",
+        widget = PasswordInput(attrs={
+            'placeholder': 'Ingrese',
+        })
+    )
+
+    class Meta:
+        model = Profile
+        fields = [
+            "name",
+            "lastname",
+            "phone",
+            "address",
         ]

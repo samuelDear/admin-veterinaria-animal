@@ -1,0 +1,21 @@
+{% extends 'home/homelayout.html' %} {% block contenido_dinamico %}
+<div class="formMainView">
+  <h2>Mi Perfil</h2>
+
+  <form method="post" class="formMainBox">
+    {% csrf_token %} {{ form }}
+
+    <!-- Error -->
+    {% if error %}
+    <p class="formErrorMsg">{{ error }}</p>
+    {% endif %}
+
+    <div class="actionBox">
+      <a href="{% url 'home' %}" title="Volver">
+        <button type="button" class="cancelBtn">Cancelar</button>
+      </a>
+      <button type="submit" class="principalBtn">Guardar</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

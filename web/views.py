@@ -5,9 +5,9 @@ from django.core.exceptions import PermissionDenied
 from django.core.paginator import Paginator
 from django.db.models import Q, Count
 import base64
-from .forms import LoginUsuarioForm, ForgotForm, ChangeForm, PetsForm, AppointmentForm, VaccTypesForm, TreatTypesForm, RegisterUserForm, ProfileForm, VaccinationForm, TreatmentForm, RecipeForm, AppointmentAttendForm
+from .forms import LoginUsuarioForm, ForgotForm, ChangeForm, PetsForm, AppointmentForm, VaccTypesForm, TreatTypesForm, RegisterUserForm, ProfileForm, VaccinationForm, TreatmentForm, RecipeForm, AppointmentAttendForm, MyProfileForm
 from django.contrib.auth.decorators import login_required, permission_required
-from django.contrib.auth import login, authenticate, logout
+from django.contrib.auth import login, authenticate, logout, update_session_auth_hash
 from django.contrib.auth.models import User, Group
 
 from .models import Pet, Appointment, Recipe, Vaccination, Treatment, Vaccinationstype, Treatmenttype, Profile
@@ -202,9 +202,107 @@ def RegisterView(request):
 @login_required
 def HomeView(request):
     """
-    Vista para el home autenticado
+    Vista para el home autenticado con totales segun el rol
     """
-    return render(request, 'home/home.html')
+    user = request.user
+    userGroup = user.groups.values_list('name', flat=True)
+    now = timezone.now()
+
+    # Si no es staff, todos los contadores van a sus mascotas etc como Usuario
+    if not user.is_staff and 'Usuario' in userGroup:
+        totalPets = Pet.objects.filter(ownerid=user).count()
+        totalAppointments = Appointment.objects.filter(petid__ownerid=user).count()
+        pendingAppointments = Appointment.objects.filter(
+            petid__ownerid=user,
+            visitdate__isnull=True,
+            scheduled__gte=now
+        ).count()
+        totalVaccs = Vaccination.objects.filter(appointmentid__petid__ownerid=user).count()
+        totalTreats = Treatment.objects.filter(appointmentid__petid__ownerid=user).count()
+        totalRecipes = Recipe.objects.filter(appointmentid__petid__ownerid=user).count()
+    else:
+        totalPets = Pet.objects.count()
+        totalAppointments = Appointment.objects.count()
+        pendingAppointments = Appointment.objects.filter(
+            visitdate__isnull=True,
+            scheduled__gte=now
+        ).count()
+        totalVaccs = Vaccination.objects.count()
+        totalTreats = Treatment.objects.count()
+        totalRecipes = Recipe.objects.count()
+
+    return render(request, 'home/home.html', {
+        'totalPets': totalPets,
+        'totalAppointments': totalAppointments,
+        'pendingAppointments': pendingAppointments,
+        'totalVaccs': totalVaccs,
+        'totalTreats': totalTreats,
+        'totalRecipes': totalRecipes,
+    })
+
+
+@login_required
+def MyProfileView(request):
+    """
+    Vista para que el usuario autenticado edite su propio perfil
+    """
+    error = ''
+    user = request.user
+    profileRes = Profile.objects.filter(userid=user).first()
+
+    if request.method == "POST":
+        form = MyProfileForm(request.POST, instance=profileRes)
+        try:
+            if form.is_valid():
+                email = form.cleaned_data['email']
+                username = form.cleaned_data['username']
+                password = form.cleaned_data['password']
+
+                userFinded = User.objects.filter(username=username).exclude(id=user.id)
+                if len(userFinded) > 0:
+                    error = f"El username '{username}' ya se encuentra registrado"
+                    raise RegistroDuplicadoError(error)
+
+                emailFinded = User.objects.filter(email=email).exclude(id=user.id)
+                if len(emailFinded) > 0:
+                    error = f"El correo '{email}' ya se encuentra registrado"
+                    raise RegistroDuplicadoError(error)
+
+                profile = form.save(commit=False)
+                profile.userid = user
+                profile.contactemail = email
+                profile.save()
+
+                user.username = username
+                user.email = email
+                user.first_name = form.cleaned_data['name']
+                user.last_name = form.cleaned_data['lastname']
+                if password:
+                    user.set_password(password)
+                user.save()
+
+                if password:
+                    update_session_auth_hash(request, user)
+
+                logger.info(f"El usuario '{email}' actualizo su perfil")
+                return redirect('home')
+        except RegistroDuplicadoError as e:
+            logger.warning(str(e))
+        except Exception as e:
+            error = "Error al actualizar el perfil"
+            logger.error(f"Error al actualizar mi perfil '{user.id}': {e}")
+
+        return render(request, 'home/users/myProfileForm.html', {'form': form, 'error': error})
+    else:
+        initial = {
+            'email': profileRes.contactemail if profileRes else user.email,
+            'username': user.username,
+            'name': profileRes.name if profileRes else user.first_name,
+            'lastname': profileRes.lastname if profileRes else user.last_name,
+        }
+        form = MyProfileForm(instance=profileRes, initial=initial)
+
+        return render(request, 'home/users/myProfileForm.html', {'form': form})
     
 @login_required
 @permission_required('web.view_pet', raise_exception=True)

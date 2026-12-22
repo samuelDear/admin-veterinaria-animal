@@ -27,6 +27,7 @@ urlpatterns = [
     path('register/', views.RegisterView, name="register"),
     
     path('home/', views.HomeView, name="home"),
+    path('home/profile/', views.MyProfileView, name="myProfile"),
     path('logout/', views.LogoutView, name='logout'),
     
     # USERS

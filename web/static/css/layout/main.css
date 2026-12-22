@@ -94,6 +94,26 @@ aside.sidebarCollapsed {
   border-color: var(--sage-green);
 }
 
+.headerActionsBox {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.headerUserLink {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--hunter-green);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.headerUserLink:hover {
+  opacity: 0.8;
+}
+
 .headerBurguerTitle {
   font-family: "Arimo", sans-serif;
   font-weight: 600;
@@ -658,6 +678,47 @@ aside.sidebarCollapsed {
   color: #fff;
 }
 
+/* HOME */
+.homeStatsGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.homeStatCard {
+  background-color: #fff;
+  border: 1px solid #d5d9d6;
+  border-left: 4px solid var(--hunter-green);
+  border-radius: 6px;
+  padding: 20px 24px;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: 0.3s;
+  flex-basis: 18%;
+  width: 18%;
+}
+
+.homeStatCard:hover {
+  background-color: var(--vanilla-cream);
+  border-left-color: var(--yellow-green);
+}
+
+.homeStatValue {
+  font-family: "Arimo", sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--hunter-green);
+}
+
+.homeStatLabel {
+  font-size: 14px;
+  color: #555;
+  font-weight: 500;
+}
+
 /* RESPONSIVE */
 @media (max-width: 760px) {
   aside {
@@ -714,5 +775,10 @@ aside.sidebarCollapsed {
   .petDetailItemBox {
     flex-basis: 100%;
     width: 100%;
+  }
+
+  .homeStatCard {
+    flex-basis: 45%;
+    width: 45%;
   }
 }

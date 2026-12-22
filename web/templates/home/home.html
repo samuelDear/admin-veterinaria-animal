@@ -1,5 +1,51 @@
 {% extends 'home/homelayout.html' %} {% block contenido_dinamico %}
-<div>
-  <h2>Home</h2>
+<div class="mainBoxContent">
+  <div class="titleBox">
+    <h2 class="titleView">
+      Bienvenido, {{ request.user.first_name|default:request.user.username }}
+    </h2>
+  </div>
+
+  <div class="homeStatsGrid">
+    {% if perms.web.view_pet %}
+    <a href="{% url 'petslist' %}" class="homeStatCard">
+      <span class="homeStatValue">{{ totalPets }}</span>
+      <span class="homeStatLabel">Mascotas Registradas</span>
+    </a>
+    {% endif %}
+
+    {% if perms.web.view_appointment %}
+    <a href="{% url 'appointmentsList' %}" class="homeStatCard">
+      <span class="homeStatValue">{{ totalAppointments }}</span>
+      <span class="homeStatLabel">Citas Totales</span>
+    </a>
+
+    <a href="{% url 'appointmentsList' %}" class="homeStatCard">
+      <span class="homeStatValue">{{ pendingAppointments }}</span>
+      <span class="homeStatLabel">Citas Pendientes</span>
+    </a>
+    {% endif %}
+
+    {% if perms.web.view_vaccination %}
+    <a href="{% url 'vaccList' %}" class="homeStatCard">
+      <span class="homeStatValue">{{ totalVaccs }}</span>
+      <span class="homeStatLabel">Vacunas</span>
+    </a>
+    {% endif %}
+
+    {% if perms.web.view_treatment %}
+    <a href="{% url 'treatmentList' %}" class="homeStatCard">
+      <span class="homeStatValue">{{ totalTreats }}</span>
+      <span class="homeStatLabel">Tratamientos</span>
+    </a>
+    {% endif %}
+
+    {% if perms.web.view_recipe %}
+    <a href="{% url 'recipeList' %}" class="homeStatCard">
+      <span class="homeStatValue">{{ totalRecipes }}</span>
+      <span class="homeStatLabel">Recetas</span>
+    </a>
+    {% endif %}
+  </div>
 </div>
 {% endblock %}
