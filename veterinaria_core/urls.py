@@ -33,6 +33,7 @@ urlpatterns = [
     path('home/users/', views.ProfileListView, name="usersList"),
     path('home/users/create/', views.ProfileCreateFormView, name="createUserForm"),
     path('home/users/edit/<str:profileid>/', views.ProfileEditFormView, name="editUserForm"),
+    path('home/users/delete/<str:profileid>/', views.ProfileDeleteView, name="deleteUserForm"),
     
     # PETS
     path('home/pets/', views.PetsListView, name="petslist"),
@@ -64,12 +65,14 @@ urlpatterns = [
     path('home/typestreats/', views.TreatTypesListView, name="treatTypesList"),
     path('home/typestreats/create/', views.TreatTypesCreateView, name="createTreatTypes"),
     path('home/typestreats/edit/<str:treattypeid>/', views.TreatTypesEditView, name="editTreatTypes"),
+    path('home/typestreats/delete/<str:treattypeid>/', views.TreatTypesDeleteView, name="deleteTreatTypes"),
     
     # APPOINTMENTS
     path('home/appointments/', views.AppointmentListView, name="appointmentsList"),
     path('home/appointments/create/', views.AppointmentCreateView, name="appointmentsCreate"),
     path('home/appointments/edit/<str:appid>/', views.AppointmentEditView, name="appointmentsEdit"),
     path('home/appointments/attend/<str:appid>/', views.AppointmentAttendView, name="appointmentsAttend"),
+    path('home/appointments/delete/<str:appid>/', views.AppointmentDeleteView, name="appointmentsDelete"),
 ]
 
 handler403 = 'web.views.Error403View'

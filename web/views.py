@@ -496,6 +496,21 @@ def AppointmentAttendView(request, appid):
             'form': form,
             'appointment': appRes,
         })
+
+
+@login_required
+@permission_required('web.delete_appointment', raise_exception=True)
+def AppointmentDeleteView(request, appid):
+    """
+    Vista para eliminar una cita por su ID (solo si no ha sido atendida)
+    """
+    appRes = get_object_or_404(Appointment, id=appid)
+    if request.method == "POST" and appRes.visitdate is None:
+        motivo = appRes.reason
+        appRes.delete()
+        logger.info(f"La cita '{motivo}' fue eliminada con exito")
+
+    return redirect('appointmentsList')
     
     
 @login_required
@@ -907,6 +922,21 @@ def TreatTypesEditView(request, treattypeid):
         form = TreatTypesForm(instance = treatTypeRes)
     
         return render(request, 'home/treatTypes/treatTypesForm.html', {'form': form})
+
+
+@login_required
+@permission_required('web.delete_treatmenttype', raise_exception=True)
+def TreatTypesDeleteView(request, treattypeid):
+    """
+    Vista para eliminar un tipo de tratamiento por su ID
+    """
+    treatTypeRes = get_object_or_404(Treatmenttype, id=treattypeid)
+    if request.method == "POST":
+        nombre = treatTypeRes.name
+        treatTypeRes.delete()
+        logger.info(f"El tipo de tratamiento '{nombre}' fue eliminado con exito")
+
+    return redirect('treatTypesList')
     
 
 def LogoutView(request):
@@ -1066,6 +1096,21 @@ def ProfileEditFormView(request, profileid):
         )
     
         return render(request, 'home/users/userForm.html', {'form': form})
+
+
+@login_required
+@permission_required('auth.delete_user', raise_exception=True)
+def ProfileDeleteView(request, profileid):
+    """
+    Vista para eliminar un usuario por su ID de perfil
+    """
+    profileRes = get_object_or_404(Profile, id=profileid)
+    if request.method == "POST" and profileRes.userid != request.user:
+        email = profileRes.contactemail or profileRes.userid.username
+        profileRes.userid.delete()
+        logger.info(f"El usuario '{email}' fue eliminado con exito")
+
+    return redirect('usersList')
 
 
 # Vistas de error personalizadas

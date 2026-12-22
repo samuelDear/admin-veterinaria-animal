@@ -35,6 +35,7 @@
         <th>Fecha</th>
         <th>Motivo</th>
         <th>Mascota</th>
+        <th>Asistencia</th>
         <th class="tableColumnAlignRight">Acciones</th>
       </tr>
     </thead>
@@ -44,8 +45,19 @@
         <td>{{ appoint.scheduled }}</td>
         <td>{{ appoint.reason }}</td>
         <td>{{ appoint.petid }}</td>
+        <td>{{ appoint.visitdate|default:"Pendiente" }}</td>
         <td>
           <div class="tableActionCol">
+            {% if perms.web.change_appointment and not appoint.visitdate %}
+            <a
+              href="{% url 'appointmentsAttend' appoint.id %}"
+              target="_blank"
+              class="tableActionBtn"
+              title="Atender Consulta">
+              Atender
+            </a>
+            {% endif %}
+            {% if perms.web.change_appointment %}
             <a
               href="/home/appointments/edit/{{ appoint.id }}/"
               title="Editar"
@@ -56,12 +68,26 @@
                 alt="Editar"
               />
             </a>
+            {% endif %}
+            {% if perms.web.delete_appointment and not appoint.visitdate %}
+            <button
+              type="button"
+              class="deleteActionBtn"
+              title="Eliminar"
+              data-delete-url="{% url 'appointmentsDelete' appoint.id %}"
+              data-delete-name="{{ appoint.reason }}">
+              <img
+                class="editIcon"
+                src="/static/assets/trashIc.svg"
+                alt="Eliminar" />
+            </button>
+            {% endif %}
           </div>
         </td>
       </tr>
       {% empty %}
       <tr>
-        <td colspan="3" class="tableEmptyMsg">No hay registros.</td>
+        <td colspan="5" class="tableEmptyMsg">No hay registros.</td>
       </tr>
       {% endfor %}
     </tbody>
@@ -90,5 +116,27 @@
     <a href="?page={{ list.next_page_number }}&limit={{ limit }}">Siguiente</a>
     {% endif %}
   </div>
+
+  {% if perms.web.delete_appointment %}
+  <!-- Modal para confirmar eliminacion -->
+  <div id="deleteModal" class="modalOverlay">
+    <div class="modalBox">
+      <h3>Confirmar eliminación</h3>
+      <p>
+        ¿Estás seguro que deseas eliminar la cita <b id="deleteModalName"></b>?
+      </p>
+
+      <form id="deleteModalForm" method="post" action="">
+        {% csrf_token %}
+        <div class="modalActions">
+          <button type="button" id="closeDeleteModal" class="cancelBtn">
+            Cancelar
+          </button>
+          <button type="submit" class="deleteBtn">Eliminar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  {% endif %}
 </div>
 {% endblock %}
