@@ -10,6 +10,32 @@ Sistema web en Django para la gestión de una clínica veterinaria: mascotas, pr
 - Python
 - PostgreSQL
 
+## Instalacion
+
+- Clonar el repositorio:
+  `git clone https://github.com/samuelDear/admin-veterinaria-animal`
+
+- Ingreser al repositorio clonado: `cd admin-veterinaria-animal`
+- Crear entorno virtual:
+  `python -m venv venv`
+
+- Activar entorno virtual:
+  `source venv/Scripts/activate`
+
+- Instalar dependencias:
+  `pip install -r requirements.txt`
+
+- Configurar variables de entorno (`.env` basado en `.env.sample` con `DATABASE_URL`, `DEBUG` y `ENCRYPT_HASH`)
+
+- Ejecutar migraciones (Primera vez):
+  `python manage.py migrate`
+
+- Crear superusuario:
+  `python manage.py createsuperuser`
+
+- Iniciar el servidor local:
+  `python manage.py runserver`
+
 ## Uso básico
 
 - **Landing page:** `http://127.0.0.1:8000/`
