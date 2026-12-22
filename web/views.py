@@ -31,6 +31,9 @@ def LoginAuthView(request):
     """
     Vista que renderiza el login y su logica para iniciar sesion y manejo de errores
     """
+    if request.user.is_authenticated:
+        return redirect('home')
+
     error = ''
     
     if request.method == "POST":
@@ -107,6 +110,9 @@ def RegisterView(request):
     con su logica de creacion de usuario
     """
     error = ''
+    
+    if request.user.is_authenticated:
+            return redirect('home')
     
     if request.method == "POST":
         form = RegisterUserForm(request.POST)
