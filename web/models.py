@@ -199,7 +199,7 @@ class Pet(models.Model):
     # FK
     ownerid = models.ForeignKey(
         User,
-        on_delete=models.CASCADE,
+        on_delete=models.RESTRICT,
         verbose_name = "Dueño"
     )
     

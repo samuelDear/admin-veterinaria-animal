@@ -2,7 +2,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpResponse
 from django.core.exceptions import PermissionDenied
 from django.core.paginator import Paginator
-from django.db.models import Q
+from django.db.models import Q, Count
 import base64
 from .forms import LoginUsuarioForm, ForgotForm, ChangeForm, PetsForm, AppointmentForm, VaccTypesForm, TreatTypesForm, RegisterUserForm, ProfileForm, VaccinationForm, TreatmentForm, RecipeForm, AppointmentAttendForm
 from django.contrib.auth.decorators import login_required, permission_required
@@ -957,7 +957,14 @@ def ProfileListView(request):
     page_number = int(request.GET.get('page', 1))
     filter_text = request.GET.get('filter', '').strip()
 
-    users = Profile.objects.select_related('userid').all().order_by('name')
+    users = (
+        Profile.objects.select_related('userid')
+        .annotate(
+            pets_count=Count('userid__pet', distinct=True),
+            app_count=Count('userid__appointment', distinct=True),
+        )
+        .order_by('name')
+    )
     if filter_text:
         users = users.filter(
             Q(name__icontains=filter_text) |
@@ -1102,13 +1109,16 @@ def ProfileEditFormView(request, profileid):
 @permission_required('auth.delete_user', raise_exception=True)
 def ProfileDeleteView(request, profileid):
     """
-    Vista para eliminar un usuario por su ID de perfil
+    Vista para eliminar un usuario por su ID de perfil (solo si no tiene mascotas ni citas)
     """
     profileRes = get_object_or_404(Profile, id=profileid)
     if request.method == "POST" and profileRes.userid != request.user:
-        email = profileRes.contactemail or profileRes.userid.username
-        profileRes.userid.delete()
-        logger.info(f"El usuario '{email}' fue eliminado con exito")
+        pets = Pet.objects.filter(ownerid=profileRes.userid)
+        apps = Appointment.objects.filter(veterinarianid=profileRes.userid)
+        if len(pets) == 0 and len(apps) == 0:
+            email = profileRes.contactemail or profileRes.userid.username
+            profileRes.userid.delete()
+            logger.info(f"El usuario '{email}' fue eliminado con exito")
 
     return redirect('usersList')
 

@@ -100,17 +100,17 @@
       </form>
 
       {% if list.has_previous %}
-      <a href="?page={{ list.previous_page_number }}&limit={{ limit }}&filter={{ filter }}"
-        >Anterior</a
-      >
+      <a href="?page={{ list.previous_page_number }}&limit={{ limit }}&filter={{ filter }}">
+        Anterior
+      </a>
       {% endif %}
 
       <span>Página {{ list.number }} de {{ list.paginator.num_pages }}</span>
 
       {% if list.has_next %}
-      <a href="?page={{ list.next_page_number }}&limit={{ limit }}&filter={{ filter }}"
-        >Siguiente</a
-      >
+      <a href="?page={{ list.next_page_number }}&limit={{ limit }}&filter={{ filter }}">
+        Siguiente
+      </a>
       {% endif %}
     </div>
   </div>
