@@ -10,7 +10,15 @@ class Profile(models.Model):
     """
     Entidad de perfil, usada para guardar datos personales de los usuarios
 
-    
+    Columnas:
+        id (UUID): Identificador de perfil del usuario.
+        name (str): Nombre del usuario.
+        lastname (str): Apellido del usuario.
+        profilepicture (str): String en base64 de la foto del usuario.
+        phone (str): Numero de telefono del usuario.
+        contactemail (str): Correo de contacto del usuario
+        address (str): Direccion del usuario
+        userid (User): Usuario perteneciente del perfil 
     """
     id = models.UUIDField(
         primary_key = True,
@@ -79,6 +87,13 @@ NOTI_TYPE = [
 class Notification(models.Model):
     """
     Entidad para notificaciones de los usuarios
+    
+    Columnas:
+        id (UUID): Identificador de la notificacion.
+        dsc (str): Descripcion de la notificacion.
+        type (str): Tipo de notificacion.
+        metadata (json): Informacion adicional para mostrar la notificacion.
+        userid (User): Usuario perteneciente de la notificacion. 
     """
     id = models.UUIDField(
         primary_key = True,
@@ -143,13 +158,13 @@ class Pet(models.Model):
         name (str): Nombre de la mascota.
         color (str): Color del pelaje.
         gender (str): Género de la mascota (Macho/Hembra).
-        birthdate (date): Fecha de nacimiento
-        microchip (str): Numero o serial del microchip de la mascota
-        sterilized (bool): Check para saber si esta o no esterilizada la mascota
-        species (str): Raza de la mascota
-        photo (str): String del base64 de la imagen
-        mimetype (str): String con el tipo de imagen de la columna 'photo'
-        noes (str): Campo de notas u observaciones sobre la mascota
+        birthdate (date): Fecha de nacimiento.
+        microchip (str): Numero o serial del microchip de la mascota.
+        sterilized (bool): Check para saber si esta o no esterilizada la mascota.
+        species (str): Raza de la mascota.
+        photo (str): String del base64 de la imagen.
+        mimetype (str): String con el tipo de imagen de la columna 'photo'.
+        notes (str): Campo de notas u observaciones sobre la mascota.
         ownerid (User): Usuario propietario de la mascota.
     """
     id = models.UUIDField(
@@ -241,6 +256,19 @@ class Pet(models.Model):
 class Appointment(models.Model):
     """
     Entidad para las citas de los animales y datos de la consulta
+
+    Columnas:
+        id (UUID): Identificador de la cita.
+        scheduled (datetime): Fecha y hora de la cita.
+        reason (str): Motivo de la cita.
+        notes (str): Notas de la cita.
+        visitdate (datetime): Hora de llegada a la cita.
+        weight (decimal): Peso de la mascota en la cita.
+        symptoms (str): Sintomas de la mascota si posee.
+        diagnosis (str): Diagnostico de la mascota si posee.
+        observations (str): Observaciones del veterinario en la cita.
+        petid (Pet): Mascota que asiste a la cita.
+        veterinarianid (User): Usuario veterinario que atiende la cita.
     """
     id = models.UUIDField(
         primary_key = True,
@@ -326,6 +354,13 @@ class Recipe(models.Model):
     """
     Entidad para guardado de recetas medicas en caso de ser necesarios
     Esto va relacionado con las citas medicas
+
+    Columnas:
+        id (UUID): Identificador de la receta.
+        medicines (str[]): Arreglo con los medicamentos de la receta.
+        indications (str[]): Arreglo con las indicaciones de la receta.
+        frequency (str): Frecuencia de consumo de medicamentos o acciones indicadas.
+        appointmentid (Appointment): Cita medica a la cual pertenece la receta.
     """
     id = models.UUIDField(
         primary_key = True,
@@ -377,6 +412,11 @@ class Vaccinationstype(models.Model):
     """
     Entidad que alimenta el select de tipo de vacunacion
     Permitiendo crecer la lista en caso de ser necesario
+    
+    Columnas:
+        id (UUID): Identificador del tipo de vacuna.
+        name (str): Nombre del tipo de vacuna.
+        dsc (str): Descripcion del tipo de vacuna.
     """
     id = models.UUIDField(
         primary_key = True,
@@ -419,6 +459,14 @@ class Vaccination(models.Model):
     Esto permite llevar un control de cuando se aplico
     el serial de la vacuna
     y cuando es la proxima vacunacion ya que algunas varian
+    
+    Columnas:
+        id (UUID): Identificador del tipo de vacuna.
+        serial (str): Serial de la vacuna.
+        aplieddate (date): Fecha de la aplicacion de la vacuna.
+        nextdate (date): Fecha de la proxima vacunacion.
+        vactype (Vaccinationstype): Tipo de vacuna aplicada.
+        appointmentid (Appointment): Cita en la que fue aplicada la vacunacion.
     """
     id = models.UUIDField(
         primary_key = True,
@@ -489,6 +537,11 @@ class Treatmenttype(models.Model):
     Entidad para los tipos de tratamientos
     esto permite alimentar el select de los tipo de tratamiento al crear tratamientos
     permitiendo que pueda crecer con la aplicacion y aplicar servicios de la veterinaria
+    
+    Columnas:
+        id (UUID): Identificador del tipo de tratamiento.
+        name (str): Nombre del tipo de tratamiento (Ejemplos: Operaciones, desparasitaciones, peluqueria, chequeos).
+        dsc (str): Descripcion detalle del tipo de tratamiento.
     """
     id = models.UUIDField(
         primary_key = True,
@@ -528,6 +581,12 @@ class Treatment(models.Model):
     """
     Entidad para guardado y control de tratamientos en animales
     Aca van las operaciones, desparasitaciones, peluqueria
+    
+    Columnas:
+        id (UUID): Identificador de la notificacion.
+        observations (str): Observaciones del tratamiento aplicado.
+        treatid (Treatmenttype): Identificador del tipo de tratamiento aplicado
+        appointmentid (Appointment): Identificador de la cita medica donde se realizo el tratamiento
     """
     id = models.UUIDField(
         primary_key = True,
