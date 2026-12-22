@@ -24,6 +24,7 @@ class LoginUsuarioForm(forms.Form):
         required = True,
         widget = forms.TextInput(attrs={
             'placeholder': 'Ej. correo@gmail.com',
+            'oninput': "this.value = this.value.replace(/\s/g, '')",
         })
     )
     password = forms.CharField(
@@ -32,6 +33,7 @@ class LoginUsuarioForm(forms.Form):
         required = True,
         widget = PasswordInput(attrs={
             'placeholder': '*******',
+            'oninput': "this.value = this.value.replace(/\s/g, '')",
         })
     )
     
@@ -45,6 +47,7 @@ class RegisterUserForm(forms.Form):
         required = True,
         widget = forms.TextInput(attrs={
             'placeholder': 'Ej. correo@gmail.com',
+            'oninput': "this.value = this.value.replace(/\s/g, '')",
         })
     )
     username = forms.CharField(
@@ -53,6 +56,7 @@ class RegisterUserForm(forms.Form):
         required = True,
         widget = forms.TextInput(attrs={
             'placeholder': 'Ej. nomape123',
+            'oninput': "this.value = this.value.replace(/\s/g, '')",
         })
     )
     name = forms.CharField(
@@ -61,6 +65,7 @@ class RegisterUserForm(forms.Form):
         required = True,
         widget = forms.TextInput(attrs={
             'placeholder': 'Ingrese',
+            'oninput': "this.value = this.value.replace(/[0-9]/g, '')",
         })
     )
     lastname = forms.CharField(
@@ -69,6 +74,7 @@ class RegisterUserForm(forms.Form):
         required = True,
         widget = forms.TextInput(attrs={
             'placeholder': 'Ingrese',
+            'oninput': "this.value = this.value.replace(/[0-9]/g, '')",
         })
     )
     phone = forms.CharField(
@@ -77,6 +83,7 @@ class RegisterUserForm(forms.Form):
         required = True,
         widget = forms.TextInput(attrs={
             'placeholder': 'Ingrese',
+            'oninput': "this.value = this.value.replace(/[^0-9]/g, '')",
         })
     )
     address = forms.CharField(
@@ -93,6 +100,7 @@ class RegisterUserForm(forms.Form):
         required = True,
         widget = PasswordInput(attrs={
             'placeholder': '*******',
+            'oninput': "this.value = this.value.replace(/\s/g, '')",
         })
     )
     repwd = forms.CharField(
@@ -101,6 +109,7 @@ class RegisterUserForm(forms.Form):
         required = True,
        widget = PasswordInput(attrs={
             'placeholder': '*******',
+            'oninput': "this.value = this.value.replace(/\s/g, '')",
        })
     )
 class ForgotForm(forms.Form):
@@ -113,6 +122,7 @@ class ForgotForm(forms.Form):
         required = True,
         widget = forms.TextInput(attrs={
             'placeholder': 'Ej. correo@gmail.com',
+            'oninput': "this.value = this.value.replace(/\s/g, '')",
         })
     )
     
@@ -126,6 +136,7 @@ class ChangeForm(forms.Form):
         required = True,
         widget = PasswordInput(attrs={
             'placeholder': '*******',
+            'oninput': "this.value = this.value.replace(/\s/g, '')",
         })
     )
     repwd = forms.CharField(
@@ -134,6 +145,7 @@ class ChangeForm(forms.Form):
         required = True,
        widget = PasswordInput(attrs={
             'placeholder': '*******',
+            'oninput': "this.value = this.value.replace(/\s/g, '')",
        })
     )
     
@@ -151,6 +163,7 @@ class PetsForm(forms.ModelForm):
         required = True,
         widget = forms.TextInput(attrs={
             'placeholder': 'Ingrese',
+            'oninput': "this.value = this.value.replace(/[0-9]/g, '')",
         })
     )
     
@@ -160,6 +173,7 @@ class PetsForm(forms.ModelForm):
         required = True,
         widget = forms.TextInput(attrs={
             'placeholder': 'Ingrese',
+            'oninput': "this.value = this.value.replace(/[0-9]/g, '')",
         })
     )
     
@@ -430,6 +444,7 @@ class ProfileForm(forms.ModelForm):
         required = True,
         widget = forms.TextInput(attrs={
             'placeholder': 'Ingrese',
+            'oninput': "this.value = this.value.replace(/[0-9]/g, '')",
         })
     )
     
@@ -439,6 +454,7 @@ class ProfileForm(forms.ModelForm):
         required = True,
         widget = forms.TextInput(attrs={
             'placeholder': 'Ingrese',
+            'oninput': "this.value = this.value.replace(/[0-9]/g, '')",
         })
     )
     email = forms.EmailField(
@@ -447,6 +463,7 @@ class ProfileForm(forms.ModelForm):
         required = True,
         widget = forms.TextInput(attrs={
             'placeholder': 'Ej. correo@gmail.com',
+            'oninput': "this.value = this.value.replace(/\s/g, '')",
         })
     )
     username = forms.CharField(
@@ -455,6 +472,7 @@ class ProfileForm(forms.ModelForm):
         required = True,
         widget = forms.TextInput(attrs={
             'placeholder': 'Ej. nomape123',
+            'oninput': "this.value = this.value.replace(/\s/g, '')",
         })
     )
     phone = forms.CharField(
@@ -463,6 +481,7 @@ class ProfileForm(forms.ModelForm):
         required = True,
         widget = forms.TextInput(attrs={
             'placeholder': 'Ingrese',
+            'oninput': "this.value = this.value.replace(/[^0-9]/g, '')",
         })
     )
     
@@ -487,6 +506,7 @@ class ProfileForm(forms.ModelForm):
         required = False,
         widget = PasswordInput(attrs={
             'placeholder': 'Ingrese',
+            'oninput': "this.value = this.value.replace(/\s/g, '')",
         })
     )
     
