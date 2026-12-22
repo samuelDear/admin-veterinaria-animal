@@ -234,6 +234,17 @@ class PetsForm(forms.ModelForm):
         self.fields["ownerid"].required = True
         self.fields["ownerid"].empty_label = "Seleccione un dueño..."
         
+
+class PetAdminForm(forms.ModelForm):
+    archivo = forms.FileField(
+        label="Foto",
+        required=False,
+        widget=forms.FileInput(attrs={'accept': 'image/*'})
+    )
+
+    class Meta:
+        model = Pet
+        exclude = ('photo', 'mimetype')
         
 class AppointmentForm(forms.ModelForm):
     """
