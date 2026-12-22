@@ -17,12 +17,20 @@ from .models import (
 
 # Columnas customizables
 class PetAdmin(admin.ModelAdmin):
+    """
+    Modulo administrativo para gestion de mascotas con un
+    formulario personalizado para la carga de imagenes
+    """
     form = PetAdminForm
     show_add_link = True
     list_display = ('name', 'birthdate', 'gender', 'sterilized', 'createdat')
     list_filter = ('name', 'createdat')
 
     def save_model(self, request, obj, form, change):
+        """
+        Funcion personalizada para el guardado del formulario y MANEJO de la imagen para
+        no pedirle un base64 al usuario
+        """
         if 'archivo' in request.FILES:
             archivo_subido = request.FILES['archivo']
             bytes_archivo = archivo_subido.read()
@@ -31,30 +39,51 @@ class PetAdmin(admin.ModelAdmin):
         super().save_model(request, obj, form, change)
     
 class ProfileAdmin(admin.ModelAdmin):
+    """
+    Modulo administrativo para gestion de perfiles de usuarios registrados
+    """
     show_add_link = True
     list_display = ('name', 'lastname', 'contactemail', 'createdat')
 
 class AppointmentAdmin(admin.ModelAdmin):
+    """
+    Modulo administrativo para gestion de citas medicas
+    """
     show_add_link = True
     list_display = ('scheduled', 'reason', 'createdat')
     
 class RecipeAdmin(admin.ModelAdmin):
+    """
+    Modulo administrativo para gestion de recetas medicas
+    """
     show_add_link = True
     list_display = ('id', 'appointmentid', 'createdat')
 
 class TreatmentAdmin(admin.ModelAdmin):
+    """
+    Modulo administrativo para gestion de tratamientos
+    """
     show_add_link = True
     list_display = ('id', 'treatid', 'createdat')
     
 class TreatmenttypeAdmin(admin.ModelAdmin):
+    """
+    Modulo administrativo para gestionar los tipos de tratamientos del sistema
+    """
     show_add_link = True
     list_display = ('name', 'createdat')
     
 class VaccinationstypeAdmin(admin.ModelAdmin):
+    """
+    Modulo administrativo para gestionar los tipos de vacunas del sistema
+    """
     show_add_link = True
     list_display = ('name', 'createdat')
     
 class VaccinationAdmin(admin.ModelAdmin):
+    """
+    Modulo administrativo para la gestion de vacunas del sistema
+    """
     show_add_link = True
     list_display = ('serial', 'vactype', 'createdat')
 
