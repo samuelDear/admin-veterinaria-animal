@@ -35,40 +35,40 @@ textarea {
   resize: none;
 }
 
-p.datetime {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 6px 8px;
-  align-items: center;
+/* CAMPOS DE FECHA Y HORA EN ADMIN */
+.vDateField,
+.vTimeField {
+  width: calc(100% - 64px);
+  display: inline-block;
+  vertical-align: middle;
 }
 
 p.datetime label {
-  grid-column: 1 / -1;
+  display: block;
+  margin: 6px 0;
 }
 
 p.datetime br {
   display: none;
 }
 
-p.datetime .datetimeshortcuts {
+span.datetimeshortcuts {
   position: static;
-  transform: none;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin: 0;
+  margin-left: 8px;
+  vertical-align: middle;
 }
 
 div.help.timezonewarning {
   position: static;
-  inset-inline-end: auto;
-  top: auto;
-  transform: none;
   display: inline-flex;
   align-items: center;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
+/* SELECTS CON ICONOS EN ADMIN */
 .related-widget-wrapper {
   display: flex;
   align-items: center;
