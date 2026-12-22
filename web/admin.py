@@ -30,6 +30,12 @@ class PetAdmin(admin.ModelAdmin):
         """
         Funcion personalizada para el guardado del formulario y MANEJO de la imagen para
         no pedirle un base64 al usuario
+
+        Args:
+            request: Petición HTTP actual.
+            obj (Pet): Instancia de la mascota a guardar.
+            form (PetAdminForm): Formulario validado.
+            change (bool): True si es edición, False si es creación.
         """
         if 'archivo' in request.FILES:
             archivo_subido = request.FILES['archivo']

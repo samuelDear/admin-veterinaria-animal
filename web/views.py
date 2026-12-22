@@ -18,6 +18,7 @@ logger = logging.getLogger("main")
 
 
 class RegistroDuplicadoError(Exception):
+    """Excepción lanzada cuando se intenta registrar un valor duplicado."""
     pass
 
 # Create your views here.
