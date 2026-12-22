@@ -26,6 +26,12 @@ class RegistroDuplicadoError(Exception):
 def landingView(request):
     """
     Vista que renderiza el landing page
+    
+    Args:
+        request: Peticion
+        
+    Returns:
+        Vista landing.html
     """
     
     return render(request, 'landing.html')
@@ -35,6 +41,12 @@ def landingView(request):
 def LoginAuthView(request):
     """
     Vista que renderiza el login y su logica para iniciar sesion y manejo de errores
+    
+    Args:
+        request: Peticion
+    
+    Returns:
+        Render de auth/login.html
     """
     if request.user.is_authenticated:
         return redirect('home')
@@ -89,6 +101,7 @@ def LoginAuthView(request):
 def ForgotView(request):
     """
     Vista que renderiza el formulario de recuperar contrasena
+    
     """
     
     form = ForgotForm()
@@ -203,6 +216,12 @@ def RegisterView(request):
 def HomeView(request):
     """
     Vista para el home autenticado con totales segun el rol
+    
+    Args:
+        request: Peticion.
+            
+    Returns:
+        Render de home/home.html.
     """
     user = request.user
     userGroup = user.groups.values_list('name', flat=True)
@@ -245,6 +264,12 @@ def HomeView(request):
 def MyProfileView(request):
     """
     Vista para que el usuario autenticado edite su propio perfil
+    
+    Args:
+        request: Peticion.
+        
+    Returns:
+        Render de home/users/myProfileForm.html o redireccionamiento a home.
     """
     error = ''
     user = request.user
@@ -309,6 +334,12 @@ def MyProfileView(request):
 def PetsListView(request):
     """
     Vista para el listado de mascotas
+    
+    Args:
+        request: Peticion.
+        
+    Returns:
+        Render de home/pets/petsList.html.
     """
     
     user = request.user
@@ -352,6 +383,12 @@ def PetsListView(request):
 def PetsFormView(request):
     """
     Formulario para creacion de mascotas
+    
+    Args:
+        request: Peticion.
+        
+    Returns:
+        Render de home/pets/petsForm.html o redireccionamiento de petslist
     """
     error = ''
         
@@ -388,6 +425,13 @@ def PetsFormView(request):
 def PetsFormEditView(request, petid):
     """
     Formulario para edicion de mascotas
+    
+    Args:
+        request: Peticion.
+        petid: Identificador de la mascota a editar
+        
+    Returns:
+        Render de home/pets/petsForm.html o redireccionamiento de petslist
     """
     error = ''
     
@@ -424,6 +468,13 @@ def PetsFormEditView(request, petid):
 def PetsPhotoView(request, petid):
     """
     Vista para mostrar la foto de una mascota decodificada desde base64
+    
+    Args:
+        request: Peticion.
+        petid: Identificador de la mascota a renderizar la foto
+        
+    Returns:
+        Buffer de la imagen si posee o 404 en el caso de que no
     """
     user = request.user
     userGroup = user.groups.values_list('name', flat=True)
@@ -447,6 +498,12 @@ def PetsPhotoView(request, petid):
 def PetsDetailView(request, petid):
     """
     Vista para ver el detalle completo de una mascota
+    
+    Args:
+        request: Peticion.
+        
+    Returns:
+        Render de home/pets/petDetail.html.
     """
     user = request.user
     userGroup = user.groups.values_list('name', flat=True)
@@ -501,6 +558,12 @@ def PetsDetailView(request, petid):
 def AppointmentCreateView(request):
     """
     Vista para creacion de citas
+    
+    Args:
+        request: Peticion.
+        
+    Returns:
+        Render de home/appointments/appointmentsForm.html.
     """
     error = ''
     
@@ -531,6 +594,12 @@ def AppointmentCreateView(request):
 def AppointmentListView(request):
     """
     Vistas para el listado de citas
+    
+    Args:
+        request: Peticion.
+        
+    Returns:
+        Render de home/appointments/appointmentsList.html.
     """
     
     user = request.user
@@ -568,6 +637,13 @@ def AppointmentListView(request):
 def AppointmentEditView(request, appid):
     """
     Vistas para la edicion de citas
+    
+    Args:
+        request: Peticion.
+        appid: Identificador de la cita a editar
+        
+    Returns:
+        Render de home/appointments/appointmentsForm.html o redireccionamiento a appointmentsList.
     """
     error = ''
     
@@ -596,6 +672,13 @@ def AppointmentEditView(request, appid):
 def AppointmentAttendView(request, appid):
     """
     Vista corta para registrar que la mascota asistio a la consulta
+    
+    Args:
+        request: Peticion.
+        appid: Identificador de la cita a renderizar
+        
+    Returns:
+        Render de home/appointments/appointmentAttendForm.html o redireccionamiento a detailPet.
     """
     error = ''
     appRes = get_object_or_404(Appointment.objects.select_related('petid', 'veterinarianid'), id=appid)
@@ -630,6 +713,12 @@ def AppointmentAttendView(request, appid):
 def AppointmentDeleteView(request, appid):
     """
     Vista para eliminar una cita por su ID (solo si no ha sido atendida)
+    
+    Args:
+        request: Peticion.
+        
+    Returns:
+        Render de home/recipes/recipeList.html.
     """
     appRes = get_object_or_404(Appointment, id=appid)
     if request.method == "POST" and appRes.visitdate is None:
@@ -648,6 +737,13 @@ def AppointmentDeleteView(request, appid):
 def RecipeDetailView(request, recipeid):
     """
     Vista para ver el detalle de una receta
+    
+    Args:
+        request: Peticion.
+        recipeid: Identificador del recipe a renderizar
+        
+    Returns:
+        Render de home/recipes/recipeDetail.html.
     """
     user = request.user
     userGroup = user.groups.values_list('name', flat=True)
@@ -670,6 +766,12 @@ def RecipeDetailView(request, recipeid):
 def RecipesListView(request):
     """
     Vista para el listado de recipes
+    
+    Args:
+        request: Peticion.
+        
+    Returns:
+        Render de home/recipes/recipeList.html.
     """
     
     user = request.user
@@ -708,6 +810,13 @@ def RecipesListView(request):
 def RecipeCreateView(request, petid):
     """
     Vista para agregar una receta a una mascota
+    
+    Args:
+        request: Peticion.
+        petid: Identificador de la mascota a la cual se le asigna la receta por URL.
+        
+    Returns:
+        Render de home/recipes/recipeForm.html o redireccionamiento a detailPet.
     """
     error = ''
     pet = get_object_or_404(Pet, id=petid)
@@ -745,6 +854,12 @@ def RecipeCreateView(request, petid):
 def VaccinationsListView(request):
     """
     Vista para listas las vacunaciones
+    
+    Args:
+        request: Peticion.
+        
+    Returns:
+        Render de home/vaccinations/vaccList.html.
     """
     
     user = request.user
@@ -784,6 +899,13 @@ def VaccinationsListView(request):
 def VaccCreateView(request, petid):
     """
     Vista para agregar una vacuna a una mascota
+    
+    Args:
+        request: Peticion.
+        petid: Identificador de la mascota relacionada con la vacuna para logger y redirect.
+        
+    Returns:
+        Render de home/vaccinations/vaccForm.html o redireccionamiento hacia detailPet.
     """
     error = ''
     # Obtenemos los datos para precargarlos en el formulario
@@ -821,6 +943,12 @@ def VaccCreateView(request, petid):
 def TreatmentListView(request):
     """
     Vista para el listado de tratamientos
+    
+    Args:
+        request: Peticion.
+        
+    Returns:
+        Render de home/treatments/treatmentList.html.
     """
     
     user = request.user
@@ -858,6 +986,13 @@ def TreatmentListView(request):
 def TreatCreateView(request, petid):
     """
     Vista para agregar un tratamiento a una mascota
+    
+    Args:
+        request: Peticion.
+        petid: Identificador de la mascota
+        
+    Returns:
+        Render de home/treatments/treatmentForm.html.
     """
     error = ''
     pet = get_object_or_404(Pet, id=petid)
@@ -894,6 +1029,12 @@ def TreatCreateView(request, petid):
 def VaccTypesListView(request):
     """
     Vistas para tipos de vacunacion
+    
+    Args:
+        request: Peticion.
+        
+    Returns:
+        Render de home/vaccTypes/vaccTypesList.html.
     """
     limit = int(request.GET.get('limit', 10))
     page_number = int(request.GET.get('page', 1))
@@ -917,6 +1058,13 @@ def VaccTypesListView(request):
 def VaccTypesCreateView(request):
     """
     Vistas para crear diferentes tipos de vacunas
+    
+    Args:
+        request: Peticion.
+        vacctypeid: Identificador del tipo de vacunacion.
+        
+    Returns:
+        Render de home/vaccTypes/vaccTypesForm.html o redireccionamiento a vaccTypesList.
     """
     error = ''
         
@@ -958,6 +1106,13 @@ def VaccTypesCreateView(request):
 def VaccTypesEditView(request, vacctypeid):
     """
     Vistas para edicion de tipos de vacuna
+    
+    Args:
+        request: Peticion.
+        vacctypeid: Identificador del tipo de vacunacion.
+        
+    Returns:
+        Render de home/vaccTypes/vaccTypesForm.html o  redireccionamiento a vaccTypesList.
     """
     error = ''
     
@@ -986,6 +1141,13 @@ def VaccTypesEditView(request, vacctypeid):
 def VaccTypesDeleteView(request, vacctypeid):
     """
     Vista para eliminar un tipo de vacuna por su ID
+    
+    Args:
+        request: Peticion.
+        vacctypeid: Identificador del tipo de vacunacion.
+        
+    Returns:
+        Redireccionamiento a vaccTypesList.
     """
     vaccTypeRes = get_object_or_404(Vaccinationstype, id=vacctypeid)
     if request.method == "POST":
@@ -1004,6 +1166,12 @@ def VaccTypesDeleteView(request, vacctypeid):
 def TreatTypesListView(request):
     """
     Vista para listar los tipos de tratamientos
+    
+    Args:
+        request: Peticion.
+        
+    Returns:
+        Render de home/treatTypes/treatTypesList.html.
     """
     limit = int(request.GET.get('limit', 10))
     page_number = int(request.GET.get('page', 1))
@@ -1028,6 +1196,12 @@ def TreatTypesListView(request):
 def TreatTypesCreateView(request):
     """
     Vista para crear tipos de tratamientos
+    
+    Args:
+        request: Peticion.
+        
+    Returns:
+        Render de home/treatTypes/treatTypesForm.html o redireccionamiento a treatTypesList.  
     """
     error = ''
         
@@ -1053,6 +1227,13 @@ def TreatTypesCreateView(request):
 def TreatTypesEditView(request, treattypeid):
     """
     Vista para editar los tipos de tratamientos
+    
+    Args:
+        request: Peticion.
+        treattypeid: Identificador del tipo de tratamiento.
+        
+    Returns:
+        Render de home/treatTypes/treatTypesForm.html.
     """
     error = ''
     
@@ -1079,6 +1260,13 @@ def TreatTypesEditView(request, treattypeid):
 def TreatTypesDeleteView(request, treattypeid):
     """
     Vista para eliminar un tipo de tratamiento por su ID
+    
+    Args:
+        request: Peticion.
+        treattypeid: Identificador del tipo de tratamiento.
+        
+    Returns:
+        Redireccionamiento hacia el listado de tipos de tratamientos.
     """
     treatTypeRes = get_object_or_404(Treatmenttype, id=treattypeid)
     if request.method == "POST":
@@ -1095,6 +1283,12 @@ def TreatTypesDeleteView(request, treattypeid):
 def LogoutView(request):
     """
     Vista para hacer el cierre de sesion del usuario
+    
+    Args:
+        request: Peticion
+        
+    Returns:
+        Redireccionamiento hacia el login   
     """
     logout(request)
     return redirect('login')
@@ -1105,6 +1299,12 @@ def LogoutView(request):
 def ProfileListView(request):
     """
     Vista para listar los diferentes usuarios que se encuentra registrados y tienen profile
+    
+    Args:
+        request: Peticion
+        
+    Returns:
+        Render de home/users/userList.html
     """
     limit = int(request.GET.get('limit', 10))
     page_number = int(request.GET.get('page', 1))
@@ -1139,7 +1339,13 @@ def ProfileListView(request):
 def ProfileCreateFormView(request):  
     """
     Vista para crear usuarios nuevos
-    """  
+    
+    Args:
+        request: Peticion
+        
+    Returns:
+        Render de home/users/userForm.html
+    """    
     error = ''
 
     if request.method == "POST":
@@ -1202,6 +1408,13 @@ def ProfileCreateFormView(request):
 def ProfileEditFormView(request, profileid):    
     """
     Vista para editar usuarios existentes
+    
+    Args:
+        request: Peticion
+        profileid: Identificador del perfil que se desea eliminar
+        
+    Returns:
+        Render de home/users/userForm.html
     """
     error = ''
 
@@ -1269,6 +1482,13 @@ def ProfileEditFormView(request, profileid):
 def ProfileDeleteView(request, profileid):
     """
     Vista para eliminar un usuario por su ID de perfil (solo si no tiene mascotas ni citas)
+    
+    Args:
+        request: Peticion
+        profileid: Identificador del perfil que se desea eliminar
+        
+    Returns:
+        Redireccionamiento hacia usersList
     """
     profileRes = get_object_or_404(Profile, id=profileid)
     if request.method == "POST" and profileRes.userid != request.user:
@@ -1289,6 +1509,13 @@ def ProfileDeleteView(request, profileid):
 def Error403View(request, exception=None):
     """
     Vista personalizada para error 403 (Sin permisos)
+    
+    Args:
+        request: Peticion
+        exception: Excepcion por la cual se levanta esta vista
+        
+    Returns:
+        Render de 403.html
     """
     return render(request, '403.html', status=403)
 
@@ -1296,5 +1523,12 @@ def Error403View(request, exception=None):
 def Error404View(request, exception=None):
     """
     Vista personalizada para error 404 (Pagina no encontrada)
+    
+    Args:
+        request: Peticion
+        exception: Excepcion por la cual se levanta esta vista
+        
+    Returns:
+        Render de 404.html
     """
     return render(request, '404.html', status=404)
