@@ -1,5 +1,6 @@
 from django import forms
 from django.contrib.auth.models import User, Group
+from unfold.widgets import UnfoldAdminFileFieldWidget
 from .models import Pet, Appointment, Vaccinationstype, Treatmenttype, Profile, Vaccination, Treatment, Recipe
 
 import datetime
@@ -261,7 +262,7 @@ class PetAdminForm(forms.ModelForm):
     archivo = forms.FileField(
         label="Foto",
         required=False,
-        widget=forms.FileInput(attrs={'accept': 'image/*'})
+        widget=UnfoldAdminFileFieldWidget(attrs={'accept': 'image/*'})
     )
 
     class Meta:
