@@ -47,5 +47,34 @@
     </a>
     {% endif %}
   </div>
+
+  <div class="detailSection">
+    <h3 class="detailSectionTitle">Notificaciones recientes</h3>
+
+    <div class="tableResponsive">
+      <table class="tableListBox">
+        <thead>
+          <tr>
+            <th>Tipo</th>
+            <th>Mensaje</th>
+            <th>Fecha</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for noti in notifications %}
+          <tr>
+            <td>{{ noti.get_type_display|default:"General" }}</td>
+            <td>{{ noti.dsc }}</td>
+            <td>{{ noti.createdat }}</td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="3" class="tableEmptyMsg">No tienes notificaciones recientes.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
 </div>
 {% endblock %}

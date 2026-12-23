@@ -10,7 +10,7 @@ from django.contrib.auth.decorators import login_required, permission_required
 from django.contrib.auth import login, authenticate, logout, update_session_auth_hash
 from django.contrib.auth.models import User, Group
 
-from .models import Pet, Appointment, Recipe, Vaccination, Treatment, Vaccinationstype, Treatmenttype, Profile
+from .models import Pet, Appointment, Recipe, Vaccination, Treatment, Vaccinationstype, Treatmenttype, Profile, Notification
 
 import logging
 
@@ -82,6 +82,11 @@ def LoginAuthView(request):
                         return render(request, 'auth/login.html', {'form': form, 'error': error})
                         
                     login(request, userAuth)
+                    Notification.objects.create(
+                        userid=userAuth,
+                        type='',
+                        dsc=f"Nuevo inicio de sesión en tu cuenta ({timezone.localtime().strftime('%d/%m/%Y %H:%M')}).",
+                    )
                     logger.info(f"El usuario '{email.lower()}' realizo un inicio de sesión")
                     return redirect('home')
                 else:
@@ -266,7 +271,10 @@ def HomeView(request):
         ).count()
         totalVaccs = Vaccination.objects.count()
         totalTreats = Treatment.objects.count()
-        totalRecipes = Recipe.objects.count()
+        totalRecipes = Recipe.objects.count()   
+
+    # Ultimas 10 notificaciones
+    notifications = Notification.objects.filter(userid=user).order_by('-createdat')[:10]
 
     return render(request, 'home/home.html', {
         'totalPets': totalPets,
@@ -275,6 +283,7 @@ def HomeView(request):
         'totalVaccs': totalVaccs,
         'totalTreats': totalTreats,
         'totalRecipes': totalRecipes,
+        'notifications': notifications,
     })
 
 
@@ -589,7 +598,13 @@ def AppointmentCreateView(request):
         form = AppointmentForm(request.POST)
         try:
             if form.is_valid():
-                form.save()
+                cita = form.save()
+                Notification.objects.create(
+                    userid=cita.petid.ownerid,
+                    type='CREATED',
+                    dsc=f"Se agendó una cita para {cita.petid.name} ({cita.reason}).",
+                    metadata={'ref_id': str(cita.id)},
+                )
                 logger.info("Se creo una cita con exito")
                 return redirect('appointmentsList')
         except Exception as e:
@@ -757,8 +772,15 @@ def AppointmentDeleteView(request, appid):
 
     if request.method == "POST" and appRes.visitdate is None:
         try:
+            owner = appRes.petid.ownerid
+            pet_name = appRes.petid.name
             motivo = appRes.reason
             appRes.delete()
+            Notification.objects.create(
+                userid=owner,
+                type='CANCELED',
+                dsc=f"Se canceló la cita de {pet_name} ({motivo}).",
+            )
             logger.info(f"La cita '{motivo}' fue eliminada con exito")
         except Exception as e:
             logger.error(f"Error al eliminar cita '{appid}': {e}")
@@ -860,7 +882,13 @@ def RecipeCreateView(request, petid):
         form = RecipeForm(request.POST, pet=pet)
         try:
             if form.is_valid():
-                form.save()
+                rec = form.save()
+                Notification.objects.create(
+                    userid=pet.ownerid,
+                    type='CREATED',
+                    dsc=f"Se registró una nueva receta médica para {pet.name}.",
+                    metadata={'ref_id': str(rec.id)},
+                )
                 logger.info(f"La receta fue registrada para el animal '{pet.name}'")
                 return redirect('detailPet', petid=pet.id)
         except Exception as e:
@@ -950,7 +978,13 @@ def VaccCreateView(request, petid):
         form = VaccinationForm(request.POST, pet=pet)
         try:
             if form.is_valid():
-                form.save()
+                vacc = form.save()
+                Notification.objects.create(
+                    userid=pet.ownerid,
+                    type='CREATED',
+                    dsc=f"Se registró la vacuna '{vacc.vactype}' para {pet.name}.",
+                    metadata={'ref_id': str(vacc.id)},
+                )
                 logger.info(f"La vacuna '{form.cleaned_data['serial']}' fue registrada para el animal '{pet.name}'")
                 return redirect('detailPet', petid=pet.id)
         except Exception as e:
@@ -1036,7 +1070,13 @@ def TreatCreateView(request, petid):
         form = TreatmentForm(request.POST, pet=pet)
         try:
             if form.is_valid():
-                form.save()
+                treat = form.save()
+                Notification.objects.create(
+                    userid=pet.ownerid,
+                    type='CREATED',
+                    dsc=f"Se registró el tratamiento '{treat.treatid}' para {pet.name}.",
+                    metadata={'ref_id': str(treat.id)},
+                )
                 logger.info(f"El tratamiento '{form.cleaned_data['treatid']}' fue registrado para '{pet.name}'")
                 return redirect('detailPet', petid=pet.id)
         except Exception as e:
