@@ -102,7 +102,12 @@ def LoginAuthView(request):
 def ForgotView(request):
     """
     Vista que renderiza el formulario de recuperar contrasena
-    
+
+    Args:
+        request: Peticion
+
+    Returns:
+        Render de auth/forgot.html
     """
     
     form = ForgotForm()
@@ -113,6 +118,12 @@ def ForgotView(request):
 def ChangePwdView(request):
     """
     Vista que renderiza el formulario para cambiar claves
+
+    Args:
+        request: Peticion
+
+    Returns:
+        Render de auth/change.html
     """
     
     if request.method == "POST":
@@ -127,6 +138,12 @@ def RegisterView(request):
     """
     Vista para creacion y registro de usuarios que tendran animales
     con su logica de creacion de usuario
+
+    Args:
+        request: Peticion
+
+    Returns:
+        Render de auth/register.html o redireccionamiento a home
     """
     error = ''
     
@@ -1412,7 +1429,7 @@ def ProfileEditFormView(request, profileid):
     
     Args:
         request: Peticion
-        profileid: Identificador del perfil que se desea eliminar
+        profileid: Identificador del perfil que se desea editar
         
     Returns:
         Render de home/users/userForm.html
