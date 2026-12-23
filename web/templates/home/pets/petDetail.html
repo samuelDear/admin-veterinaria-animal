@@ -157,6 +157,7 @@
             <td>
               <div class="tableActionCol">
                 {% if perms.web.change_appointment and not app.visitdate and app.scheduled >= now %}
+                {% if request.user.is_staff or app.veterinarianid == request.user %}
                 <a
                   href="{% url 'appointmentsAttend' app.id %}"
                   target="_blank"
@@ -164,6 +165,7 @@
                   title="Atender Consulta">
                   Atender
                 </a>
+                {% endif %}
                 {% endif %}
                 {% if app.visitdate %}
                 <span

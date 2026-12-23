@@ -369,6 +369,7 @@ class AppointmentForm(forms.ModelForm):
         
         self.fields["veterinarianid"].required = True
         self.fields["veterinarianid"].empty_label = "Seleccione un veterinario..."
+        self.fields["veterinarianid"].queryset = User.objects.filter(groups__name='Veterinario').distinct().order_by('username')
         
         
         

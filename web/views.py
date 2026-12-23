@@ -634,6 +634,8 @@ def AppointmentListView(request):
     # Si es un usuario, le mandamos solo las citas de sus mascotas
     if not user.is_staff and 'Usuario' in userGroup:
         appointments = appointments.filter(petid__ownerid = user)
+    elif not user.is_staff and 'Veterinario' in userGroup:
+        appointments = appointments.filter(veterinarianid = user)
     
     if filter_text:
         appointments = appointments.filter(
@@ -666,6 +668,11 @@ def AppointmentEditView(request, appid):
     error = ''
     
     appRes = get_object_or_404(Appointment, id=appid)
+
+    # Validacion por si entra por la url directo (solo staff o el veterinario asignado)
+    if not request.user.is_staff and appRes.veterinarianid != request.user:
+        raise PermissionDenied
+
     if request.method == "POST":
         form = AppointmentForm(request.POST, instance = appRes)
         try:
@@ -700,6 +707,10 @@ def AppointmentAttendView(request, appid):
     """
     error = ''
     appRes = get_object_or_404(Appointment.objects.select_related('petid', 'veterinarianid'), id=appid)
+
+    # Validacion por si entra por la url directo (solo staff o el veterinario asignado)
+    if not request.user.is_staff and appRes.veterinarianid != request.user:
+        raise PermissionDenied
 
     if request.method == "POST":
         form = AppointmentAttendForm(request.POST, instance=appRes)
@@ -739,6 +750,11 @@ def AppointmentDeleteView(request, appid):
         Render de home/recipes/recipeList.html.
     """
     appRes = get_object_or_404(Appointment, id=appid)
+
+    # Validacion por si entra por la url directo (solo staff o el veterinario asignado)
+    if not request.user.is_staff and appRes.veterinarianid != request.user:
+        raise PermissionDenied
+
     if request.method == "POST" and appRes.visitdate is None:
         try:
             motivo = appRes.reason
