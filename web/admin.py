@@ -51,6 +51,15 @@ class ProfileAdmin(admin.ModelAdmin):
     show_add_link = True
     list_display = ('name', 'lastname', 'contactemail', 'createdat')
 
+
+class NotificationAdmin(admin.ModelAdmin):
+    """
+    Modulo administrativo para gestion de notificaciones de los usuarios
+    """
+    show_add_link = True
+    list_display = ('userid', 'type', 'dsc', 'createdat')
+    list_filter = ('type', 'createdat')
+
 class AppointmentAdmin(admin.ModelAdmin):
     """
     Modulo administrativo para gestion de citas medicas
@@ -95,7 +104,7 @@ class VaccinationAdmin(admin.ModelAdmin):
 
 # Register your models here.
 admin.site.register(Profile, ProfileAdmin)
-admin.site.register(Notification)
+admin.site.register(Notification, NotificationAdmin)
 admin.site.register(Pet, PetAdmin)
 admin.site.register(Appointment, AppointmentAdmin)
 admin.site.register(Recipe, RecipeAdmin)
