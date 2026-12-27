@@ -38,6 +38,12 @@ class Profile(models.Model):
         null = True,
         blank = True
     )
+    mimetype = models.CharField(
+        verbose_name = "Tipo de imagen",
+        max_length = 100,
+        blank = True,
+        default = ''
+    )
     phone = models.CharField(
         verbose_name = "Teléfono",
         max_length=64
