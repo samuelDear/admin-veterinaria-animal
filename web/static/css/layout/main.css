@@ -114,6 +114,14 @@ aside.sidebarCollapsed {
   opacity: 0.8;
 }
 
+.headerUserAvatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #d5d9d6;
+}
+
 .headerBurguerTitle {
   font-family: "Arimo", sans-serif;
   font-weight: 600;

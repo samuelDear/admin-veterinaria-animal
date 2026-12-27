@@ -26,6 +26,7 @@ urlpatterns = [
     
     path('home/', views.HomeView, name="home"),
     path('home/profile/', views.MyProfileView, name="myProfile"),
+    path('home/profile/<str:profileid>/photo/', views.ProfilePhotoView, name="profilePhoto"),
     path('logout/', views.LogoutView, name='logout'),
     
     # USERS

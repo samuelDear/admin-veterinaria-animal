@@ -2,8 +2,14 @@
 <div class="formMainView">
   <h2>Mi Perfil</h2>
 
-  <form method="post" class="formMainBox">
+  <form method="post" enctype="multipart/form-data" class="formMainBox">
     {% csrf_token %} {{ form }}
+
+    {% if form.instance.profilepicture %}
+    <div class="photoPreviewBox">
+      <img src="{% url 'profilePhoto' profileid=form.instance.id %}" alt="Foto de perfil" />
+    </div>
+    {% endif %}
 
     <!-- Error -->
     {% if error %}

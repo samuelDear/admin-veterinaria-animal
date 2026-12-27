@@ -303,7 +303,7 @@ def MyProfileView(request):
     profileRes = Profile.objects.filter(userid=user).first()
 
     if request.method == "POST":
-        form = MyProfileForm(request.POST, instance=profileRes)
+        form = MyProfileForm(request.POST, request.FILES, instance=profileRes)
         try:
             if form.is_valid():
                 email = form.cleaned_data['email']
@@ -323,6 +323,11 @@ def MyProfileView(request):
                 profile = form.save(commit=False)
                 profile.userid = user
                 profile.contactemail = email
+                if 'archivo' in request.FILES:
+                    archivo_subido = request.FILES['archivo']
+                    bytes_archivo = archivo_subido.read()
+                    profile.profilepicture = base64.b64encode(bytes_archivo).decode('utf-8')
+                    profile.mimetype = archivo_subido.content_type
                 profile.save()
 
                 user.username = username
@@ -355,6 +360,25 @@ def MyProfileView(request):
         form = MyProfileForm(instance=profileRes, initial=initial)
 
         return render(request, 'home/users/myProfileForm.html', {'form': form})
+
+
+@login_required
+def ProfilePhotoView(request, profileid):
+    """Muestra la foto de perfil de un usuario decodificada desde base64.
+
+    Args:
+        request: Peticion.
+        profileid: Identificador del perfil a renderizar la foto.
+
+    Returns:
+        HttpResponse con la imagen o 404 si no tiene foto.
+    """
+    profile = get_object_or_404(Profile, id=profileid)
+    if profile.profilepicture:
+        contenido_bytes = base64.b64decode(profile.profilepicture)
+        return HttpResponse(contenido_bytes, content_type=profile.mimetype or 'image/jpeg')
+    else:
+        return HttpResponse("No hay imagen disponible para este perfil.", status=404)
     
 @login_required
 @permission_required('web.view_pet', raise_exception=True)
@@ -1459,6 +1483,11 @@ def ProfileCreateFormView(request):
                 profile = form.save(commit=False)
                 profile.userid = user
                 profile.contactemail = email
+                if 'archivo' in request.FILES:
+                    archivo_subido = request.FILES['archivo']
+                    bytes_archivo = archivo_subido.read()
+                    profile.profilepicture = base64.b64encode(bytes_archivo).decode('utf-8')
+                    profile.mimetype = archivo_subido.content_type
                 profile.save()
 
                 logger.info(f"El usuario '{email}' fue creado con exito")
