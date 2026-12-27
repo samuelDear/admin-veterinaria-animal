@@ -860,11 +860,38 @@ class MyProfileForm(forms.ModelForm):
         })
     )
 
+    profilepicture = forms.FileField(
+        label = "Foto de perfil",
+        required = False,
+        widget = forms.FileInput(attrs={
+            'accept': 'image/*',
+        })
+    )
+
     class Meta:
         model = Profile
         fields = [
             "name",
             "lastname",
+            "email",
+            "username",
             "phone",
             "address",
+            "password",
+            "profilepicture",
         ]
+
+
+class ProfileAdminForm(forms.ModelForm):
+    """
+    Formulario para el panel administrativo para cargar la foto de perfil.
+    """
+    profilepicture = forms.FileField(
+        label = "Foto de perfil",
+        required = False,
+        widget = UnfoldAdminFileFieldWidget(attrs={'accept': 'image/*'})
+    )
+
+    class Meta:
+        model = Profile
+        exclude = ('profilepicture', 'mimetype')

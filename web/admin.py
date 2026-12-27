@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .forms import PetAdminForm
+from .forms import PetAdminForm, ProfileAdminForm
 import base64
 from .models import (
     Profile,
@@ -48,8 +48,25 @@ class ProfileAdmin(admin.ModelAdmin):
     """
     Modulo administrativo para gestion de perfiles de usuarios registrados
     """
+    form = ProfileAdminForm
     show_add_link = True
     list_display = ('name', 'lastname', 'contactemail', 'createdat')
+
+    def save_model(self, request, obj, form, change):
+        """Guarda el perfil codificando la foto de perfil subida a base64.
+
+        Args:
+            request (HttpRequest): Petición HTTP actual.
+            obj (Profile): Instancia del perfil a guardar.
+            form (ProfileAdminForm): Formulario validado.
+            change (bool): True si es edición, False si es creación.
+        """
+        if 'archivo' in request.FILES:
+            archivo_subido = request.FILES['archivo']
+            bytes_archivo = archivo_subido.read()
+            obj.profilepicture = base64.b64encode(bytes_archivo).decode('utf-8')
+            obj.mimetype = archivo_subido.content_type
+        super().save_model(request, obj, form, change)
 
 
 class NotificationAdmin(admin.ModelAdmin):
