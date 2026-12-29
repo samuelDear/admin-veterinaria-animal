@@ -305,41 +305,6 @@ class AppointmentForm(forms.ModelForm):
         })
     )
     
-    weight = forms.DecimalField(
-        label = "Peso",
-        required = True,
-        widget = forms.TextInput(attrs={
-            'placeholder': '0.0',
-        })
-    )
-    
-    symptoms = forms.CharField(
-        label = "Sintomas",
-        max_length = 500,
-        required = True,
-        widget = forms.TextInput(attrs={
-            'placeholder': 'Ingrese',
-        })
-    )
-    
-    diagnosis = forms.CharField(
-        label = "Diagnosticos",
-        max_length = 500,
-        required = True,
-        widget = forms.TextInput(attrs={
-            'placeholder': 'Ingrese',
-        })
-    )
-    
-    observations = forms.CharField(
-        label = "Observaciones",
-        max_length = 3000,
-        required = False,
-        widget = forms.TextInput(attrs={
-            'placeholder': 'Ingrese',
-        })
-    )
-    
     petid = forms.Select()
     
     veterinarianid = forms.Select()
@@ -350,10 +315,6 @@ class AppointmentForm(forms.ModelForm):
             "scheduled",
             "reason",
             "notes",
-            "weight",
-            "symptoms",
-            "diagnosis",
-            "observations",
             'petid',
             "veterinarianid"
         ]
