@@ -572,6 +572,7 @@ class VaccinationForm(forms.ModelForm):
         self.fields["appointmentid"].empty_label = "Seleccione una cita..."
         if pet is not None:
             self.fields["petid"].initial = pet
+            self.fields["appointmentid"].queryset = Appointment.objects.filter(petid=pet).order_by('-scheduled')
         
         
         
@@ -616,6 +617,7 @@ class TreatmentForm(forms.ModelForm):
         self.fields["appointmentid"].empty_label = "Seleccione una cita..."
         if pet is not None:
             self.fields["petid"].initial = pet
+            self.fields["appointmentid"].queryset = Appointment.objects.filter(petid=pet).order_by('-scheduled')
 
 
 # Recetas
@@ -677,6 +679,7 @@ class RecipeForm(forms.ModelForm):
         self.fields["appointmentid"].empty_label = "Seleccione una cita..."
         if pet is not None:
             self.fields["petid"].initial = pet
+            self.fields["appointmentid"].queryset = Appointment.objects.filter(petid=pet).order_by('-scheduled')
 
 
 # Atencion de consulta (cuando la mascota asiste a la cita)
