@@ -906,7 +906,10 @@ def RecipeCreateView(request, petid):
         form = RecipeForm(request.POST, pet=pet)
         try:
             if form.is_valid():
-                rec = form.save()
+                rec = form.save(commit=False)
+                rec.medicines = [m.strip() for m in form.cleaned_data['medicines'].split(',') if m.strip()]
+                rec.indications = [i.strip() for i in form.cleaned_data['indications'].split(',') if i.strip()]
+                rec.save()
                 Notification.objects.create(
                     userid=pet.ownerid,
                     type='CREATED',
