@@ -108,3 +108,23 @@ html.dark textarea:disabled {
   background-color: #111827;
   color: #9ca3af;
 }
+
+#changelist-actions label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+#changelist-actions select {
+  width: auto;
+  min-width: 220px;
+  padding: 5px 10px;
+}
+
+#changelist-actions button[type="submit"] {
+  display: inline-flex !important;
+  align-items: center;
+  flex-shrink: 0;
+}
