@@ -484,13 +484,7 @@ class Vaccination(models.Model):
         max_length = 254
     )
     aplieddate = models.DateField(
-        verbose_name = "Fecha de aplicación",
-        validators = [
-            MaxValueValidator(
-                limit_value = timezone.localdate,
-                message = "Fecha de aplicacion no puede ser mayor a hoy"
-            )
-        ]
+        verbose_name = "Fecha de aplicación"
     )
     nextdate = models.DateField(
         verbose_name = "Proxima fecha de aplicación",

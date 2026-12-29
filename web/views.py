@@ -1002,15 +1002,20 @@ def VaccCreateView(request, petid):
         form = VaccinationForm(request.POST, pet=pet)
         try:
             if form.is_valid():
-                vacc = form.save()
-                Notification.objects.create(
-                    userid=pet.ownerid,
-                    type='CREATED',
-                    dsc=f"Se registró la vacuna '{vacc.vactype}' para {pet.name}.",
-                    metadata={'ref_id': str(vacc.id)},
-                )
-                logger.info(f"La vacuna '{form.cleaned_data['serial']}' fue registrada para el animal '{pet.name}'")
-                return redirect('detailPet', petid=pet.id)
+                appointment = form.cleaned_data['appointmentid']
+                aplieddate = form.cleaned_data['aplieddate']
+                if aplieddate != appointment.scheduled.date():
+                    error = "La fecha de aplicación debe coincidir con el día de la cita médica."
+                else:
+                    vacc = form.save()
+                    Notification.objects.create(
+                        userid=pet.ownerid,
+                        type='CREATED',
+                        dsc=f"Se registró la vacuna '{vacc.vactype}' para {pet.name}.",
+                        metadata={'ref_id': str(vacc.id)},
+                    )
+                    logger.info(f"La vacuna '{form.cleaned_data['serial']}' fue registrada para el animal '{pet.name}'")
+                    return redirect('detailPet', petid=pet.id)
         except Exception as e:
             error = "Error al registrar la vacuna"
             logger.error(f"Error al crear vacuna para '{petid}': {e}")

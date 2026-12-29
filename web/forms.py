@@ -524,7 +524,6 @@ class VaccinationForm(forms.ModelForm):
             format='%Y-%m-%d',
             attrs={
                 'type': 'date',
-                'max': datetime.date.today().isoformat(),
             },    
         )
     )
@@ -619,6 +618,14 @@ class TreatmentForm(forms.ModelForm):
             self.fields["petid"].initial = pet
             self.fields["appointmentid"].queryset = Appointment.objects.filter(petid=pet).order_by('-scheduled')
 
+    def clean(self):
+        cleaned_data = super().clean()
+        appointment = cleaned_data.get('appointmentid')
+        aplieddate = cleaned_data.get('aplieddate')
+        if appointment and aplieddate and aplieddate != appointment.scheduled.date():
+            self.add_error('aplieddate', "La fecha de aplicación debe coincidir con el día de la cita médica.")
+        return cleaned_data
+
 
 # Recetas
 class RecipeForm(forms.ModelForm):
@@ -680,6 +687,14 @@ class RecipeForm(forms.ModelForm):
         if pet is not None:
             self.fields["petid"].initial = pet
             self.fields["appointmentid"].queryset = Appointment.objects.filter(petid=pet).order_by('-scheduled')
+
+    def clean(self):
+        cleaned_data = super().clean()
+        appointment = cleaned_data.get('appointmentid')
+        aplieddate = cleaned_data.get('aplieddate')
+        if appointment and aplieddate and aplieddate != appointment.scheduled.date():
+            self.add_error('aplieddate', "La fecha de aplicación debe coincidir con el día de la cita médica.")
+        return cleaned_data
 
 
 # Atencion de consulta (cuando la mascota asiste a la cita)
