@@ -666,8 +666,7 @@ class RecipeForm(forms.ModelForm):
         fields = [
             "petid",
             "appointmentid",
-            "medicines",
-            "indications",
+            
             "frequency",
         ]
 
@@ -679,6 +678,9 @@ class RecipeForm(forms.ModelForm):
         if pet is not None:
             self.fields["petid"].initial = pet
             self.fields["appointmentid"].queryset = Appointment.objects.filter(petid=pet).order_by('-scheduled')
+        
+        # Ordenamos los campos
+        self.order_fields(["petid", "appointmentid", "medicines", "indications", "frequency"])
 
 
 # Atencion de consulta (cuando la mascota asiste a la cita)

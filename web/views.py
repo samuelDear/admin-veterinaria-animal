@@ -903,7 +903,7 @@ def RecipeCreateView(request, petid):
     appointments = Appointment.objects.filter(petid=pet).order_by('-scheduled')
 
     if request.method == "POST":
-        form = RecipeForm(request.POST, pet=pet)
+        form = RecipeForm(request.POST, pet=pet, instance=Recipe(medicines=[], indications=[]))
         try:
             if form.is_valid():
                 rec = form.save(commit=False)
