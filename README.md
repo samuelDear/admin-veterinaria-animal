@@ -1,7 +1,8 @@
 # AgroMascotaDesk (`admin-veterinaria-animal`)
 
 **Autor:** Samuel Antonio Rojas Dugarte  
-**Repositorio:** https://github.com/samuelDear/admin-veterinaria-animal
+**Repositorio:** https://github.com/samuelDear/admin-veterinaria-animal  
+**URL:** https://admin-veterinaria-animal.vercel.app
 
 Sistema web en Django para la gestión de una clínica veterinaria: mascotas, propietarios, citas médicas, vacunas, tratamientos, recetas e historial clínico con control de roles y permisos (`Usuario`, `Veterinario`, `Administrador`).
 
